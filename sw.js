@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hoshizaki-enterprise-portal-v2001';
+const CACHE_NAME = 'hoshizaki-enterprise-portal-v2002';
 const CORE_ASSETS = [
   './',
   './index.html',
