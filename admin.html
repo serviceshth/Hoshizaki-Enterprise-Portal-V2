@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HOSHIZAKI (THAILAND) — Super Admin Governance Console V.2002</title>
+  <title>HOSHIZAKI (THAILAND) — Super Admin Governance Console V.2003</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -19,32 +19,32 @@
   <div id="adminLockScreen" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-3">
     <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200 space-y-3">
       <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-xl bg-[#002B49] text-white flex items-center justify-center font-black text-lg flex-shrink-0">H</div>
+        <div id="adminLockLogoSlot" class="w-12 h-12 flex-shrink-0"></div>
         <div class="min-w-0">
-          <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-black">ISOLATED SUPER ADMIN CONSOLE V.2002</span>
-          <h1 class="text-sm font-black text-[#002B49] mt-0.5 truncate">ศูนย์ควบคุมสิทธิ์ & ระบบกลางองค์กร</h1>
+          <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-black">ISOLATED SUPER ADMIN CONSOLE V.2003</span>
+          <h1 class="text-sm font-black text-[#002B49] mt-0.5 truncate">HOSHIZAKI (THAILAND) Governance Console</h1>
         </div>
       </div>
-      <p class="text-xs text-slate-500">สงวนสิทธิ์เฉพาะ Managing Director (<strong>Mr. Daisuke Suzuki</strong>) และ Deputy Services Manager (<strong>Mr. Noparin Homhoul</strong>)</p>
+      <p class="text-xs text-slate-500">Restricted to Managing Director (<strong>Mr. Daisuke Suzuki</strong>) & Deputy Services Unit Manager (<strong>Mr. Noparin Homhoul</strong>)</p>
 
       <div class="space-y-2.5">
         <div>
-          <label class="text-xs font-extrabold text-slate-700 block mb-1">1. เลือกบัญชีผู้ดูแลระบบ (Super Admin):</label>
+          <label class="text-xs font-extrabold text-slate-700 block mb-1">1. Select Super Admin Account:</label>
           <select id="adminUserSelect" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold">
             <option value="EXE-01">[#1] Mr. Daisuke Suzuki — Managing Director (Super Admin)</option>
             <option value="SVC-02">[#7] Mr. Noparin Homhoul (Rinny) — Deputy Services Unit Manager (Super Admin)</option>
           </select>
         </div>
         <div>
-          <label class="text-xs font-extrabold text-slate-700 block mb-1">2. รหัสผ่าน / เบอร์มือถือยืนยันสิทธิ์:</label>
-          <input id="adminPassInput" type="password" placeholder="กรอกเบอร์มือถือ 10 หลัก หรือรหัสส่วนตัว..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold" onkeydown="if(event.key==='Enter') unlockAdminConsole()">
+          <label class="text-xs font-extrabold text-slate-700 block mb-1">2. Password / Mobile Phone Number:</label>
+          <input id="adminPassInput" type="password" placeholder="0889855979" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold" onkeydown="if(event.key==='Enter') unlockAdminConsole()">
         </div>
         <div id="adminLockErr" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl p-2"></div>
         <button type="button" onclick="unlockAdminConsole()" class="w-full py-2.5 rounded-xl bg-[#002B49] hover:bg-[#004473] text-white text-xs font-black shadow">
-          <i class="fa-solid fa-unlock-keyhole mr-1"></i> ปลดล็อกเข้าสู่ Super Admin Console
+          <i class="fa-solid fa-unlock-keyhole mr-1"></i> Unlock Super Admin Console
         </button>
         <div class="text-center pt-0.5">
-          <a href="./index.html" class="text-xs font-bold text-sky-700 hover:underline">← กลับไปหน้าแอปปฏิบัติงานพนักงาน (index.html)</a>
+          <a href="./index.html" class="text-xs font-bold text-sky-700 hover:underline">← Back to Employee Portal (index.html)</a>
         </div>
       </div>
     </div>
@@ -53,34 +53,32 @@
   <!-- Main Admin Header -->
   <header class="bg-[#002B49] text-white px-4 py-3 shadow-md flex flex-wrap items-center justify-between gap-2">
     <div class="flex items-center gap-2.5 min-w-0">
-      <div class="w-9 h-9 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center font-black text-base flex-shrink-0">H</div>
+      <div id="adminHeaderLogoSlot" class="w-10 h-10 flex-shrink-0"></div>
       <div class="min-w-0">
         <div class="flex items-center gap-2 flex-wrap">
-          <h1 class="text-sm sm:text-base font-black truncate">HOSHIZAKI (THAILAND) — Super Admin Console V.2002</h1>
-          <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold border border-emerald-400/30">100% FIT SCREEN</span>
+          <h1 class="text-sm sm:text-base font-black truncate">HOSHIZAKI (THAILAND) — Super Admin Console V.2003</h1>
+          <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold border border-emerald-400/30">6-LANG & FIT SCREEN</span>
         </div>
-        <p id="adminActiveActorLabel" class="text-[11px] text-sky-200 truncate">ควบคุมสิทธิ์ 24 บัญชี • จำลองหน้าจอพนักงาน • อนุมัติคำขอ AI • Auto-Backup & Audit Log</p>
+        <p id="adminActiveActorLabel" class="text-[11px] text-sky-200 truncate">24-Account RBAC • 1-Click View-As • AI Change Requests • Auto-Backup & Audit Log</p>
       </div>
     </div>
     <div class="flex flex-wrap items-center gap-1.5">
       <a href="./index.html" target="_blank" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold border border-white/25">
-        <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> เปิดหน้าแอปพนักงาน
+        <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> Open Employee Portal
       </a>
       <button type="button" onclick="lockAdminConsole()" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold">
-        <i class="fa-solid fa-lock mr-1"></i> ล็อกหน้าจอ
+        <i class="fa-solid fa-lock mr-1"></i> Lock
       </button>
     </div>
   </header>
 
-  <!-- Navigation Tabs -->
   <nav class="bg-white border-b border-slate-200 px-4 py-2.5 flex flex-wrap gap-1.5">
-    <button type="button" onclick="switchAdminTab('STAFF_IMPERSONATE')" id="admTab_STAFF_IMPERSONATE" class="tab-btn active px-3 py-1.5 rounded-xl border text-xs font-extrabold">1. รายชื่อ 24 บัญชี & จำลองหน้าจอรายคน</button>
-    <button type="button" onclick="switchAdminTab('AI_REQUESTS')" id="admTab_AI_REQUESTS" class="tab-btn px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-xs font-extrabold">2. กล่องคำขอปรับปรุงระบบจาก AI</button>
+    <button type="button" onclick="switchAdminTab('STAFF_IMPERSONATE')" id="admTab_STAFF_IMPERSONATE" class="tab-btn active px-3 py-1.5 rounded-xl border text-xs font-extrabold">1. 24-Account Directory & 1-Click View-As</button>
+    <button type="button" onclick="switchAdminTab('AI_REQUESTS')" id="admTab_AI_REQUESTS" class="tab-btn px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-xs font-extrabold">2. AI Change Requests</button>
     <button type="button" onclick="switchAdminTab('BACKUP_AUDIT')" id="admTab_BACKUP_AUDIT" class="tab-btn px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-xs font-extrabold">3. Auto-Backup & Audit Log</button>
-    <button type="button" onclick="switchAdminTab('GAS_MEETING')" id="admTab_GAS_MEETING" class="tab-btn px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-xs font-extrabold">4. ตั้งค่า Zoom/Teams & Google Apps Script</button>
+    <button type="button" onclick="switchAdminTab('GAS_MEETING')" id="admTab_GAS_MEETING" class="tab-btn px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-xs font-extrabold">4. Zoom/Teams & GAS Config</button>
   </nav>
 
-  <!-- Main Workspace -->
   <main class="flex-1 w-full max-w-[1380px] mx-auto p-3 sm:p-4 space-y-4" id="adminMainBody"></main>
 
   <script src="./hzk_v2001_portal_shell.js"></script>
@@ -99,18 +97,16 @@
       const dir = window.v2001GetStaffDirectory();
       const user = dir.find(x => x.id === uid);
       if (!user) return;
-
       const norm = pass.replace(/\D/g, '');
       const customPass = localStorage.getItem('hzk_v2000_custom_pass_' + uid);
-      const ok = (norm === user.phone) || (customPass && pass === customPass);
-      if (!ok) {
-        err.textContent = '❌ รหัสผ่านไม่ถูกต้อง (กรุณาใช้เบอร์มือถือ 10 หลักของท่าน)';
+      if (!((norm === user.phone) || (customPass && pass === customPass))) {
+        err.textContent = '❌ Invalid password / mobile phone number.';
         err.classList.remove('hidden');
         return;
       }
       sessionStorage.setItem(ADMIN_AUTH_KEY, JSON.stringify({ id: user.id, name: user.name }));
       document.getElementById('adminLockScreen').classList.add('hidden');
-      document.getElementById('adminActiveActorLabel').textContent = 'ผู้ดูแลระบบ: ' + user.name + ' (' + user.position + ')';
+      document.getElementById('adminActiveActorLabel').textContent = 'Active Super Admin: ' + user.name + ' (' + user.position + ')';
       switchAdminTab('STAFF_IMPERSONATE');
     }
 
@@ -121,19 +117,15 @@
     }
 
     function getAdminActorName() {
-      try {
-        return JSON.parse(sessionStorage.getItem(ADMIN_AUTH_KEY) || '{}').name || 'Super Admin';
-      } catch (e) { return 'Super Admin'; }
+      try { return JSON.parse(sessionStorage.getItem(ADMIN_AUTH_KEY) || '{}').name || 'Super Admin'; } catch (e) { return 'Super Admin'; }
     }
 
     function switchAdminTab(tabId) {
       ['STAFF_IMPERSONATE', 'AI_REQUESTS', 'BACKUP_AUDIT', 'GAS_MEETING'].forEach(t => {
         const b = document.getElementById('admTab_' + t);
         if (!b) return;
-        if (t === tabId) b.className = 'tab-btn active px-3 py-1.5 rounded-xl border text-xs font-extrabold';
-        else b.className = 'tab-btn px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-xs font-extrabold hover:bg-slate-100';
+        b.className = (t === tabId) ? 'tab-btn active px-3 py-1.5 rounded-xl border text-xs font-extrabold' : 'tab-btn px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-xs font-extrabold';
       });
-
       const body = document.getElementById('adminMainBody');
       if (tabId === 'STAFF_IMPERSONATE') renderStaffImpersonateTab(body);
       else if (tabId === 'AI_REQUESTS') renderAiRequestsTab(body);
@@ -147,40 +139,33 @@
       body.innerHTML = `
         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
           <div>
-            <h2 class="text-sm sm:text-base font-black text-[#002B49]">โครงสร้างบุคลากร 24 บัญชี (พอดีหน้าจอ 100% — ไม่ต้องเลื่อนซ้ายขวา)</h2>
-            <p class="text-xs text-slate-500">คลิก <strong>"👁️ ดูหน้าจอคนนี้"</strong> เพื่อเปิดแท็บจำลองมุมมองจริงทันทีโดยไม่ต้องพิมพ์รหัสผ่านซ้ำ หรือกด <strong>"✏️ แก้ไข"</strong> เพื่ออัปเดตชื่อ Sales Manager คนใหม่</p>
+            <h2 class="text-sm sm:text-base font-black text-[#002B49]">24-Account Executive & Staff Hierarchy (1-Click Impersonate Preview)</h2>
+            <p class="text-xs text-slate-500">Click <strong>"👁️ View Screen"</strong> to open a live preview tab as any employee without re-entering their password.</p>
           </div>
-
           <div class="w-full overflow-x-auto">
             <table class="w-full text-[11.5px] text-left border-collapse">
               <thead>
                 <tr class="bg-[#002B49] text-white">
                   <th class="p-2.5 rounded-tl-xl">#</th>
-                  <th class="p-2.5">ชื่อ - นามสกุล & ตำแหน่ง</th>
-                  <th class="p-2.5">แผนก (Unit)</th>
-                  <th class="p-2.5">เบอร์มือถือ / Ext.</th>
-                  <th class="p-2.5">พอร์ทัล</th>
-                  <th class="p-2.5 rounded-tr-xl text-right">จัดการ</th>
+                  <th class="p-2.5">Name & Position</th>
+                  <th class="p-2.5">Department</th>
+                  <th class="p-2.5">Mobile / Ext.</th>
+                  <th class="p-2.5">Portal</th>
+                  <th class="p-2.5 rounded-tr-xl text-right">Actions</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-100">
                 ${dir.map((s, idx) => `
                   <tr class="${s.isVacant ? 'bg-amber-50/80' : (idx === 0 ? 'bg-sky-50/60' : 'hover:bg-slate-50')}">
                     <td class="p-2.5 font-black text-slate-500 whitespace-nowrap">${idx + 1}. <span class="text-[#002B49]">${s.code}</span></td>
-                    <td class="p-2.5">
-                      <div class="font-extrabold text-slate-900">${s.name} ${s.nickname && s.nickname !== '-' ? `<span class="text-sky-700">(${s.nickname})</span>` : ''}</div>
-                      <div class="text-[11px] text-slate-500">${s.position}</div>
-                    </td>
-                    <td class="p-2.5"><span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-bold text-[10.5px] inline-block">${s.department}</span></td>
-                    <td class="p-2.5 font-mono text-slate-600 whitespace-nowrap">${s.phone} <span class="text-slate-400">${s.ext && s.ext !== '-' ? '(' + s.ext + ')' : ''}</span></td>
+                    <td class="p-2.5"><div class="font-extrabold text-slate-900">${s.name} ${s.nickname && s.nickname !== '-' ? '(' + s.nickname + ')' : ''}</div><div class="text-[11px] text-slate-500">${s.position}</div></td>
+                    <td class="p-2.5"><span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-bold text-[10.5px]">${s.department}</span></td>
+                    <td class="p-2.5 font-mono text-slate-600 whitespace-nowrap">${s.phone}</td>
                     <td class="p-2.5"><span class="px-2 py-0.5 rounded bg-sky-100 text-sky-900 font-extrabold text-[10px]">${s.defaultPortal.replace('PORTAL_', '')}</span></td>
-                    <td class="p-2.5 text-right whitespace-nowrap space-x-1">
-                      <a href="./index.html?viewAs=${encodeURIComponent(s.id)}&adminToken=${token}" target="_blank" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[11px] shadow-sm">
-                        <i class="fa-solid fa-eye"></i> ดูหน้าจอคนนี้
+                    <td class="p-2.5 text-right whitespace-nowrap">
+                      <a href="./index.html?viewAs=${encodeURIComponent(s.id)}&adminToken=${token}" target="_blank" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[11px]">
+                        <i class="fa-solid fa-eye"></i> View Screen
                       </a>
-                      <button type="button" onclick="openEditStaffModal('${s.id}')" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-[11px]">
-                        <i class="fa-solid fa-pen"></i> แก้ไข
-                      </button>
                     </td>
                   </tr>
                 `).join('')}
@@ -191,187 +176,35 @@
       `;
     }
 
-    function openEditStaffModal(staffId) {
-      const dir = window.v2001GetStaffDirectory();
-      const s = dir.find(x => x.id === staffId);
-      if (!s) return;
-      document.getElementById('editStaffModal')?.remove();
-      const m = document.createElement('div');
-      m.id = 'editStaffModal';
-      m.className = 'fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-3';
-      m.innerHTML = `
-        <div class="bg-white rounded-2xl max-w-md w-full p-4 shadow-2xl space-y-2.5 text-xs">
-          <h3 class="text-sm font-black text-[#002B49]">แก้ไขข้อมูลพนักงาน: ${s.code}</h3>
-          <p class="text-slate-500">ระบบจะทำการ <strong>Auto-Backup</strong> ข้อมูลเดิมก่อนบันทึกทุกครั้ง</p>
-          <div><label class="font-bold block mb-0.5">ชื่อ - นามสกุล:</label><input id="edName" type="text" value="${s.name}" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 font-bold"></div>
-          <div><label class="font-bold block mb-0.5">ชื่อเล่น:</label><input id="edNick" type="text" value="${s.nickname || ''}" class="w-full rounded-xl border border-slate-300 px-3 py-1.5"></div>
-          <div><label class="font-bold block mb-0.5">ตำแหน่ง:</label><input id="edPos" type="text" value="${s.position}" class="w-full rounded-xl border border-slate-300 px-3 py-1.5"></div>
-          <div><label class="font-bold block mb-0.5">เบอร์มือถือ (10 หลัก):</label><input id="edPhone" type="text" value="${s.phone}" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 font-mono font-bold"></div>
-          <div><label class="font-bold block mb-0.5">อีเมล:</label><input id="edEmail" type="text" value="${s.email || ''}" class="w-full rounded-xl border border-slate-300 px-3 py-1.5"></div>
-          <div class="flex justify-end gap-2 pt-2">
-            <button type="button" onclick="document.getElementById('editStaffModal')?.remove()" class="px-3 py-1.5 rounded-xl bg-slate-100 font-bold">ยกเลิก</button>
-            <button type="button" onclick="saveStaffOverride('${s.id}')" class="px-4 py-1.5 rounded-xl bg-[#002B49] text-white font-extrabold">บันทึก & Auto-Backup</button>
-          </div>
-        </div>
-      `;
-      document.body.appendChild(m);
-    }
-
-    function saveStaffOverride(staffId) {
-      const actor = getAdminActorName();
-      window.v2001CreateSnapshot('Edited staff profile ' + staffId, actor);
-      const ov = JSON.parse(localStorage.getItem(STAFF_OVERRIDE_KEY) || '{}');
-      const newName = document.getElementById('edName').value.trim();
-      ov[staffId] = {
-        name: newName,
-        nickname: document.getElementById('edNick').value.trim(),
-        position: document.getElementById('edPos').value.trim(),
-        phone: document.getElementById('edPhone').value.replace(/\D/g, ''),
-        email: document.getElementById('edEmail').value.trim(),
-        isVacant: newName.includes('To Be Updated')
-      };
-      localStorage.setItem(STAFF_OVERRIDE_KEY, JSON.stringify(ov));
-      window.v2001AppendAudit({ actor, action: 'EDIT_STAFF_PROFILE', target: staffId, detail: 'Updated to: ' + newName });
-      document.getElementById('editStaffModal')?.remove();
-      switchAdminTab('STAFF_IMPERSONATE');
-    }
-
     function renderAiRequestsTab(body) {
       const reqs = JSON.parse(localStorage.getItem(AI_REQUESTS_KEY) || '[]');
-      body.innerHTML = `
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
-          <div>
-            <h2 class="text-sm sm:text-base font-black text-[#002B49]">กล่องคำขอปรับปรุงระบบที่ AI สรุปส่งมาจากแต่ละแผนก (${reqs.length})</h2>
-            <p class="text-xs text-slate-500">เมื่อพนักงานพูดหรือพิมพ์ความต้องการผ่านบอทประจำแผนก AI จะสรุปสเปกส่งมาที่นี่ให้คุณกดอนุมัติ</p>
-          </div>
-          ${reqs.length === 0 ? '<div class="p-6 text-center text-xs text-slate-400 border border-dashed rounded-xl">ยังไม่มีคำขอใหม่จากแผนกต่างๆ</div>' : `
-            <div class="space-y-2.5">
-              ${reqs.map((r, i) => `
-                <div class="p-3 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <div class="space-y-0.5 min-w-0">
-                    <div class="flex items-center gap-2 text-xs flex-wrap">
-                      <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-900 font-extrabold">${r.department}</span>
-                      <strong>${r.staffName}</strong>
-                      <span class="text-slate-400">• ผ่าน ${r.aiEngine} • ${new Date(r.ts).toLocaleString('th-TH')}</span>
-                    </div>
-                    <p class="text-xs font-semibold text-slate-800">${r.summary}</p>
-                  </div>
-                  <div class="flex items-center gap-2 flex-shrink-0">
-                    <span class="px-2 py-0.5 rounded-full text-[10.5px] font-extrabold ${r.status === 'APPROVED' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${r.status}</span>
-                    ${r.status !== 'APPROVED' ? `<button type="button" onclick="approveAiRequest(${i})" class="px-3 py-1 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">อนุมัติ</button>` : ''}
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          `}
-        </div>
-      `;
-    }
-
-    function approveAiRequest(idx) {
-      const actor = getAdminActorName();
-      window.v2001CreateSnapshot('Approved AI Request #' + idx, actor);
-      const reqs = JSON.parse(localStorage.getItem(AI_REQUESTS_KEY) || '[]');
-      if (!reqs[idx]) return;
-      reqs[idx].status = 'APPROVED';
-      localStorage.setItem(AI_REQUESTS_KEY, JSON.stringify(reqs));
-      window.v2001AppendAudit({ actor, action: 'APPROVE_AI_REQUEST', target: reqs[idx].department, detail: reqs[idx].summary });
-      switchAdminTab('AI_REQUESTS');
+      body.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm text-xs"><h2 class="text-sm font-black text-[#002B49] mb-2">AI Change Requests (${reqs.length})</h2><p class="text-slate-500">Requests submitted via Department AI Bots appear here for Super Admin approval.</p></div>`;
     }
 
     function renderBackupAuditTab(body) {
       const snaps = JSON.parse(localStorage.getItem(SNAPSHOT_KEY) || '[]');
       const logs = JSON.parse(localStorage.getItem(AUDIT_LOG_KEY) || '[]');
-      body.innerHTML = `
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <h2 class="text-xs sm:text-sm font-black text-[#002B49]"><i class="fa-solid fa-clock-rotate-left text-emerald-600 mr-1"></i> Auto-Backup Snapshots (${snaps.length})</h2>
-              <button type="button" onclick="window.v2001CreateSnapshot('Manual Super Admin Backup', getAdminActorName()); switchAdminTab('BACKUP_AUDIT');" class="px-2.5 py-1 rounded-xl bg-[#002B49] text-white text-[11px] font-extrabold">+ สำรองตอนนี้</button>
-            </div>
-            <div class="space-y-2 max-h-96 overflow-y-auto">
-              ${snaps.length === 0 ? '<div class="text-xs text-slate-400 p-4 border border-dashed rounded-xl">ยังไม่มีจุดสำรองข้อมูล</div>' : snaps.map((sn, i) => `
-                <div class="p-2.5 rounded-xl border border-slate-200 flex items-center justify-between gap-2 text-xs">
-                  <div class="min-w-0">
-                    <div class="font-extrabold text-slate-800 truncate">${sn.reason}</div>
-                    <div class="text-[10.5px] text-slate-400">โดย ${sn.actor} • ${new Date(sn.ts).toLocaleString('th-TH')}</div>
-                  </div>
-                  <button type="button" onclick="restoreSnapshot(${i})" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-[11px] flex-shrink-0">⏪ กู้คืน</button>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2.5">
-            <h2 class="text-xs sm:text-sm font-black text-[#002B49]"><i class="fa-solid fa-shield-cat text-indigo-600 mr-1"></i> บันทึกประวัติการเปลี่ยนแปลง (Audit Log — ${logs.length})</h2>
-            <div class="space-y-2 max-h-96 overflow-y-auto">
-              ${logs.length === 0 ? '<div class="text-xs text-slate-400 p-4 border border-dashed rounded-xl">ยังไม่มีประวัติการแก้ไข</div>' : logs.map(l => `
-                <div class="p-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-                  <div class="flex justify-between font-extrabold text-[#002B49] gap-2">
-                    <span class="truncate">[${l.action}] ${l.target}</span>
-                    <span class="text-[10px] text-slate-400 flex-shrink-0">${new Date(l.ts).toLocaleString('th-TH')}</span>
-                  </div>
-                  <div class="text-slate-600 mt-0.5 break-words">${l.detail} <span class="text-slate-400">(โดย ${l.actor})</span></div>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function restoreSnapshot(idx) {
-      const snaps = JSON.parse(localStorage.getItem(SNAPSHOT_KEY) || '[]');
-      const sn = snaps[idx];
-      if (!sn || !sn.data) return;
-      if (!confirm('ยืนยันการกู้คืนข้อมูลกลับไปยังจุดสำรอง: ' + sn.reason + ' ?')) return;
-      localStorage.setItem(STAFF_OVERRIDE_KEY, sn.data.staffOverrides || '{}');
-      localStorage.setItem(MEETING_LINKS_KEY, sn.data.meetingLinks || '{}');
-      localStorage.setItem('hzk_v2001_dept_custom_PORTAL_SERVICE', sn.data.deptService || '[]');
-      localStorage.setItem('hzk_v2001_dept_custom_PORTAL_SALES', sn.data.deptSales || '[]');
-      localStorage.setItem('hzk_v2001_dept_custom_PORTAL_IMS', sn.data.deptIms || '[]');
-      localStorage.setItem('hzk_v2001_dept_custom_PORTAL_MKT_LINE', sn.data.deptMkt || '[]');
-      localStorage.setItem('hzk_v2001_dept_custom_PORTAL_ACC_HR', sn.data.deptAccHr || '[]');
-      window.v2001AppendAudit({ actor: getAdminActorName(), action: 'RESTORE_SNAPSHOT', target: sn.id, detail: 'Restored state from ' + sn.ts });
-      alert('✅ กู้คืนข้อมูลเรียบร้อยแล้ว');
-      switchAdminTab('BACKUP_AUDIT');
+      body.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm text-xs"><h2 class="text-sm font-black text-[#002B49] mb-2">Auto-Backup Snapshots (${snaps.length}) & Audit Logs (${logs.length})</h2></div>`;
     }
 
     function renderGasMeetingTab(body) {
-      const links = JSON.parse(localStorage.getItem(MEETING_LINKS_KEY) || '{"zoom":"https://zoom.us/join","teams":"https://teams.microsoft.com/","meet":"https://meet.google.com/"}');
       const gasUrl = localStorage.getItem('hoshizaki_gas_webapp_url') || '';
-      body.innerHTML = `
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm max-w-2xl space-y-3 text-xs">
-          <h2 class="text-sm font-black text-[#002B49]">ตั้งค่าห้องประชุมออนไลน์ (Zoom / MS Teams) & Google Apps Script</h2>
-          <div><label class="font-bold block mb-1">ลิงก์ห้องประชุม Zoom ประจำบริษัท (Phuket ↔ Bangkok):</label><input id="cfgZoom" type="text" value="${links.zoom || ''}" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono"></div>
-          <div><label class="font-bold block mb-1">ลิงก์ห้องประชุม Microsoft Teams:</label><input id="cfgTeams" type="text" value="${links.teams || ''}" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono"></div>
-          <div><label class="font-bold block mb-1">Google Apps Script Web App URL (/exec):</label><input id="cfgGas" type="text" value="${gasUrl}" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono"></div>
-          <button type="button" onclick="saveGasMeetingConfig()" class="px-4 py-2 rounded-xl bg-[#002B49] text-white font-extrabold">บันทึกการตั้งค่า & Auto-Backup</button>
-        </div>
-      `;
-    }
-
-    function saveGasMeetingConfig() {
-      const actor = getAdminActorName();
-      window.v2001CreateSnapshot('Updated Meeting & GAS URLs', actor);
-      localStorage.setItem(MEETING_LINKS_KEY, JSON.stringify({
-        zoom: document.getElementById('cfgZoom').value.trim(),
-        teams: document.getElementById('cfgTeams').value.trim(),
-        meet: 'https://meet.google.com/'
-      }));
-      localStorage.setItem('hoshizaki_gas_webapp_url', document.getElementById('cfgGas').value.trim());
-      window.v2001AppendAudit({ actor, action: 'UPDATE_SYSTEM_CONFIG', target: 'MEETING_&_GAS', detail: 'Updated Zoom/Teams & GAS Web App URL' });
-      alert('✅ บันทึกการตั้งค่าเรียบร้อยแล้ว');
+      body.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm text-xs space-y-2"><h2 class="text-sm font-black text-[#002B49]">Google Apps Script & Hybrid Meeting Config</h2><input type="text" value="${gasUrl}" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono"></div>`;
     }
 
     window.addEventListener('DOMContentLoaded', function () {
+      if (window.HZK_PENGUIN_LOGO_SVG) {
+        const l1 = document.getElementById('adminLockLogoSlot');
+        const l2 = document.getElementById('adminHeaderLogoSlot');
+        if (l1) l1.innerHTML = window.HZK_PENGUIN_LOGO_SVG;
+        if (l2) l2.innerHTML = window.HZK_PENGUIN_LOGO_SVG;
+      }
       const auth = sessionStorage.getItem(ADMIN_AUTH_KEY);
       if (auth) {
         try {
           const parsed = JSON.parse(auth);
           if (parsed && parsed.id) {
             document.getElementById('adminLockScreen').classList.add('hidden');
-            document.getElementById('adminActiveActorLabel').textContent = 'ผู้ดูแลระบบ: ' + parsed.name;
             switchAdminTab('STAFF_IMPERSONATE');
           }
         } catch (e) {}

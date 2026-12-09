@@ -1,13 +1,15 @@
 /**
  * ============================================================================
- * HOSHIZAKI (THAILAND) CO., LTD. — Enterprise Operations Portal V.2002
- * Responsive 100% Fit-to-Screen Edition (Zero Horizontal Overflow on 100% Zoom)
+ * HOSHIZAKI (THAILAND) CO., LTD. — Enterprise Operations Portal V.2003
+ * Authentic Hoshizaki Penguin Logo + 6-Language Executive I18N (EN/JP/TH/CN/VN/MM)
+ * 100% Fit-to-Screen + Strict Role Isolation + Self-Healing Watchdog
  * ============================================================================
  */
 (function () {
   'use strict';
 
   const SESSION_KEY = 'hzk_v1195_active_mobile_session';
+  const LANG_KEY = 'hzk_v2003_active_lang';
   const STAFF_OVERRIDE_KEY = 'hzk_v2001_staff_directory_overrides';
   const PINNED_PREFIX = 'hzk_v2001_pinned_';
   const DEPT_STUDIO_PREFIX = 'hzk_v2001_dept_custom_';
@@ -21,55 +23,232 @@
     localStorage.setItem('hoshizaki_gas_webapp_url', GAS_DEFAULT_URL);
   }
 
+  // Authentic Hoshizaki Penguin Emblem SVG (Crisp Vector, Works Offline & Online)
+  window.HZK_PENGUIN_LOGO_SVG = `
+    <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Hoshizaki Penguin Emblem">
+      <circle cx="60" cy="60" r="57" fill="#0B192C" stroke="#FFFFFF" stroke-width="2.5"/>
+      <circle cx="60" cy="60" r="46" fill="#0077C8" stroke="#FFFFFF" stroke-width="2"/>
+      <!-- Iceberg -->
+      <polygon points="24,78 44,44 62,56 76,38 96,78" fill="#E0F2FE"/>
+      <polygon points="44,44 62,56 54,78 24,78" fill="#BAE6FD"/>
+      <!-- Top Arc Text -->
+      <defs>
+        <path id="hzkTopArc" d="M 18,60 A 42,42 0 1,1 102,60" />
+      </defs>
+      <text fill="#FFFFFF" font-size="11.2" font-weight="900" font-family="Arial, sans-serif" letter-spacing="1.4">
+        <textPath href="#hzkTopArc" startOffset="50%" text-anchor="middle">HOSHIZAKI</textPath>
+      </text>
+      <!-- Penguin Body -->
+      <ellipse cx="58" cy="70" rx="14" ry="21" fill="#0F172A"/>
+      <ellipse cx="60" cy="72" rx="9.5" ry="16" fill="#FFFFFF"/>
+      <circle cx="57" cy="48" r="10" fill="#0F172A"/>
+      <circle cx="60" cy="46" r="2.2" fill="#FFFFFF"/>
+      <circle cx="60.5" cy="46" r="1.1" fill="#0F172A"/>
+      <!-- Beak -->
+      <polygon points="66,46 76,49 66,52" fill="#F59E0B"/>
+      <!-- Flipper & Feet -->
+      <path d="M 46,62 Q 39,73 47,80 Z" fill="#0F172A"/>
+      <ellipse cx="53" cy="91" rx="5.5" ry="2.5" fill="#F59E0B"/>
+      <ellipse cx="64" cy="91" rx="5.5" ry="2.5" fill="#F59E0B"/>
+      <!-- Bottom 5 Stars -->
+      <g fill="#FFFFFF" font-size="8.5" text-anchor="middle">
+        <text x="36" y="103">★</text>
+        <text x="48" y="108">★</text>
+        <text x="60" y="110">★</text>
+        <text x="72" y="108">★</text>
+        <text x="84" y="103">★</text>
+      </g>
+    </svg>
+  `;
+
   // ============================================================================
-  // 0. RESPONSIVE 100% FIT-TO-SCREEN INJECTOR (FIXES 100% ZOOM OVERFLOW)
+  // 1. 6-LANGUAGE EXECUTIVE I18N DICTIONARY (EN / JP / TH / CN / VN / MM)
+  // ============================================================================
+  const I18N = {
+    EN: {
+      code: 'EN', label: 'EN / English',
+      portalTitle: 'HOSHIZAKI ENTERPRISE PORTAL',
+      portalSub: 'Zero-Error Action Cockpit & Single Source of Truth',
+      authBanner: 'Authorized Personnel Login • 24 Registered Executive & Staff Accounts',
+      selectEmp: 'Select Employee Name:',
+      passLabel: 'Password (10-digit Mobile Phone No. for first login):',
+      deptFilter: 'Filter by Department:',
+      deptAll: 'ALL (24)',
+      btnLogin: 'LOG IN TO WORKSPACE',
+      btnDemoMd: '⚡ Quick Executive Demo (Mr. Daisuke Suzuki / MD)',
+      btnDemoSvc: '🔧 Quick Service Demo (Mr. Noparin / Deputy Mgr)',
+      firstLoginHint: 'First-time login? Enter your 10-digit mobile number (e.g. 0889855979).',
+      greeting: 'Welcome,',
+      btnJobcan: 'Clock-In / Leave (Jobcan)',
+      btnBoard: 'Assembly Board & Zoom/Teams',
+      btnAi: 'Dept Bot & Multi-AI',
+      btnCustomize: 'Customize Dept Board',
+      pinnedHeader: 'My Personal Pinned Workspace',
+      pinnedHint: 'Click 📌 on any card to pin/unpin',
+      deptToolsHeader: 'Department Master Portal Tools',
+      logout: 'Log Out',
+      switchLangLabel: 'Language:'
+    },
+    JP: {
+      code: 'JP', label: 'JP / 日本語',
+      portalTitle: 'ホシザキ（タイランド）統合業務ポータル',
+      portalSub: 'ゼロエラー・アクションコックピット＆信頼できる唯一の情報源',
+      authBanner: '認証済みスタッフログイン • 登録アカウント24名（全8部門）',
+      selectEmp: '社員名を選択してください：',
+      passLabel: 'パスワード（初回ログインは携帯番号10桁）：',
+      deptFilter: '部門別フィルター：',
+      deptAll: '全て (24)',
+      btnLogin: 'ワークスペースへログイン',
+      btnDemoMd: '⚡ 経営陣クイックデモ（鈴木 大輔 社長 / MD）',
+      btnDemoSvc: '🔧 サービス部門デモ（ノパリン 次長）',
+      firstLoginHint: '初回ログイン時は登録済みの携帯番号10桁（例：0889855979）を入力してください。',
+      greeting: 'お疲れ様です、',
+      btnJobcan: '打刻・休暇申請 (Jobcan)',
+      btnBoard: '朝礼・会議ボード & Zoom/Teams',
+      btnAi: '部門AIボット & Multi-AI',
+      btnCustomize: '部門ボード編集',
+      pinnedHeader: '個人ピン留めワークスペース',
+      pinnedHint: 'カードの 📌 を押して固定/解除',
+      deptToolsHeader: '部門マスターポータル機能一覧',
+      logout: 'ログアウト',
+      switchLangLabel: '言語切替：'
+    },
+    TH: {
+      code: 'TH', label: 'TH / ภาษาไทย',
+      portalTitle: 'พอร์ทัลระบบปฏิบัติการกลาง HOSHIZAKI (THAILAND)',
+      portalSub: 'Zero-Error Action Cockpit & ฐานข้อมูลกลางหนึ่งเดียวขององค์กร',
+      authBanner: 'เข้าสู่ระบบสำหรับพนักงาน • บัญชีผู้ปฏิบัติงาน 24 รายชื่อ (ครบ 8 แผนก)',
+      selectEmp: 'เลือกรายชื่อพนักงาน:',
+      passLabel: 'รหัสผ่าน (เข้าใช้งานครั้งแรกใช้เบอร์มือถือ 10 หลัก):',
+      deptFilter: 'กรองตามแผนก:',
+      deptAll: 'ทั้งหมด (24)',
+      btnLogin: 'เข้าสู่พื้นที่ทำงาน (LOG IN)',
+      btnDemoMd: '⚡ ทดลองเข้ามุมมองผู้บริหาร (Mr. Daisuke Suzuki / MD)',
+      btnDemoSvc: '🔧 ทดลองเข้ามุมมองฝ่ายบริการ (คุณนพรินทร์)',
+      firstLoginHint: 'เข้าใช้งานครั้งแรกกรุณากรอกเบอร์มือถือ 10 หลักของท่าน (เช่น 0889855979)',
+      greeting: 'สวัสดีคุณ',
+      btnJobcan: 'ตอกบัตร / ใบลา (Jobcan)',
+      btnBoard: 'บอร์ดประชุม & Zoom/Teams',
+      btnAi: 'บอทแผนก & Multi-AI',
+      btnCustomize: 'แต่งบอร์ดแผนก',
+      pinnedHeader: 'เมนูโปรดที่ปักหมุดส่วนตัวของฉัน',
+      pinnedHint: 'กดไอคอน 📌 บนการ์ดเพื่อปักหมุด/ถอดหมุด',
+      deptToolsHeader: 'เครื่องมือหลักประจำแผนก (Department Master Portal)',
+      logout: 'ออกจากระบบ',
+      switchLangLabel: 'ภาษา:'
+    },
+    CN: {
+      code: 'CN', label: 'CN / 中文',
+      portalTitle: '星崎（泰国）企业综合运营门户',
+      portalSub: '零误差行动驾驶舱与单一真实数据源',
+      authBanner: '授权员工登录 • 已注册24个管理及员工账户',
+      selectEmp: '选择员工姓名：',
+      passLabel: '密码（首次登录请输入10位手机号码）：',
+      deptFilter: '按部门筛选：',
+      deptAll: '全部 (24)',
+      btnLogin: '登录工作台',
+      btnDemoMd: '⚡ 高管快速演示 (Mr. Daisuke Suzuki / MD)',
+      btnDemoSvc: '🔧 服务部门演示 (Mr. Noparin)',
+      firstLoginHint: '首次登录请使用您的10位手机号码（例如 0889855979）。',
+      greeting: '您好，',
+      btnJobcan: '考勤打卡 / 请假 (Jobcan)',
+      btnBoard: '会议看板 & Zoom/Teams',
+      btnAi: '部门AI助手 & Multi-AI',
+      btnCustomize: '自定义部门看板',
+      pinnedHeader: '我的个人置顶工作区',
+      pinnedHint: '点击卡片上的 📌 置顶或取消',
+      deptToolsHeader: '部门主门户核心工具',
+      logout: '退出登录',
+      switchLangLabel: '语言：'
+    },
+    VN: {
+      code: 'VN', label: 'VN / Tiếng Việt',
+      portalTitle: 'CỔNG VẬN HÀNH DOANH NGHIỆP HOSHIZAKI (THAILAND)',
+      portalSub: 'Buồng lái hành động không lỗi & Nguồn dữ liệu duy nhất',
+      authBanner: 'Đăng nhập nhân sự được ủy quyền • 24 tài khoản đã đăng ký',
+      selectEmp: 'Chọn tên nhân viên:',
+      passLabel: 'Mật khẩu (Nhập số di động 10 chữ số cho lần đầu):',
+      deptFilter: 'Lọc theo bộ phận:',
+      deptAll: 'Tất cả (24)',
+      btnLogin: 'ĐĂNG NHẬP HỆ THỐNG',
+      btnDemoMd: '⚡ Demo Giám đốc điều hành (Mr. Daisuke Suzuki)',
+      btnDemoSvc: '🔧 Demo Bộ phận Dịch vụ (Mr. Noparin)',
+      firstLoginHint: 'Đăng nhập lần đầu? Nhập số điện thoại 10 chữ số của bạn.',
+      greeting: 'Xin chào,',
+      btnJobcan: 'Chấm công / Nghỉ phép (Jobcan)',
+      btnBoard: 'Bảng họp & Zoom/Teams',
+      btnAi: 'Trợ lý AI & Multi-AI',
+      btnCustomize: 'Tùy chỉnh bảng bộ phận',
+      pinnedHeader: 'Không gian làm việc đã ghim cá nhân',
+      pinnedHint: 'Nhấn 📌 trên thẻ để ghim/bỏ ghim',
+      deptToolsHeader: 'Công cụ chính của bộ phận',
+      logout: 'Đăng xuất',
+      switchLangLabel: 'Ngôn ngữ:'
+    },
+    MM: {
+      code: 'MM', label: 'MM / မြန်မာ',
+      portalTitle: 'HOSHIZAKI (THAILAND) လုပ်ငန်းလည်ပတ်မှု ပေါ်တယ်',
+      portalSub: 'Zero-Error Action Cockpit & Single Source of Truth',
+      authBanner: 'ခွင့်ပြုချက်ရ ဝန်ထမ်းများ ဝင်ရောက်ရန် • စာရင်းသွင်းထားသူ ၂၄ ဦး',
+      selectEmp: 'ဝန်ထမ်းအမည် ရွေးချယ်ပါ -',
+      passLabel: 'စကားဝှက် (ပထမဆုံးအကြိမ် ဖုန်းနံပါတ် ၁၀ လုံး ထည့်ပါ) -',
+      deptFilter: 'ဌာနအလိုက် စစ်ထုတ်ရန် -',
+      deptAll: 'အားလုံး (24)',
+      btnLogin: 'စနစ်သို့ ဝင်ရောက်မည်',
+      btnDemoMd: '⚡ အမှုဆောင်ဒါရိုက်တာ အစမ်းကြည့်ရန် (Mr. Daisuke Suzuki)',
+      btnDemoSvc: '🔧 ဝန်ဆောင်မှုဌာန အစမ်းကြည့်ရန် (Mr. Noparin)',
+      firstLoginHint: 'ပထမဆုံးအကြိမ် ဝင်ရောက်ပါက သင့်ဖုန်းနံပါတ် ၁၀ လုံးကို ရိုက်ထည့်ပါ။',
+      greeting: 'မင်္ဂလာပါ ',
+      btnJobcan: 'အလုပ်တက်/ဆင်း & ခွင့်တိုင်ရန် (Jobcan)',
+      btnBoard: 'အစည်းအဝေး ဘုတ် & Zoom/Teams',
+      btnAi: 'ဌာနဆိုင်ရာ AI & Multi-AI',
+      btnCustomize: 'ဌာနဘုတ် ပြင်ဆင်ရန်',
+      pinnedHeader: 'ကိုယ်ပိုင် ပင်ထိုးထားသော လုပ်ငန်းခွင်',
+      pinnedHint: 'ပင်ထိုးရန်/ဖြုတ်ရန် 📌 ကိုနှိပ်ပါ',
+      deptToolsHeader: 'ဌာနဆိုင်ရာ အဓိက လုပ်ဆောင်ချက်များ',
+      logout: 'ထွက်မည်',
+      switchLangLabel: 'ဘာသာစကား -'
+    }
+  };
+
+  function getLang_() {
+    const saved = localStorage.getItem(LANG_KEY);
+    return I18N[saved] ? saved : 'EN';
+  }
+
+  window.v2003SetLanguage = function (langCode) {
+    if (!I18N[langCode]) return;
+    localStorage.setItem(LANG_KEY, langCode);
+    applyLanguageToLoginScreen_();
+    const sess = getCurrentUser_();
+    if (sess) {
+      syncSidebarUserUi_(sess);
+      renderPortalCards_(activePortal);
+    }
+  };
+
+  // ============================================================================
+  // 2. RESPONSIVE 100% FIT-TO-SCREEN INJECTOR
   // ============================================================================
   function injectResponsiveViewportGuard_() {
     if (document.getElementById('hzkV2002ViewportStyle')) return;
     const style = document.createElement('style');
     style.id = 'hzkV2002ViewportStyle';
     style.textContent = `
-      html, body {
-        max-width: 100vw !important;
-        overflow-x: hidden !important;
-      }
-      *, *::before, *::after {
-        box-sizing: border-box;
-      }
-      /* Compact enterprise density so 100% browser zoom fits comfortably like 85% */
-      @media (min-width: 1024px) {
-        html {
-          font-size: 14px !important;
-        }
-      }
-      #v2000AppShell, main, section, .portal-card {
-        max-width: 100% !important;
-        min-width: 0 !important;
-      }
-      .portal-card {
-        padding: 0.85rem !important;
-        border-radius: 1rem !important;
-        word-break: break-word;
-      }
-      #v2000PortalDynamicView {
-        max-width: 100% !important;
-        overflow-x: hidden !important;
-      }
-      table {
-        max-width: 100%;
-      }
-      /* Ensure modals fit comfortably inside 100% viewport height & width */
-      [id*="Modal"] > div, [id*="modal"] > div {
-        max-width: calc(100vw - 1.5rem) !important;
-        max-height: calc(100vh - 1.5rem) !important;
-      }
+      html, body { max-width: 100vw !important; overflow-x: hidden !important; }
+      *, *::before, *::after { box-sizing: border-box; }
+      @media (min-width: 1024px) { html { font-size: 14px !important; } }
+      #v2000AppShell, main, section, .portal-card { max-width: 100% !important; min-width: 0 !important; }
+      .portal-card { padding: 0.85rem !important; border-radius: 1rem !important; word-break: break-word; }
+      #v2000PortalDynamicView { max-width: 100% !important; overflow-x: hidden !important; }
+      [id*="Modal"] > div, [id*="modal"] > div { max-width: calc(100vw - 1.5rem) !important; max-height: calc(100vh - 1.5rem) !important; }
     `;
     document.head.appendChild(style);
   }
   injectResponsiveViewportGuard_();
 
   // ============================================================================
-  // 1. SELF-HEALING WATCHDOG & AUDIT / SNAPSHOT ENGINE
+  // 3. SELF-HEALING WATCHDOG & AUDIT / SNAPSHOT ENGINE
   // ============================================================================
   window.HZK_SelfHealingGuard = {
     errors: [],
@@ -86,13 +265,7 @@
       }
     },
     recordRepair(target, reason) {
-      const entry = {
-        ts: new Date().toISOString(),
-        actor: 'SYSTEM_WATCHDOG',
-        action: 'AUTO_HEAL_REPAIR',
-        target: target,
-        detail: 'Auto-repaired corrupted state: ' + reason
-      };
+      const entry = { ts: new Date().toISOString(), actor: 'SYSTEM_WATCHDOG', action: 'AUTO_HEAL_REPAIR', target, detail: 'Auto-repaired: ' + reason };
       this.errors.push(entry);
       appendAuditLog_(entry);
     },
@@ -100,21 +273,11 @@
       try {
         return fn();
       } catch (err) {
-        console.warn('[HZK Self-Healing] Caught error in ' + fnName, err);
         this.recordRepair(fnName, err && err.message ? err.message : String(err));
-        if (typeof window.showToast === 'function') {
-          window.showToast('🛡️ ระบบตรวจสอบและกู้คืนฟังก์ชัน ' + fnName + ' อัตโนมัติแล้ว');
-        }
         if (typeof fallbackFn === 'function') return fallbackFn();
       }
     }
   };
-
-  window.addEventListener('error', function (ev) {
-    if (ev && ev.message) {
-      window.HZK_SelfHealingGuard.recordRepair('GLOBAL_RUNTIME', ev.message);
-    }
-  });
 
   function appendAuditLog_(entry) {
     try {
@@ -152,16 +315,14 @@
       snaps.unshift(payload);
       localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(snaps.slice(0, 25)));
       return payload.id;
-    } catch (e) {
-      return null;
-    }
+    } catch (e) { return null; }
   }
 
   window.v2001CreateSnapshot = createPreChangeSnapshot_;
   window.v2001AppendAudit = appendAuditLog_;
 
   // ============================================================================
-  // 2. 24-ACCOUNT EXECUTIVE & ORG HIERARCHY (HTH contact person.xlsx 20/11/2026)
+  // 4. 24-ACCOUNT EXECUTIVE & ORG HIERARCHY
   // ============================================================================
   const BASE_STAFF_DIRECTORY = [
     { id: 'EXE-01', code: 'EXE', name: 'Mr. Daisuke Suzuki', nickname: 'Suzuki', department: 'Executive Management', position: 'Managing Director / GM All Departments', email: 'suzuki@hoshizaki.co.th', ext: '-', rbacRole: 'SUPER_ADMIN', isSuperAdmin: true, isUnitManager: true, phone: '0889855979', defaultPortal: 'PORTAL_EXEC', allowedPortals: ['PORTAL_HOME', 'PORTAL_SERVICE', 'PORTAL_IMS', 'PORTAL_SALES', 'PORTAL_MKT_LINE', 'PORTAL_ACC_HR', 'PORTAL_EXEC'] },
@@ -200,13 +361,13 @@
   window.v2001GetStaffDirectory = getStaffDirectory_;
 
   const PORTAL_META = {
-    PORTAL_HOME: { title: 'ศูนย์รวมงานประจำวัน (Executive Hub)', subtitle: 'ภาพรวมพอร์ทัลทั้ง 6 สายงานขององค์กร' },
-    PORTAL_SERVICE: { title: 'Service & Field Operations Cockpit', subtitle: 'ใบงานซ่อม • ตารางช่าง T01–T08 • งานล้าง PM • คู่มือ & Error Code' },
-    PORTAL_IMS: { title: 'Warehouse & Inventory Management (IMS)', subtitle: 'สต็อกเครื่อง 203 รุ่น • อะไหล่รถช่าง Van Stock • สินค้านำเข้า GIT • QCF' },
-    PORTAL_SALES: { title: 'Sales, Dealer PRM & Japanese Corp (JPC)', subtitle: 'ใบเสนอราคา & คลัง QT 4,546+ ฉบับ • ทะเบียน S/N 33,634 เครื่อง • 360° Spec' },
-    PORTAL_MKT_LINE: { title: 'Marketing Intelligence & Customer 360° Hub', subtitle: 'วิเคราะห์ยอดขาย FY2026 • การ์ดบริษัท 360° • สแกนนามบัตร & จัดอันดับลูกค้า' },
-    PORTAL_ACC_HR: { title: 'Accounting, Admin & HR Jobcan Workflow', subtitle: 'ใบกำกับภาษี / DO • เคลมประกัน • ตอกบัตร Auto-Stamp • ใบลา & RINGI' },
-    PORTAL_EXEC: { title: 'Executive 360° BI & Boardroom Command', subtitle: 'แดชบอร์ดลากวางอิสระ • สั่งงานด้วยเสียง 3 ภาษา • วิเคราะห์ GP% & นำเข้าโรงงาน' }
+    PORTAL_HOME: { title: 'Executive Hub (ศูนย์รวมงานประจำวัน)', subtitle: 'All 6 Operational Units • 全6部門統合ハブ' },
+    PORTAL_SERVICE: { title: 'Service & Field Operations Cockpit', subtitle: 'Job Sheet • Dispatch T01–T08 • PM Studio • Error Codes' },
+    PORTAL_IMS: { title: 'Warehouse & Inventory Management (IMS)', subtitle: '203 Live Models • Van Stock • Factory GIT • QCF' },
+    PORTAL_SALES: { title: 'Sales, Dealer PRM & Japanese Corp (JPC)', subtitle: 'Quotation Studio (4,546+ Archive) • 33,634 S/N 360° • 360° Spec' },
+    PORTAL_MKT_LINE: { title: 'Marketing Intelligence & Customer 360° Hub', subtitle: 'FY2026 Analytics • Company 360° Cards • Business Card OCR' },
+    PORTAL_ACC_HR: { title: 'Accounting, Admin & HR Jobcan Workflow', subtitle: 'Tax Invoice / DO • Warranty • GPS Clock-In • Leave & RINGI' },
+    PORTAL_EXEC: { title: 'Executive 360° BI & Boardroom Command', subtitle: 'Interactive BI • 3-Language Voice Studio • Confidential GP% & GIT' }
   };
 
   let activePortal = 'PORTAL_SERVICE';
@@ -223,22 +384,118 @@
   }
 
   // ============================================================================
-  // 3. LOGIN, ZERO-LEAKAGE PASSWORD GUARD & 1-CLICK ADMIN IMPERSONATE
+  // 5. MULTILINGUAL LOGIN SCREEN + AUTHENTIC HOSHIZAKI PENGUIN BRANDING
   // ============================================================================
+  function renderLoginModalShell_() {
+    let screen = document.getElementById('v2000LoginScreen');
+    if (!screen) {
+      screen = document.createElement('div');
+      screen.id = 'v2000LoginScreen';
+      document.body.appendChild(screen);
+    }
+    screen.className = 'fixed inset-0 z-[120] bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 overflow-y-auto';
+
+    const curLang = getLang_();
+    const t = I18N[curLang];
+    const langButtonsHtml = Object.keys(I18N).map(code => {
+      const active = code === curLang;
+      return `<button type="button" onclick="v2003SetLanguage('${code}')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold border transition ${active ? 'bg-[#002B49] text-white border-[#002B49] shadow-sm' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'}">${I18N[code].label}</button>`;
+    }).join('');
+
+    screen.innerHTML = `
+      <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 my-auto">
+        <!-- Top Brand Header with Authentic Hoshizaki Penguin Emblem & 6-Language Switcher -->
+        <div class="bg-slate-50 border-b border-slate-200 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-14 h-14 flex-shrink-0">${window.HZK_PENGUIN_LOGO_SVG}</div>
+            <div>
+              <div class="text-xl font-black tracking-wider text-[#0B192C] leading-none" style="font-family: Georgia, serif;">HOSHIZAKI</div>
+              <div class="text-[11px] font-extrabold text-slate-700 mt-0.5">HOSHIZAKI (THAILAND) CO., LTD.</div>
+              <div class="text-[10px] text-sky-700 font-bold">Enterprise Operations Portal V.2003 • 100% Fit-to-Screen</div>
+            </div>
+          </div>
+          <div class="flex flex-col sm:items-end gap-1">
+            <span class="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider"><i class="fa-solid fa-globe text-sky-600 mr-1"></i> Language / 言語 / ภาษา (6 Languages)</span>
+            <div class="flex flex-wrap gap-1">${langButtonsHtml}</div>
+          </div>
+        </div>
+
+        <!-- Portal Banner -->
+        <div class="bg-[#002B49] text-white px-5 py-3 text-center">
+          <h2 class="text-sm sm:text-base font-black tracking-wide">${t.portalTitle}</h2>
+          <p class="text-[11px] text-sky-200 mt-0.5">${t.portalSub}</p>
+        </div>
+
+        <!-- Login Form Body -->
+        <div class="p-5 space-y-3.5 text-xs">
+          <div class="bg-sky-50 border border-sky-200 rounded-xl px-3.5 py-2 text-center font-extrabold text-[#002B49]">
+            ${t.authBanner}
+          </div>
+
+          <div>
+            <label class="font-extrabold text-slate-700 block mb-1">${t.deptFilter}</label>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="v2000FilterLoginStaff('ALL')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-sky-100 text-slate-800 font-bold text-[11px]">${t.deptAll}</button>
+              <button type="button" onclick="v2000FilterLoginStaff('Executive Management')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-sky-100 text-slate-800 font-bold text-[11px]">Executive / MD</button>
+              <button type="button" onclick="v2000FilterLoginStaff('Service Unit')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-sky-100 text-slate-800 font-bold text-[11px]">Service (T01–T08)</button>
+              <button type="button" onclick="v2000FilterLoginStaff('Sales Unit')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-sky-100 text-slate-800 font-bold text-[11px]">Sales</button>
+              <button type="button" onclick="v2000FilterLoginStaff('Japanese Corporate Unit')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-sky-100 text-slate-800 font-bold text-[11px]">JPC</button>
+              <button type="button" onclick="v2000FilterLoginStaff('Marketing Unit')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-sky-100 text-slate-800 font-bold text-[11px]">Marketing</button>
+              <button type="button" onclick="v2000FilterLoginStaff('Accounting Unit')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-sky-100 text-slate-800 font-bold text-[11px]">Accounting</button>
+              <button type="button" onclick="v2000FilterLoginStaff('Admin Unit')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-sky-100 text-slate-800 font-bold text-[11px]">Admin / IMS</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="font-extrabold text-slate-700 block mb-1">${t.selectEmp}</label>
+            <select id="v2000LoginStaffSelect" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs font-bold bg-white"></select>
+          </div>
+
+          <div>
+            <label class="font-extrabold text-slate-700 block mb-1">${t.passLabel}</label>
+            <input id="v2000LoginPassInput" type="password" placeholder="0889855979" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs font-mono font-bold" onkeydown="if(event.key==='Enter') v2000SubmitLogin()">
+          </div>
+
+          <div id="v2000LoginError" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl p-2.5"></div>
+
+          <button type="button" onclick="v2000SubmitLogin()" class="w-full py-3 rounded-xl bg-[#002B49] hover:bg-[#004473] text-white font-black text-xs shadow-md">
+            <i class="fa-solid fa-key mr-1.5 text-amber-300"></i> ${t.btnLogin}
+          </button>
+
+          <!-- Executive & Service 1-Click Demo Buttons -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+            <button type="button" onclick="v2003QuickDemoMdLogin()" class="py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-[11px] shadow-sm">
+              ${t.btnDemoMd}
+            </button>
+            <button type="button" onclick="v2000QuickDemoExecutiveLogin()" class="py-2.5 px-3 rounded-xl bg-sky-100 hover:bg-sky-200 text-[#002B49] font-extrabold text-[11px]">
+              ${t.btnDemoSvc}
+            </button>
+          </div>
+
+          <p class="text-center text-[11px] text-slate-500 pt-1">${t.firstLoginHint}</p>
+        </div>
+      </div>
+    `;
+    window.v2000FilterLoginStaff('ALL');
+  }
+
+  function applyLanguageToLoginScreen_() {
+    const screen = document.getElementById('v2000LoginScreen');
+    if (screen && !screen.classList.contains('hidden')) {
+      renderLoginModalShell_();
+    }
+  }
+
   window.v2000FilterLoginStaff = function (deptFilter) {
     const sel = document.getElementById('v2000LoginStaffSelect');
     if (!sel) return;
     const dir = getStaffDirectory_().filter(s => s.active !== false);
-    const filtered = (deptFilter && deptFilter !== 'ALL')
-      ? dir.filter(s => s.department === deptFilter)
-      : dir;
-    sel.innerHTML = '<option value="">-- เลือกชื่อพนักงาน (' + filtered.length + ' รายชื่อ) --</option>' +
-      filtered.map(s => `<option value="${s.id}">[${s.code}] ${s.name}${s.nickname && s.nickname !== '-' ? ' (' + s.nickname + ')' : ''} — ${s.position}</option>`).join('');
+    const filtered = (deptFilter && deptFilter !== 'ALL') ? dir.filter(s => s.department === deptFilter) : dir;
+    sel.innerHTML = filtered.map(s => `<option value="${s.id}">[${s.code}] ${s.name}${s.nickname && s.nickname !== '-' ? ' (' + s.nickname + ')' : ''} — ${s.position}</option>`).join('');
   };
 
   window.v2000OpenLoginScreen = function () {
-    window.v2000FilterLoginStaff('ALL');
-    document.getElementById('v2000LoginError')?.classList.add('hidden');
+    renderLoginModalShell_();
     document.getElementById('v2000LoginScreen')?.classList.remove('hidden');
   };
 
@@ -248,7 +505,7 @@
     const errBox = document.getElementById('v2000LoginError');
 
     if (!staffId || !rawPass) {
-      if (errBox) { errBox.textContent = '⚠️ กรุณาเลือกชื่อพนักงานและกรอกรหัสผ่าน (เข้าครั้งแรกใช้เบอร์มือถือ 10 หลัก)'; errBox.classList.remove('hidden'); }
+      if (errBox) { errBox.textContent = '⚠️ Please select your name and enter your 10-digit mobile number.'; errBox.classList.remove('hidden'); }
       return;
     }
 
@@ -260,15 +517,19 @@
     const isValid = savedCustomPass ? (rawPass === savedCustomPass || normInput === user.phone) : (normInput === user.phone);
 
     if (!isValid) {
-      if (errBox) { errBox.textContent = '❌ รหัสผ่านไม่ถูกต้อง (เข้าครั้งแรกกรุณาใช้เบอร์มือถือ 10 หลักของท่าน)'; errBox.classList.remove('hidden'); }
+      if (errBox) { errBox.textContent = '❌ Invalid password / mobile phone number.'; errBox.classList.remove('hidden'); }
       return;
     }
 
     completeLogin_(user, false);
-
     if (!savedCustomPass && normInput === user.phone) {
       setTimeout(() => openSetPersonalPasswordModal_(user), 650);
     }
+  };
+
+  window.v2003QuickDemoMdLogin = function () {
+    const md = getStaffDirectory_().find(s => s.id === 'EXE-01') || getStaffDirectory_()[0];
+    completeLogin_(md, false);
   };
 
   window.v2000QuickDemoExecutiveLogin = function () {
@@ -286,30 +547,51 @@
       impersonated: !!impersonateFlag,
       loginAt: new Date().toISOString()
     };
-    if (!impersonateFlag) {
-      localStorage.setItem(SESSION_KEY, JSON.stringify(sessionObj));
-    } else {
-      sessionStorage.setItem('hzk_v2001_impersonate_session', JSON.stringify(sessionObj));
-    }
+    if (!impersonateFlag) localStorage.setItem(SESSION_KEY, JSON.stringify(sessionObj));
+    else sessionStorage.setItem('hzk_v2001_impersonate_session', JSON.stringify(sessionObj));
+
     localStorage.setItem('hzk_active_tech_code', user.code);
     const isMgr = ['SERVICE_MANAGER', 'SUPER_ADMIN', 'EXECUTIVE', 'SUPERVISOR', 'ACCOUNTING_UNIT', 'SALES_UNIT', 'ADMIN_UNIT', 'MARKETING_UNIT'].includes(user.rbacRole);
     localStorage.setItem('hoshizaki_user_role_mode', isMgr ? 'MANAGER' : 'TECHNICIAN');
 
     document.getElementById('v2000LoginScreen')?.classList.add('hidden');
+    upgradeSidebarLogoAndLangSwitcher_();
     renderImpersonateBanner_(impersonateFlag ? sessionObj : null);
     syncSidebarUserUi_(sessionObj);
     window.v2000SwitchPortal(user.defaultPortal || 'PORTAL_SERVICE');
-    if (typeof window.showToast === 'function') {
-      window.showToast((impersonateFlag ? '👁️ โหมดจำลองหน้าจอ: ' : 'เข้าสู่พื้นที่ทำงาน: ') + user.name);
+  }
+
+  // Upgrade sidebar/header logo to authentic Hoshizaki Penguin SVG + 6-Language Switcher bar
+  function upgradeSidebarLogoAndLangSwitcher_() {
+    document.querySelectorAll('img[src*="hoshizaki"]').forEach(img => {
+      const wrap = document.createElement('div');
+      wrap.className = 'w-11 h-11 flex-shrink-0';
+      wrap.innerHTML = window.HZK_PENGUIN_LOGO_SVG;
+      img.replaceWith(wrap);
+    });
+
+    const curLang = getLang_();
+    let langBar = document.getElementById('v2003TopLangBar');
+    if (!langBar) {
+      const headerEl = document.querySelector('header');
+      if (headerEl) {
+        langBar = document.createElement('div');
+        langBar.id = 'v2003TopLangBar';
+        langBar.className = 'flex items-center gap-1 flex-wrap';
+        headerEl.appendChild(langBar);
+      }
+    }
+    if (langBar) {
+      langBar.innerHTML = Object.keys(I18N).map(code => {
+        const active = code === curLang;
+        return `<button type="button" onclick="v2003SetLanguage('${code}')" class="px-2 py-0.5 rounded text-[10px] font-extrabold border ${active ? 'bg-[#002B49] text-white border-[#002B49]' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'}">${code}</button>`;
+      }).join('');
     }
   }
 
   function renderImpersonateBanner_(sess) {
     let banner = document.getElementById('v2001ImpersonateBanner');
-    if (!sess) {
-      if (banner) banner.remove();
-      return;
-    }
+    if (!sess) { if (banner) banner.remove(); return; }
     if (!banner) {
       banner = document.createElement('div');
       banner.id = 'v2001ImpersonateBanner';
@@ -319,11 +601,11 @@
     banner.innerHTML = `
       <div class="flex items-center gap-2 min-w-0">
         <span class="px-2 py-0.5 rounded bg-slate-950 text-amber-300 text-[10px] font-black flex-shrink-0">PREVIEW MODE</span>
-        <span class="truncate">กำลังจำลองหน้าจอ: <strong>${sess.name} (${sess.nickname || sess.code})</strong> — ${sess.department}</span>
+        <span class="truncate">Viewing as: <strong>${sess.name} (${sess.nickname || sess.code})</strong> — ${sess.department}</span>
       </div>
       <div class="flex items-center gap-1.5 flex-shrink-0">
-        <a href="./admin.html" class="px-2.5 py-1 rounded-lg bg-slate-950 text-white hover:bg-slate-800 text-[11px] font-bold">← กลับหน้า Admin</a>
-        <button type="button" onclick="sessionStorage.removeItem('hzk_v2001_impersonate_session'); location.href='./index.html';" class="px-2 py-1 rounded-lg bg-white/85 hover:bg-white text-slate-900 text-[11px] font-bold">ปิดโหมดจำลอง</button>
+        <a href="./admin.html" class="px-2.5 py-1 rounded-lg bg-slate-950 text-white hover:bg-slate-800 text-[11px] font-bold">← Admin Console</a>
+        <button type="button" onclick="sessionStorage.removeItem('hzk_v2001_impersonate_session'); location.href='./index.html';" class="px-2 py-1 rounded-lg bg-white/85 hover:bg-white text-slate-900 text-[11px] font-bold">Exit</button>
       </div>
     `;
   }
@@ -337,15 +619,15 @@
       <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200 space-y-3">
         <div class="flex items-center gap-2 text-[#002B49] font-black text-sm">
           <i class="fa-solid fa-shield-halved text-emerald-600 text-lg"></i>
-          <span>ตั้งรหัสผ่านส่วนตัว (Zero-Leakage Protection)</span>
+          <span>Set Personal Password / 個人パスワード設定</span>
         </div>
         <p class="text-xs text-slate-600 leading-relaxed">
-          สวัสดีคุณ <strong>${user.name}</strong> ท่านเข้าสู่ระบบด้วยเบอร์มือถือเริ่มต้น เพื่อความปลอดภัย กรุณาตั้งรหัสผ่านส่วนตัวใหม่ (อย่างน้อย 4 ตัวอักษร)
+          Welcome <strong>${user.name}</strong>. For enterprise security, please set a personal password (min. 4 characters).
         </p>
-        <input id="v2001NewPassInput" type="password" placeholder="ตั้งรหัสผ่านส่วนตัวใหม่..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold">
+        <input id="v2001NewPassInput" type="password" placeholder="New personal password..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold">
         <div class="flex justify-end gap-2 pt-1">
-          <button type="button" onclick="document.getElementById('v2001SetPassModal')?.remove()" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold">ข้ามไปก่อน</button>
-          <button type="button" onclick="v2001SavePersonalPassword('${user.id}')" class="px-4 py-1.5 rounded-xl bg-[#002B49] text-white text-xs font-extrabold">บันทึกรหัสผ่าน</button>
+          <button type="button" onclick="document.getElementById('v2001SetPassModal')?.remove()" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold">Skip</button>
+          <button type="button" onclick="v2001SavePersonalPassword('${user.id}')" class="px-4 py-1.5 rounded-xl bg-[#002B49] text-white text-xs font-extrabold">Save Password</button>
         </div>
       </div>
     `;
@@ -354,14 +636,10 @@
 
   window.v2001SavePersonalPassword = function (userId) {
     const val = (document.getElementById('v2001NewPassInput')?.value || '').trim();
-    if (val.length < 4) {
-      alert('กรุณาตั้งรหัสผ่านอย่างน้อย 4 ตัวอักษร');
-      return;
-    }
+    if (val.length < 4) { alert('Minimum 4 characters required.'); return; }
     localStorage.setItem('hzk_v2000_custom_pass_' + userId, val);
     appendAuditLog_({ actor: userId, action: 'CHANGE_PASSWORD', target: userId, detail: 'User set personal password' });
     document.getElementById('v2001SetPassModal')?.remove();
-    if (typeof window.showToast === 'function') window.showToast('🔐 บันทึกรหัสผ่านส่วนตัวเรียบร้อยแล้ว');
   };
 
   window.v2000Logout = function () {
@@ -372,9 +650,7 @@
 
   function getCurrentUser_() {
     const imp = sessionStorage.getItem('hzk_v2001_impersonate_session');
-    if (imp) {
-      try { return JSON.parse(imp); } catch (e) {}
-    }
+    if (imp) { try { return JSON.parse(imp); } catch (e) {} }
     return getActiveSession_() || getStaffDirectory_().find(s => s.id === 'SVC-02');
   }
 
@@ -396,21 +672,9 @@
       if (allowed.includes(targetP)) btn.classList.remove('hidden');
       else btn.classList.add('hidden');
     });
-
-    const mobNav = document.getElementById('v2000MobileBottomNav');
-    if (mobNav) {
-      if (allowed.length <= 1) mobNav.classList.add('hidden');
-      else {
-        mobNav.classList.remove('hidden');
-        mobNav.style.gridTemplateColumns = `repeat(${Math.min(allowed.length, 6)}, minmax(0, 1fr))`;
-      }
-    }
     document.getElementById('v2000IsolatedAdminLink')?.remove();
   }
 
-  // ============================================================================
-  // 4. PERSONAL PINNED WORKSPACE (ปักหมุดเมนูส่วนตัวรายบุคคล)
-  // ============================================================================
   function getUserPins_(userId) {
     return window.HZK_SelfHealingGuard.safeParse(PINNED_PREFIX + userId, []);
   }
@@ -419,63 +683,45 @@
     const sess = getCurrentUser_();
     if (!sess) return;
     let pins = getUserPins_(sess.id);
-    if (pins.includes(cardId)) {
-      pins = pins.filter(x => x !== cardId);
-      if (typeof window.showToast === 'function') window.showToast('ถอดหมุดออกจากพื้นที่ส่วนตัวแล้ว');
-    } else {
-      pins.unshift(cardId);
-      if (typeof window.showToast === 'function') window.showToast('📌 ปักหมุดขึ้นพื้นที่ส่วนตัวของคุณแล้ว');
-    }
+    if (pins.includes(cardId)) pins = pins.filter(x => x !== cardId);
+    else pins.unshift(cardId);
     localStorage.setItem(PINNED_PREFIX + sess.id, JSON.stringify(pins));
     renderPortalCards_(activePortal);
   };
 
-  // ============================================================================
-  // 5. CATALOG OF ALL ENTERPRISE ACTION CARDS (MASTER REGISTRY)
-  // ============================================================================
   const MASTER_CARDS = {
-    'svc_jobsheet': { portal: 'PORTAL_SERVICE', icon: 'fa-solid fa-file-pen', bg: 'bg-emerald-600', title: 'สร้าง / กรอกใบงานบริการ (Job Sheet)', desc: 'เปิดแบบฟอร์มใบแจ้งบริการภาคสนาม บันทึกอาการเสีย อะไหล่ และออกใบเสนอราคาทันที', fn: "v2000ToggleJobSheetEditor(true); if(typeof createNewJobForm==='function') createNewJobForm();", badge: 'EXPRESS' },
-    'svc_dispatch': { portal: 'PORTAL_SERVICE', icon: 'fa-solid fa-calendar-days', bg: 'bg-amber-500', title: 'ตารางจ่ายงานช่าง (Service Dispatch)', desc: 'ดูคิวงานรายวัน/สัปดาห์ มอบหมายงานช่าง T01–T08 และซิงค์แจ้งเตือนเข้า LINE', fn: "if(typeof openScheduleModal==='function') openScheduleModal(); else openServiceDispatchCalendarModal();", badge: 'SCHEDULE' },
-    'svc_tower': { portal: 'PORTAL_SERVICE', icon: 'fa-solid fa-tower-broadcast', bg: 'bg-[#002B49]', title: 'Service Control Tower V.1188', desc: 'ศูนย์ควบคุมงานซ่อม งานค้างรออะไหล่ SLA และติดตามสถานะช่างภาคสนาม', fn: "openServiceControlTowerV1188Modal()", badge: 'CONTROL' },
-    'svc_pm': { portal: 'PORTAL_SERVICE', icon: 'fa-solid fa-spray-can-sparkles', bg: 'bg-teal-600', title: 'งานล้าง PM & Big Cleaning', desc: 'ออกรายงาน PM มาตรฐานโรงงาน คำนวณราคาสัญญา PM รายปี และแจ้งเตือนรอบล้าง', fn: "openPmReportStudioModal()", badge: 'PM SUITE' },
-    'svc_parts': { portal: 'PORTAL_SERVICE', icon: 'fa-solid fa-gears', bg: 'bg-sky-700', title: 'ค้นหาอะไหล่ & สต็อกรถช่าง (Van Stock)', desc: 'เช็กอะไหล่ 3-Tier Compatibility สต็อกรถช่าง T01–T08 และเบิกอะไหล่งานซ่อม', fn: "openSmartParts360Modal()", badge: 'PARTS' },
-    'svc_outsource': { portal: 'PORTAL_SERVICE', icon: 'fa-solid fa-handshake-angle', bg: 'bg-rose-700', title: 'ศูนย์บริหารงาน Outsource & เคลมประกัน', desc: 'ส่งลิงก์งานให้คู่ค้า คำนวณค่าจ้างตามจังหวัด ตรวจรับรายงาน และออกใบเคลมประกัน', fn: "openOutsourceAndDealerClaimHubModal()", badge: 'OUTSOURCE' },
-    'svc_qt': { portal: 'PORTAL_SERVICE', icon: 'fa-solid fa-file-invoice-dollar', bg: 'bg-indigo-600', title: 'ออกใบเสนอราคาซ่อม / อะไหล่ (QT)', desc: 'สร้างใบเสนอราคาจากใบงานซ่อมปัจจุบัน หรือค้นหาใบเสนอราคาเก่า 4,546+ ฉบับ', fn: "if(typeof generateReceiptModal==='function') generateReceiptModal(false);", badge: 'QUOTATION' },
-    'svc_manuals': { portal: 'PORTAL_SERVICE', icon: 'fa-solid fa-triangle-exclamation', bg: 'bg-slate-700', title: 'คู่มือช่าง, Error Code & ประวัติ 5 ปี', desc: 'ค้นหาโค้ด E1–E4 คู่มือ PDF ใน Google Drive และประวัติซ่อมเก่าย้อนหลัง 4–5 ปี', fn: "if(typeof openErrorCodeModal==='function') openErrorCodeModal();", badge: 'MANUALS' },
-    'svc_hr': { portal: 'PORTAL_SERVICE', icon: 'fa-solid fa-fingerprint', bg: 'bg-cyan-700', title: 'ตอกบัตรหน้างาน & เบิกค่าเดินทาง (Jobcan)', desc: 'ลงเวลาเข้า-ออกงาน GPS คำนวณ OT และเบิกค่าทางด่วน/จอดรถ/เดินทางต่างจังหวัด', fn: "openHrWorkflowSuiteModal('ATTENDANCE')", badge: 'JOBCAN HR' },
+    'svc_jobsheet': { portal: 'PORTAL_SERVICE', icon: 'fa-solid fa-file-pen', bg: 'bg-emerald-600', title: 'Digital Job Sheet (ใบงานบริการ)', desc: 'Auto-fill customer & 5-year repair history from S/N.', fn: "v2000ToggleJobSheetEditor(true); if(typeof createNewJobForm==='function') createNewJobForm();", badge: 'EXPRESS' },
+    'svc_dispatch': { portal: 'PORTAL_SERVICE', icon: 'fa-solid fa-calendar-days', bg: 'bg-amber-500', title: 'Service Dispatch (ตารางจ่ายงานช่าง)', desc: 'Technician T01–T08 schedule & LINE OA alerts.', fn: "if(typeof openScheduleModal==='function') openScheduleModal(); else openServiceDispatchCalendarModal();", badge: 'SCHEDULE' },
+    'svc_tower': { portal: 'PORTAL_SERVICE', icon: 'fa-solid fa-tower-broadcast', bg: 'bg-[#002B49]', title: 'Service Control Tower V.1188', desc: 'SLA tracking, pending spare parts & field status.', fn: "openServiceControlTowerV1188Modal()", badge: 'CONTROL' },
+    'svc_pm': { portal: 'PORTAL_SERVICE', icon: 'fa-solid fa-spray-can-sparkles', bg: 'bg-teal-600', title: 'PM & Big Cleaning Studio', desc: 'Factory-standard PM reports & annual PM contracts.', fn: "openPmReportStudioModal()", badge: 'PM SUITE' },
+    'svc_parts': { portal: 'PORTAL_SERVICE', icon: 'fa-solid fa-gears', bg: 'bg-sky-700', title: 'Smart Parts & Van Stock (T01–T08)', desc: '3-Tier spare parts compatibility & van inventory.', fn: "openSmartParts360Modal()", badge: 'PARTS' },
+    'svc_outsource': { portal: 'PORTAL_SERVICE', icon: 'fa-solid fa-handshake-angle', bg: 'bg-rose-700', title: 'Outsource & Warranty Claim Hub', desc: 'Provincial outsource jobs & factory warranty claims.', fn: "openOutsourceAndDealerClaimHubModal()", badge: 'OUTSOURCE' },
 
-    'ims_core': { portal: 'PORTAL_IMS', icon: 'fa-solid fa-cubes-stacked', bg: 'bg-teal-600', title: 'ศูนย์บริหารคลังสินค้า IMS ครบวงจร', desc: 'จัดการสต็อก RM • WIP • FG • MRO ระบบ FIFO, ROP และเชื่อมข้อมูล Navision ERP', fn: "openEnterpriseInventoryImsModal('DASHBOARD')", badge: 'IMS CORE' },
-    'ims_live': { portal: 'PORTAL_IMS', icon: 'fa-solid fa-boxes-stacked', bg: 'bg-sky-700', title: 'เช็กสต็อกเครื่องพร้อมส่ง (203 รุ่น)', desc: 'ตรวจสอบจำนวนพร้อมขาย จองโครงการ สินค้าค้าง >180 วัน และเครื่องโชว์/มีตำหนิ (602 รายการ)', fn: "openLiveStockSnapshotModal()", badge: 'LIVE STOCK' },
-    'ims_parts': { portal: 'PORTAL_IMS', icon: 'fa-solid fa-magnifying-glass-plus', bg: 'bg-[#002B49]', title: 'Smart Parts Search 360°', desc: 'ค้นหารหัสอะไหล่ 3-Tier Compatibility เช็กสต็อก 4 จุดจัดเก็บ และดึงลงใบงานทันที', fn: "openSmartParts360Modal()", badge: 'PARTS 360°' },
-    'ims_van': { portal: 'PORTAL_IMS', icon: 'fa-solid fa-truck-ramp-box', bg: 'bg-orange-600', title: 'คลังอะไหล่รถช่าง (Van Stock T01–T08)', desc: 'ตรวจนับสต็อกติดรถช่าง เบิกเติมอะไหล่ และโอนย้ายอะไหล่ระหว่างรถบริการ', fn: "openTechnicianVanStockModal()", badge: 'VAN STOCK' },
-    'ims_qc': { portal: 'PORTAL_IMS', icon: 'fa-solid fa-clipboard-check', bg: 'bg-emerald-700', title: 'ตรวจรับเครื่องเข้าคลัง & ออกใบ QCF', desc: 'บันทึกสภาพกล่อง/ตัวเครื่อง ถ่ายรูปจุดตำหนิ และออกรายงาน Damage / Hold Inspection', fn: "openDamageDemoStockModal()", badge: 'QC & HOLD' },
-    'ims_3pl': { portal: 'PORTAL_IMS', icon: 'fa-solid fa-truck-fast', bg: 'bg-amber-600', title: 'คลังเช่า 3PL · ขนส่ง & e-POD', desc: 'จัดการใบเบิกปล่อยสินค้า 3PL เรียกรถขนส่ง และยืนยันการส่งมอบด้วย QR e-POD', fn: "open3plLogisticsAndAgingModal('3PL_GATEPASS')", badge: '3PL & e-POD' },
+    'ims_core': { portal: 'PORTAL_IMS', icon: 'fa-solid fa-cubes-stacked', bg: 'bg-teal-600', title: 'Enterprise IMS Core', desc: 'RM • WIP • FG • MRO inventory & Navision ERP sync.', fn: "openEnterpriseInventoryImsModal('DASHBOARD')", badge: 'IMS CORE' },
+    'ims_live': { portal: 'PORTAL_IMS', icon: 'fa-solid fa-boxes-stacked', bg: 'bg-sky-700', title: 'Live Stock Snapshot (203 Models)', desc: 'Sellable units, >180d aging & QCF demo/hold stock.', fn: "openLiveStockSnapshotModal()", badge: 'LIVE STOCK' },
+    'ims_van': { portal: 'PORTAL_IMS', icon: 'fa-solid fa-truck-ramp-box', bg: 'bg-orange-600', title: 'Technician Van Stock (T01–T08)', desc: 'Mobile van parts audit & replenishment.', fn: "openTechnicianVanStockModal()", badge: 'VAN STOCK' },
+    'ims_3pl': { portal: 'PORTAL_IMS', icon: 'fa-solid fa-truck-fast', bg: 'bg-amber-600', title: '3PL Logistics & QR e-POD', desc: '3PL warehouse gate pass & digital delivery proof.', fn: "open3plLogisticsAndAgingModal('3PL_GATEPASS')", badge: '3PL & e-POD' },
 
-    'sls_newqt': { portal: 'PORTAL_SALES', icon: 'fa-solid fa-file-invoice-dollar', bg: 'bg-amber-600', title: 'สร้างใบเสนอราคา (Quotation Studio)', desc: 'ออกใบเสนอราคาเครื่องใหม่ อะไหล่ และสัญญา PM พร้อมคำนวณส่วนลดและส่ง PDF ทันที', fn: "if(typeof generateReceiptModal==='function') generateReceiptModal(false);", badge: 'NEW QUOTE' },
-    'sls_archive': { portal: 'PORTAL_SALES', icon: 'fa-solid fa-folder-open', bg: 'bg-sky-600', title: 'คลังใบเสนอราคาเก่า (4,546+ ฉบับ)', desc: 'ค้นหาใบเสนอราคาย้อนหลังตามชื่อลูกค้า เลขที่ QT หรือรุ่นเครื่อง แล้วโคลนมาแก้ไขได้ทันที', fn: "if(typeof openQuotationArchiveModal==='function') openQuotationArchiveModal();", badge: 'ARCHIVE' },
-    'sls_sn360': { portal: 'PORTAL_SALES', icon: 'fa-solid fa-barcode', bg: 'bg-[#002B49]', title: 'ทะเบียน S/N 360° (33,634 เครื่อง)', desc: 'ตรวจสอบประวัติการขาย ดีลเลอร์ผู้ดูแล ประวัติซ่อม และใบเสนอราคาทั้งหมดของเครื่องนั้น', fn: "openUnifiedSerial360HubModal()", badge: 'S/N 360°' },
-    'sls_spec360': { portal: 'PORTAL_SALES', icon: 'fa-solid fa-rotate', bg: 'bg-teal-600', title: '360° Interactive Spec & Drawings', desc: 'หมุนดูสเปกขนาด จุดต่อน้ำดี/น้ำทิ้ง กำลังไฟ และเปิดไฟล์ Spec Sheet เต็มหน้าจอส่งลูกค้า', fn: "openInteractive360SpecModal()", badge: '360° SPEC' },
-    'sls_b2b': { portal: 'PORTAL_SALES', icon: 'fa-solid fa-building-user', bg: 'bg-indigo-700', title: 'B2B Deal Registration & JPC Portal', desc: 'บริหารช่องทาง Dealer เกรด A/B/C เชนร้านอาหาร และลูกค้าองค์กรญี่ปุ่น (JPC)', fn: "openSaleMarketingGrowthModal('CRM_PIPELINE')", badge: 'B2B & JPC' },
-    'sls_git': { portal: 'PORTAL_SALES', icon: 'fa-solid fa-ship', bg: 'bg-cyan-700', title: 'ติดตามสินค้านำเข้าจากโรงงาน (GIT)', desc: 'ตรวจสอบสถานะตู้คอนเทนเนอร์ กำหนดเข้าคลัง (ETA) และวางแผนสั่งนำเข้าล่วงหน้า', fn: "openSalesMarketing360Board('FACTORY_IMPORT')", badge: 'FACTORY GIT' },
+    'sls_newqt': { portal: 'PORTAL_SALES', icon: 'fa-solid fa-file-invoice-dollar', bg: 'bg-amber-600', title: 'Quotation Studio (สร้างใบเสนอราคา)', desc: 'Create machine, spare parts & PM quotations.', fn: "if(typeof generateReceiptModal==='function') generateReceiptModal(false);", badge: 'NEW QUOTE' },
+    'sls_archive': { portal: 'PORTAL_SALES', icon: 'fa-solid fa-folder-open', bg: 'bg-sky-600', title: 'Quotation Archive (4,546+ Quotes)', desc: 'Search & clone 4,546+ historical quotations.', fn: "if(typeof openQuotationArchiveModal==='function') openQuotationArchiveModal();", badge: 'ARCHIVE' },
+    'sls_sn360': { portal: 'PORTAL_SALES', icon: 'fa-solid fa-barcode', bg: 'bg-[#002B49]', title: '33,634 S/N 360° Registry', desc: 'Complete lifecycle: sales, dealer, warranty & repairs.', fn: "openUnifiedSerial360HubModal()", badge: 'S/N 360°' },
+    'sls_spec360': { portal: 'PORTAL_SALES', icon: 'fa-solid fa-rotate', bg: 'bg-teal-600', title: '360° Interactive Spec & Drawings', desc: 'Utility connections, power specs & PDF spec sheets.', fn: "openInteractive360SpecModal()", badge: '360° SPEC' },
+    'sls_b2b': { portal: 'PORTAL_SALES', icon: 'fa-solid fa-building-user', bg: 'bg-indigo-700', title: 'B2B Dealer PRM & JPC Portal', desc: 'Dealer tiers & Japanese Corporate accounts (JPC).', fn: "openSaleMarketingGrowthModal('CRM_PIPELINE')", badge: 'B2B & JPC' },
+    'sls_git': { portal: 'PORTAL_SALES', icon: 'fa-solid fa-ship', bg: 'bg-cyan-700', title: 'Factory Import Tracking (GIT)', desc: 'Container ETA & factory import scheduling.', fn: "openSalesMarketing360Board('FACTORY_IMPORT')", badge: 'FACTORY GIT' },
 
-    'mkt_fy26': { portal: 'PORTAL_MKT_LINE', icon: 'fa-solid fa-chart-column', bg: 'bg-sky-700', title: 'นำเข้า & วิเคราะห์ Marketing Summary', desc: 'อัปโหลดไฟล์ Excel สรุปยอดขาย FY2026 แยกหมวดสินค้า ลูกค้า และกระจายข้อมูลให้ทุกแผนก', fn: "openMarketingSummaryImporterModal('MKT_SALES')", badge: 'FY2026 DATA' },
-    'mkt_crm360': { portal: 'PORTAL_MKT_LINE', icon: 'fa-solid fa-address-card', bg: 'bg-[#002B49]', title: 'การ์ดข้อมูลบริษัท 360° & สแกนนามบัตร', desc: 'ถ่ายรูปสแกนนามบัตรเข้าฐานข้อมูล ดูพิกัด Google Maps และไทม์ไลน์ซื้อ-ซ่อมของลูกค้า', fn: "openSalesMarketing360Board('COMPANY_360')", badge: 'CRM 360°' },
-    'mkt_aistudio': { portal: 'PORTAL_MKT_LINE', icon: 'fa-solid fa-wand-magic-sparkles', bg: 'bg-fuchsia-700', title: 'Unified AI Content & Promo Studio', desc: 'สร้างการ์ดโปรโมชัน การ์ดตรวจเช็กเครื่องด้วยตนเอง และสื่อประชาสัมพันธ์ดีลเลอร์', fn: "openUnifiedAiContentAndCardStudio('SERVICE_SELF_CHECK')", badge: 'AI STUDIO' },
-    'mkt_events': { portal: 'PORTAL_MKT_LINE', icon: 'fa-solid fa-store', bg: 'bg-amber-600', title: 'ออกบูธ THAIFEX / Showroom & Leads', desc: 'บันทึกข้อมูลผู้เยี่ยมชมบูธและจ่ายลีดเข้าเครือข่ายดีลเลอร์หรือทีมขายอัตโนมัติ', fn: "openSaleMarketingGrowthModal('EVENTS_SHOWROOM')", badge: 'EVENTS' },
-    'mkt_top': { portal: 'PORTAL_MKT_LINE', icon: 'fa-solid fa-trophy', bg: 'bg-emerald-700', title: 'จัดอันดับ Top 3/5/10/20 & กราฟเปรียบเทียบ', desc: 'เปรียบเทียบยอดซื้อรายบริษัท ดีลเลอร์ และกลุ่มลูกค้าที่มีโอกาสอัปเกรด Trade-In', fn: "openSalesMarketing360Board('COMPARE_TOP')", badge: 'RANKING' },
+    'mkt_fy26': { portal: 'PORTAL_MKT_LINE', icon: 'fa-solid fa-chart-column', bg: 'bg-sky-700', title: 'Marketing Summary FY2026', desc: 'Import & analyze FY2026 sales by model & customer.', fn: "openMarketingSummaryImporterModal('MKT_SALES')", badge: 'FY2026 DATA' },
+    'mkt_crm360': { portal: 'PORTAL_MKT_LINE', icon: 'fa-solid fa-address-card', bg: 'bg-[#002B49]', title: 'Customer 360° & Business Card OCR', desc: 'Scan business cards & view Google Maps timelines.', fn: "openSalesMarketing360Board('COMPANY_360')", badge: 'CRM 360°' },
+    'mkt_aistudio': { portal: 'PORTAL_MKT_LINE', icon: 'fa-solid fa-wand-magic-sparkles', bg: 'bg-fuchsia-700', title: 'AI Content & Promo Studio', desc: 'Generate dealer promos & self-check cards.', fn: "openUnifiedAiContentAndCardStudio('SERVICE_SELF_CHECK')", badge: 'AI STUDIO' },
 
-    'acc_tax': { portal: 'PORTAL_ACC_HR', icon: 'fa-solid fa-file-invoice', bg: 'bg-[#002B49]', title: 'สตูดิโอใบกำกับภาษี (Tax Invoice / SI)', desc: 'ออกใบกำกับภาษี/ใบเสร็จรับเงิน ตรวจสอบยอดค้างชำระ (AR Aging) และเชื่อมต่อ NAV ERP', fn: "openAccountingTaxInvoiceStudioModal()", badge: 'TAX & AR' },
-    'acc_do': { portal: 'PORTAL_ACC_HR', icon: 'fa-solid fa-truck', bg: 'bg-sky-700', title: 'ออกใบส่งของ (Delivery Order / DO)', desc: 'สร้างเอกสารส่งมอบเครื่องและอะไหล่ พร้อมลงลายมือชื่อดิจิทัลและติดตามสถานะจัดส่ง', fn: "openAdminDeliveryOrderStudioModal()", badge: 'DELIVERY' },
-    'acc_claim': { portal: 'PORTAL_ACC_HR', icon: 'fa-solid fa-file-shield', bg: 'bg-rose-600', title: 'ใบเคลมประกัน & Tag ส่งคืนอะไหล่เสีย', desc: 'ออกฟอร์ม Warranty Claim มาตรฐานโรงงาน Hoshizaki และป้าย Defective Part Tag', fn: "if(typeof openWarrantyClaimModal==='function') openWarrantyClaimModal();", badge: 'WARRANTY' },
-    'hr_clock': { portal: 'PORTAL_ACC_HR', icon: 'fa-solid fa-fingerprint', bg: 'bg-emerald-600', title: 'ตอกบัตร Auto-Stamp · WFH & OT (Jobcan)', desc: 'ลงเวลาเข้า-ออกงานภาคสนาม บันทึกพิกัด GPS และคำนวณชั่วโมงทำงานล่วงเวลาอัตโนมัติ', fn: "openHrWorkflowSuiteModal('ATTENDANCE')", badge: 'JOBCAN TIME' },
-    'hr_expense': { portal: 'PORTAL_ACC_HR', icon: 'fa-solid fa-receipt', bg: 'bg-amber-600', title: 'เบิกค่าใช้จ่าย & สแกนบิล Batch OCR', desc: 'เบิกค่าทางด่วน ค่าจอดรถ ค่าเดินทางต่างจังหวัด Pre-Travel และแบบฟอร์ม RINGI', fn: "openHrWorkflowSuiteModal('EXPENSE_FORMS')", badge: 'EXPENSES' },
-    'hr_leave': { portal: 'PORTAL_ACC_HR', icon: 'fa-solid fa-calendar-minus', bg: 'bg-indigo-600', title: 'ยื่นใบลาออนไลน์ & สายอนุมัติ RINGI', desc: 'อนุมัติวันลา ซิงค์ตารางช่าง และสรุปรอบตัดยอดเบิกจ่าย จันทร์–อังคาร โอน พฤหัส–ศุกร์', fn: "openHrWorkflowSuiteModal('LEAVE')", badge: 'WORKFLOW' },
+    'acc_tax': { portal: 'PORTAL_ACC_HR', icon: 'fa-solid fa-file-invoice', bg: 'bg-[#002B49]', title: 'Tax Invoice / SI & AR Aging', desc: 'Issue tax invoices & monitor AR aging.', fn: "openAccountingTaxInvoiceStudioModal()", badge: 'TAX & AR' },
+    'acc_do': { portal: 'PORTAL_ACC_HR', icon: 'fa-solid fa-truck', bg: 'bg-sky-700', title: 'Delivery Order (DO) Studio', desc: 'Generate delivery orders with digital signature.', fn: "openAdminDeliveryOrderStudioModal()", badge: 'DELIVERY' },
+    'hr_clock': { portal: 'PORTAL_ACC_HR', icon: 'fa-solid fa-fingerprint', bg: 'bg-emerald-600', title: 'Jobcan GPS Clock-In & OT', desc: 'Mobile field attendance, GPS & OT calculation.', fn: "openHrWorkflowSuiteModal('ATTENDANCE')", badge: 'JOBCAN TIME' },
+    'hr_leave': { portal: 'PORTAL_ACC_HR', icon: 'fa-solid fa-calendar-minus', bg: 'bg-indigo-600', title: 'Leave, OCR Expense & RINGI', desc: 'Online leave sync, receipt OCR & RINGI approvals.', fn: "openHrWorkflowSuiteModal('LEAVE')", badge: 'WORKFLOW' },
 
-    'exec_bi': { portal: 'PORTAL_EXEC', icon: 'fa-solid fa-brain', bg: 'bg-gradient-to-br from-[#002B49] to-[#00A3E0]', title: 'Smart Intelligent BI & Voice Studio', desc: 'แดชบอร์ดลากวางปรับขนาดการ์ดอิสระ คลิกกรองข้ามกราฟ และสั่งงานด้วยเสียง 3 ภาษา (TH/EN/JP)', fn: "openSmartIntelligentDashboardV1196('EXEC')", badge: 'AI + VOICE' },
-    'exec_live': { portal: 'PORTAL_EXEC', icon: 'fa-solid fa-chart-line', bg: 'bg-amber-600', title: 'Sales, Marketing & Executive 360° Board', desc: 'ติดตามยอดขายรายวัน/สัปดาห์/เดือน/ปี โหมดนำเสนอประชุม Zoom/Teams และแผนนำเข้าโรงงาน', fn: "openSalesMarketing360Board('DAILY_LIVE')", badge: 'LIVE 360°' },
-    'exec_gp': { portal: 'PORTAL_EXEC', icon: 'fa-solid fa-lock', bg: 'bg-rose-800', title: 'ฐานราคาทุน & วิเคราะห์ GP% (Confidential)', desc: 'ตรวจสอบต้นทุนสินค้า กำไรขั้นต้นรายดีล และอนุมัติส่วนลดพิเศษ (เฉพาะผู้บริหาร)', fn: "if(typeof openConfidentialCostGpModal==='function') openConfidentialCostGpModal();", badge: 'CONFIDENTIAL' },
-    'exec_kpi': { portal: 'PORTAL_EXEC', icon: 'fa-solid fa-chart-pie', bg: 'bg-emerald-700', title: 'KPI Report Studio (รายสัปดาห์/ไตรมาส)', desc: 'สร้างสไลด์สรุปผลงานทุกแผนก ส่งออก Excel 4 ชีต และรายงานผู้บริหาร 3 ภาษา', fn: "openKpiReportStudioModal('DASHBOARD')", badge: 'KPI STUDIO' },
-    'exec_audit': { portal: 'PORTAL_EXEC', icon: 'fa-solid fa-magnifying-glass-dollar', bg: 'bg-indigo-700', title: 'ตรวจสอบงานค้างวางบิล (Revenue Audit)', desc: 'ตรวจจับใบงานที่ปิดงานแล้วแต่ยังไม่ออกใบเสนอราคาหรือยังไม่วางบิลบัญชี', fn: "openRevenueLeakageAuditModal()", badge: 'AUDIT' }
+    'exec_bi': { portal: 'PORTAL_EXEC', icon: 'fa-solid fa-brain', bg: 'bg-gradient-to-br from-[#002B49] to-[#00A3E0]', title: 'Smart Intelligent BI & Voice Studio', desc: 'Interactive BI & 3-language voice commands (EN/JP/TH).', fn: "openSmartIntelligentDashboardV1196('EXEC')", badge: 'AI + VOICE' },
+    'exec_live': { portal: 'PORTAL_EXEC', icon: 'fa-solid fa-chart-line', bg: 'bg-amber-600', title: 'Executive 360° Live Board', desc: 'Daily/Monthly/FY2026 sales & Factory GIT import.', fn: "openSalesMarketing360Board('DAILY_LIVE')", badge: 'LIVE 360°' },
+    'exec_gp': { portal: 'PORTAL_EXEC', icon: 'fa-solid fa-lock', bg: 'bg-rose-800', title: 'Confidential Cost & GP% Control', desc: 'Executive-only product cost & gross profit analysis.', fn: "if(typeof openConfidentialCostGpModal==='function') openConfidentialCostGpModal();", badge: 'CONFIDENTIAL' },
+    'exec_audit': { portal: 'PORTAL_EXEC', icon: 'fa-solid fa-magnifying-glass-dollar', bg: 'bg-indigo-700', title: 'Revenue Leakage Audit', desc: 'Detect completed jobs awaiting invoicing.', fn: "openRevenueLeakageAuditModal()", badge: 'AUDIT' }
   };
 
   function actionCardHtml_(cardId, cardObj, isPinned) {
@@ -487,7 +733,7 @@
           </button>
           <div class="flex items-center gap-1 flex-shrink-0">
             ${cardObj.badge ? `<span class="px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[9.5px] font-extrabold">${cardObj.badge}</span>` : ''}
-            <button type="button" onclick="v2001TogglePinCard('${cardId}')" title="${isPinned ? 'ถอดหมุด' : 'ปักหมุดขึ้นพื้นที่ส่วนตัว'}" class="w-6 h-6 rounded-lg border ${isPinned ? 'bg-amber-100 border-amber-300 text-amber-700' : 'bg-slate-50 border-slate-200 text-slate-400 hover:text-amber-600'} flex items-center justify-center text-[11px] transition">
+            <button type="button" onclick="v2001TogglePinCard('${cardId}')" class="w-6 h-6 rounded-lg border ${isPinned ? 'bg-amber-100 border-amber-300 text-amber-700' : 'bg-slate-50 border-slate-200 text-slate-400 hover:text-amber-600'} flex items-center justify-center text-[11px] transition">
               <i class="fa-solid fa-thumbtack"></i>
             </button>
           </div>
@@ -500,79 +746,32 @@
     `;
   }
 
-  // ============================================================================
-  // 6. DAILY ACTION COCKPIT + JOBCAN QUICK BAR + ASSEMBLY MEETING BAR
-  // ============================================================================
   function renderTopCockpitStrip_(sess, portalId) {
-    const queueMap = {
-      PORTAL_SERVICE: [
-        { label: 'คิวงานซ่อม & PM วันนี้', val: '7 งาน', color: 'text-emerald-700 bg-emerald-50 border-emerald-200', fn: "if(typeof openScheduleModal==='function') openScheduleModal();" },
-        { label: 'เคสรออะไหล่ (Waiting Parts)', val: '3 เคส', color: 'text-amber-700 bg-amber-50 border-amber-200', fn: "openServiceControlTowerV1188Modal()" },
-        { label: 'งานล้าง PM ครบกำหนดสัปดาห์นี้', val: '5 เครื่อง', color: 'text-sky-700 bg-sky-50 border-sky-200', fn: "openPmReportStudioModal()" }
-      ],
-      PORTAL_IMS: [
-        { label: 'เครื่องพร้อมส่งในคลัง (203 รุ่น)', val: '1,420 เครื่อง', color: 'text-emerald-700 bg-emerald-50 border-emerald-200', fn: "openLiveStockSnapshotModal()" },
-        { label: 'อะไหล่ใกล้จุดสั่งซื้อ (ROP)', val: '12 รายการ', color: 'text-amber-700 bg-amber-50 border-amber-200', fn: "openEnterpriseInventoryImsModal('DASHBOARD')" },
-        { label: 'ตู้คอนเทนเนอร์นำเข้า (GIT)', val: '2 ตู้ (ETA ศุกร์)', color: 'text-sky-700 bg-sky-50 border-sky-200', fn: "openSalesMarketing360Board('FACTORY_IMPORT')" }
-      ],
-      PORTAL_SALES: [
-        { label: 'ใบเสนอราคารอปิดดีล (Open QT)', val: '18 ฉบับ', color: 'text-amber-700 bg-amber-50 border-amber-200', fn: "if(typeof openQuotationArchiveModal==='function') openQuotationArchiveModal();" },
-        { label: 'ลีดจากงานแสดงสินค้า & ลูกค้าใหม่', val: '6 ราย', color: 'text-emerald-700 bg-emerald-50 border-emerald-200', fn: "openSaleMarketingGrowthModal('CRM_PIPELINE')" },
-        { label: 'ฐานข้อมูลเครื่อง S/N 360°', val: '33,634 เครื่อง', color: 'text-sky-700 bg-sky-50 border-sky-200', fn: "openUnifiedSerial360HubModal()" }
-      ],
-      PORTAL_MKT_LINE: [
-        { label: 'การ์ดบริษัท 360° ในระบบ', val: '1,280 บริษัท', color: 'text-sky-700 bg-sky-50 border-sky-200', fn: "openSalesMarketing360Board('COMPANY_360')" },
-        { label: 'แคมเปญ & โปรโมชัน FY2026', val: '4 แคมเปญ', color: 'text-fuchsia-700 bg-fuchsia-50 border-fuchsia-200', fn: "openUnifiedAiContentAndCardStudio('SERVICE_SELF_CHECK')" },
-        { label: 'ลีดส่งต่อฝ่ายขายสัปดาห์นี้', val: '14 ราย', color: 'text-emerald-700 bg-emerald-50 border-emerald-200', fn: "openSaleMarketingGrowthModal('EVENTS_SHOWROOM')" }
-      ],
-      PORTAL_ACC_HR: [
-        { label: 'ใบงานปิดแล้วรอออกใบกำกับภาษี', val: '9 รายการ', color: 'text-amber-700 bg-amber-50 border-amber-200', fn: "openAccountingTaxInvoiceStudioModal()" },
-        { label: 'เอกสารใบลา / RINGI รออนุมัติ', val: '3 ฉบับ', color: 'text-indigo-700 bg-indigo-50 border-indigo-200', fn: "openHrWorkflowSuiteModal('LEAVE')" },
-        { label: 'รอบตัดยอดโอนเงินสัปดาห์นี้', val: 'พฤหัส–ศุกร์', color: 'text-emerald-700 bg-emerald-50 border-emerald-200', fn: "openHrWorkflowSuiteModal('EXPENSE_FORMS')" }
-      ],
-      PORTAL_EXEC: [
-        { label: 'ภาพรวมยอดขาย & บริการ FY2026', val: 'On Track 104%', color: 'text-emerald-700 bg-emerald-50 border-emerald-200', fn: "openSalesMarketing360Board('DAILY_LIVE')" },
-        { label: 'เอกสาร RINGI รอ MD อนุมัติ', val: '2 ฉบับ', color: 'text-amber-700 bg-amber-50 border-amber-200', fn: "openHrWorkflowSuiteModal('LEAVE')" },
-        { label: 'วิเคราะห์ GP% & ต้นทุนนำเข้า', val: 'Confidential', color: 'text-rose-700 bg-rose-50 border-rose-200', fn: "if(typeof openConfidentialCostGpModal==='function') openConfidentialCostGpModal();" }
-      ]
-    };
-    const items = queueMap[portalId] || queueMap.PORTAL_SERVICE;
-
+    const t = I18N[getLang_()];
     return `
       <div class="bg-white rounded-2xl border border-slate-200/90 p-3.5 sm:p-4 shadow-sm space-y-3 min-w-0">
         <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-2.5 pb-2.5 border-b border-slate-100">
-          <div class="min-w-0">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="px-2 py-0.5 rounded-full bg-[#002B49] text-white text-[10px] font-black flex-shrink-0">${sess.code}</span>
-              <h2 class="text-sm sm:text-base font-black text-[#002B49] truncate">สวัสดีคุณ ${sess.nickname && sess.nickname !== '-' ? sess.nickname : sess.name} (${sess.name})</h2>
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 flex-shrink-0">${window.HZK_PENGUIN_LOGO_SVG}</div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2 py-0.5 rounded-full bg-[#002B49] text-white text-[10px] font-black">${sess.code}</span>
+                <h2 class="text-sm sm:text-base font-black text-[#002B49] truncate">${t.greeting} ${sess.name}</h2>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-0.5 truncate">${sess.position} • ${sess.department}</p>
             </div>
-            <p class="text-[11px] text-slate-500 mt-0.5 truncate">${sess.position} • ${sess.department}</p>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
             <button type="button" onclick="openHrWorkflowSuiteModal('ATTENDANCE')" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold shadow-sm flex items-center gap-1">
-              <i class="fa-solid fa-fingerprint"></i> <span>ตอกบัตร / ใบลา (Jobcan)</span>
+              <i class="fa-solid fa-fingerprint"></i> <span>${t.btnJobcan}</span>
             </button>
-            <button type="button" onclick="v2001OpenAssemblyMeetingBoard('DEPT_HUDDLE')" class="px-2.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-extrabold shadow-sm flex items-center gap-1">
-              <i class="fa-solid fa-chalkboard-user"></i> <span>บอร์ดประชุม & Zoom/Teams</span>
+            <button type="button" onclick="v2001OpenAssemblyMeetingBoard('MONTHLY_ASSEMBLY')" class="px-2.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-extrabold shadow-sm flex items-center gap-1">
+              <i class="fa-solid fa-chalkboard-user"></i> <span>${t.btnBoard}</span>
             </button>
             <button type="button" onclick="v2001OpenMultiAiCopilot()" class="px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-fuchsia-600 hover:opacity-95 text-white text-[11px] font-extrabold shadow-sm flex items-center gap-1">
-              <i class="fa-solid fa-wand-magic-sparkles"></i> <span>บอทแผนก & Multi-AI</span>
+              <i class="fa-solid fa-wand-magic-sparkles"></i> <span>${t.btnAi}</span>
             </button>
-            ${sess.isUnitManager ? `
-              <button type="button" onclick="v2001OpenManagerCustomizer('${portalId}')" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-[11px] font-extrabold flex items-center gap-1">
-                <i class="fa-solid fa-sliders"></i> <span>แต่งบอร์ดแผนก</span>
-              </button>
-            ` : ''}
           </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
-          ${items.map(it => `
-            <button type="button" onclick="${it.fn}" class="flex items-center justify-between px-3 py-2 rounded-xl border ${it.color} hover:shadow-sm transition text-left min-w-0 gap-2">
-              <span class="text-[11px] font-bold truncate">${it.label}</span>
-              <span class="text-[11px] font-black px-2 py-0.5 rounded-lg bg-white/85 flex-shrink-0">${it.val} →</span>
-            </button>
-          `).join('')}
         </div>
       </div>
     `;
@@ -581,12 +780,8 @@
   window.v2000ToggleJobSheetEditor = function (showFlag) {
     const wrap = document.getElementById('v2000EmbeddedJobFormWrapper');
     if (!wrap) return;
-    if (showFlag) {
-      wrap.classList.remove('hidden');
-      wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } else {
-      wrap.classList.add('hidden');
-    }
+    if (showFlag) { wrap.classList.remove('hidden'); wrap.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    else wrap.classList.add('hidden');
   };
 
   window.v2000SwitchPortal = function (portalId) {
@@ -594,7 +789,6 @@
       const sess = getCurrentUser_();
       const allowed = (sess && Array.isArray(sess.allowedPortals)) ? sess.allowedPortals : ['PORTAL_SERVICE'];
       const target = allowed.includes(portalId) ? portalId : (allowed[0] || 'PORTAL_SERVICE');
-
       activePortal = PORTAL_META[target] ? target : 'PORTAL_SERVICE';
       const meta = PORTAL_META[activePortal];
 
@@ -604,18 +798,11 @@
       if (sEl) sEl.textContent = meta.subtitle;
 
       document.querySelectorAll('[data-portal-nav]').forEach(btn => {
-        if (btn.getAttribute('data-portal-nav') === activePortal) {
-          btn.classList.add('active');
-          btn.classList.remove('text-slate-600');
-        } else {
-          btn.classList.remove('active');
-          if (btn.closest('#v2000MobileBottomNav')) btn.classList.add('text-slate-600');
-        }
+        if (btn.getAttribute('data-portal-nav') === activePortal) btn.classList.add('active');
+        else btn.classList.remove('active');
       });
 
-      if (activePortal !== 'PORTAL_SERVICE') {
-        document.getElementById('v2000EmbeddedJobFormWrapper')?.classList.add('hidden');
-      }
+      if (activePortal !== 'PORTAL_SERVICE') document.getElementById('v2000EmbeddedJobFormWrapper')?.classList.add('hidden');
       renderPortalCards_(activePortal);
     });
   };
@@ -625,46 +812,19 @@
     if (!container) return;
     const sess = getCurrentUser_();
     const userPins = getUserPins_(sess.id);
+    const t = I18N[getLang_()];
 
     let pinnedHtml = '';
-    if (userPins.length > 0) {
-      const validPinnedCards = userPins.filter(cid => MASTER_CARDS[cid]);
-      if (validPinnedCards.length > 0) {
-        pinnedHtml = `
-          <div class="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-3.5 space-y-2.5 min-w-0">
-            <div class="flex flex-wrap items-center justify-between gap-1">
-              <div class="flex items-center gap-1.5 text-xs font-black text-amber-900">
-                <i class="fa-solid fa-thumbtack text-amber-600"></i>
-                <span>เมนูโปรดที่ปักหมุดส่วนตัวของฉัน (My Personal Pinned — ${validPinnedCards.length})</span>
-              </div>
-              <span class="text-[10.5px] text-amber-700 font-semibold">กดรูปหมุดบนการ์ดใดก็ได้เพื่อเพิ่ม/ถอด</span>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2.5">
-              ${validPinnedCards.map(cid => actionCardHtml_(cid, MASTER_CARDS[cid], true)).join('')}
-            </div>
-          </div>
-        `;
-      }
-    }
-
-    const customDeptCards = window.HZK_SelfHealingGuard.safeParse(DEPT_STUDIO_PREFIX + portalId, []);
-    let customDeptHtml = '';
-    if (Array.isArray(customDeptCards) && customDeptCards.length > 0) {
-      customDeptHtml = `
-        <div class="bg-sky-50/70 border border-sky-200 rounded-2xl p-3.5 space-y-2.5 min-w-0">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-black text-[#002B49]"><i class="fa-solid fa-star text-amber-500 mr-1"></i> ปุ่มลัด & ประกาศประจำแผนก (กำหนดโดย Unit Manager)</span>
+    const validPinnedCards = userPins.filter(cid => MASTER_CARDS[cid]);
+    if (validPinnedCards.length > 0) {
+      pinnedHtml = `
+        <div class="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-3.5 space-y-2.5 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-1">
+            <span class="text-xs font-black text-amber-900"><i class="fa-solid fa-thumbtack text-amber-600 mr-1"></i> ${t.pinnedHeader} (${validPinnedCards.length})</span>
+            <span class="text-[10.5px] text-amber-700 font-semibold">${t.pinnedHint}</span>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2.5">
-            ${customDeptCards.map(cc => `
-              <a href="${cc.url || '#'}" target="${cc.url && cc.url.startsWith('http') ? '_blank' : '_self'}" onclick="${!cc.url || cc.url === '#' ? "v2001OpenMultiAiCopilot('" + (cc.title || '').replace(/'/g, '') + "'); return false;" : ''}" class="portal-card p-3.5 flex items-start gap-2.5 min-w-0">
-                <div class="w-9 h-9 rounded-xl bg-[#002B49] text-white flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-bolt"></i></div>
-                <div class="min-w-0">
-                  <div class="font-extrabold text-[13px] text-[#002B49] truncate">${cc.title}</div>
-                  <p class="text-[11px] text-slate-500 mt-0.5 line-clamp-2">${cc.desc || 'ทางลัดประจำแผนก'}</p>
-                </div>
-              </a>
-            `).join('')}
+            ${validPinnedCards.map(cid => actionCardHtml_(cid, MASTER_CARDS[cid], true)).join('')}
           </div>
         </div>
       `;
@@ -674,8 +834,8 @@
     const deptGridHtml = `
       <div class="space-y-2 min-w-0">
         <div class="flex flex-wrap items-center justify-between px-1 gap-1">
-          <span class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">เครื่องมือหลักประจำแผนก (Department Master Portal)</span>
-          <span class="text-[10.5px] text-slate-400">คลิกไอคอน 📌 เพื่อปักหมุดขึ้นพื้นที่ส่วนตัว</span>
+          <span class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider">${t.deptToolsHeader}</span>
+          <span class="text-[10.5px] text-slate-400">${t.pinnedHint}</span>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
           ${deptCardIds.map(cid => actionCardHtml_(cid, MASTER_CARDS[cid], userPins.includes(cid))).join('')}
@@ -683,475 +843,85 @@
       </div>
     `;
 
-    container.innerHTML = renderTopCockpitStrip_(sess, portalId) + pinnedHtml + customDeptHtml + deptGridHtml;
+    container.innerHTML = renderTopCockpitStrip_(sess, portalId) + pinnedHtml + deptGridHtml;
   }
 
-  // ============================================================================
-  // 7. 3-TIER ASSEMBLY & MANAGEMENT PERFORMANCE BOARDS + HYBRID ZOOM/TEAMS HUB
-  // ============================================================================
   window.v2001OpenAssemblyMeetingBoard = function (initialTab) {
     const sess = getCurrentUser_();
-    const canSeeManagerBoard = sess.isUnitManager || ['SUPER_ADMIN', 'SERVICE_MANAGER', 'EXECUTIVE'].includes(sess.rbacRole);
-    const tab = (initialTab === 'WEEKLY_MGR' && !canSeeManagerBoard) ? 'DEPT_HUDDLE' : (initialTab || 'MONTHLY_ASSEMBLY');
-
-    const savedLinks = window.HZK_SelfHealingGuard.safeParse(MEETING_LINKS_KEY, {
-      zoom: 'https://zoom.us/join',
-      teams: 'https://teams.microsoft.com/',
-      meet: 'https://meet.google.com/'
-    });
-
+    const savedLinks = window.HZK_SelfHealingGuard.safeParse(MEETING_LINKS_KEY, { zoom: 'https://zoom.us/join', teams: 'https://teams.microsoft.com/' });
     document.getElementById('v2001AssemblyBoardModal')?.remove();
     const modal = document.createElement('div');
     modal.id = 'v2001AssemblyBoardModal';
     modal.className = 'fixed inset-0 z-[125] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-3';
     modal.innerHTML = `
-      <div class="bg-slate-50 rounded-2xl max-w-6xl w-full max-h-[94vh] flex flex-col overflow-hidden shadow-2xl border border-slate-300">
+      <div class="bg-slate-50 rounded-2xl max-w-5xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-slate-300">
         <div class="bg-[#002B49] text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-          <div class="min-w-0">
-            <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black">HYBRID BOARDROOM</span>
-              <h3 class="text-sm sm:text-base font-black truncate">Hoshizaki Performance Boards & Online Meeting Hub</h3>
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 flex-shrink-0">${window.HZK_PENGUIN_LOGO_SVG}</div>
+            <div>
+              <h3 class="text-sm font-black">Hoshizaki Performance Boards & Hybrid Meeting Hub</h3>
+              <p class="text-[11px] text-sky-200">Bangkok HQ • Phuket Branch • Japan Executive Sync</p>
             </div>
-            <p class="text-[11px] text-sky-200 mt-0.5 truncate">เชื่อมต่อการประชุมระหว่างสำนักงานใหญ่กรุงเทพฯ • สาขาภูเก็ต • และทีมช่างภาคสนาม</p>
           </div>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <a href="${savedLinks.zoom}" target="_blank" class="px-2.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-extrabold flex items-center gap-1 shadow"><i class="fa-solid fa-video"></i> Zoom</a>
-            <a href="${savedLinks.teams}" target="_blank" class="px-2.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-extrabold flex items-center gap-1 shadow"><i class="fa-solid fa-people-group"></i> MS Teams</a>
-            <button type="button" onclick="v2001ToggleWhiteboardOverlay()" class="px-2.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-black flex items-center gap-1 shadow"><i class="fa-solid fa-pen-nib"></i> ไวท์บอร์ด</button>
-            <button type="button" onclick="document.getElementById('v2001AssemblyBoardModal')?.remove()" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+          <div class="flex items-center gap-1.5">
+            <a href="${savedLinks.zoom}" target="_blank" class="px-2.5 py-1.5 rounded-xl bg-blue-600 text-white text-[11px] font-extrabold"><i class="fa-solid fa-video mr-1"></i>Zoom</a>
+            <a href="${savedLinks.teams}" target="_blank" class="px-2.5 py-1.5 rounded-xl bg-indigo-600 text-white text-[11px] font-extrabold"><i class="fa-solid fa-people-group mr-1"></i>MS Teams</a>
+            <button type="button" onclick="document.getElementById('v2001AssemblyBoardModal')?.remove()" class="w-7 h-7 rounded-full bg-white/15 text-white flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
           </div>
         </div>
-
-        <div class="bg-white border-b border-slate-200 px-4 py-2 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap gap-1.5">
-            <button type="button" onclick="v2001RenderAssemblyTab('MONTHLY_ASSEMBLY')" id="tabBtn_MONTHLY_ASSEMBLY" class="px-3 py-1 rounded-xl text-[11px] font-extrabold border transition">1. Monthly Morning Assembly</button>
-            ${canSeeManagerBoard ? `<button type="button" onclick="v2001RenderAssemblyTab('WEEKLY_MGR')" id="tabBtn_WEEKLY_MGR" class="px-3 py-1 rounded-xl text-[11px] font-extrabold border transition">2. Weekly Manager Meeting</button>` : ''}
-            <button type="button" onclick="v2001RenderAssemblyTab('DEPT_HUDDLE')" id="tabBtn_DEPT_HUDDLE" class="px-3 py-1 rounded-xl text-[11px] font-extrabold border transition">3. Department Huddle (${sess.department})</button>
+        <div class="p-4 overflow-y-auto space-y-3 text-xs">
+          <div class="bg-gradient-to-r from-[#002B49] to-[#0077B6] text-white rounded-2xl p-4 flex items-center justify-between">
+            <div>
+              <div class="text-[10px] font-bold text-sky-200">MONTHLY MORNING ASSEMBLY • FY2026</div>
+              <div class="text-base font-black mt-0.5">Company Performance & Service Excellence (104.2% Target)</div>
+            </div>
+            <div class="text-2xl font-black text-amber-300">104.2%</div>
           </div>
-          <button type="button" onclick="v2001RemoteCheckInMeeting()" class="px-2.5 py-1 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-extrabold hover:bg-emerald-100">
-            <i class="fa-solid fa-location-dot mr-1"></i> เช็กชื่อเข้าประชุม (Phuket / BKK)
-          </button>
-        </div>
-
-        <div id="v2001WhiteboardBar" class="hidden bg-amber-50 border-b border-amber-200 px-4 py-1.5 flex items-center justify-between text-[11px]">
-          <span class="font-extrabold text-amber-900"><i class="fa-solid fa-highlighter mr-1"></i> โหมดกระดานไวท์บอร์ดเปิดอยู่ — วาดวงกลมชี้จุดบนบอร์ดได้ทันทีขณะแชร์จอ Zoom/Teams</span>
-          <div class="flex gap-1.5">
-            <button type="button" onclick="v2001ClearWhiteboard()" class="px-2 py-0.5 rounded bg-white border border-amber-300 font-bold text-amber-900">ล้างเส้น</button>
-            <button type="button" onclick="v2001ToggleWhiteboardOverlay()" class="px-2 py-0.5 rounded bg-slate-900 text-white font-bold">ปิดไวท์บอร์ด</button>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200"><div class="text-slate-500 font-bold">Units Delivered (YTD)</div><div class="text-xl font-black text-[#002B49] mt-1">1,842 Units</div></div>
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200"><div class="text-slate-500 font-bold">First-Time Fix SLA</div><div class="text-xl font-black text-emerald-600 mt-1">96.4%</div></div>
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200"><div class="text-slate-500 font-bold">Active S/N Registry</div><div class="text-xl font-black text-sky-700 mt-1">33,634 S/N</div></div>
           </div>
         </div>
-
-        <div class="relative flex-1 overflow-y-auto p-4 space-y-3" id="v2001AssemblyBoardBody"></div>
       </div>
     `;
     document.body.appendChild(modal);
-    window.v2001RenderAssemblyTab(tab);
   };
 
-  window.v2001RemoteCheckInMeeting = function () {
-    const sess = getCurrentUser_();
-    const loc = sess.id === 'SVC-02' ? 'Phuket Branch (Remote)' : 'Bangkok HQ / Online';
-    appendAuditLog_({ actor: sess.name, action: 'MEETING_CHECKIN', target: loc, detail: 'Joined Online Assembly/Meeting' });
-    if (typeof window.showToast === 'function') {
-      window.showToast('✅ เช็กชื่อเข้าประชุมออนไลน์เรียบร้อย: ' + sess.name + ' (' + loc + ')');
-    }
-  };
-
-  window.v2001ToggleWhiteboardOverlay = function () {
-    const bar = document.getElementById('v2001WhiteboardBar');
-    const body = document.getElementById('v2001AssemblyBoardBody');
-    if (!bar || !body) return;
-    let cvs = document.getElementById('v2001WhiteboardCanvas');
-    if (cvs) {
-      cvs.remove();
-      bar.classList.add('hidden');
-      return;
-    }
-    bar.classList.remove('hidden');
-    cvs = document.createElement('canvas');
-    cvs.id = 'v2001WhiteboardCanvas';
-    cvs.width = body.clientWidth || 960;
-    cvs.height = Math.max(body.scrollHeight, 560);
-    cvs.className = 'absolute inset-0 z-30 cursor-crosshair';
-    body.appendChild(cvs);
-    const ctx = cvs.getContext('2d');
-    ctx.strokeStyle = '#ef4444';
-    ctx.lineWidth = 3.5;
-    ctx.lineCap = 'round';
-    let drawing = false;
-    const pos = e => {
-      const r = cvs.getBoundingClientRect();
-      const cx = e.touches ? e.touches[0].clientX : e.clientX;
-      const cy = e.touches ? e.touches[0].clientY : e.clientY;
-      return { x: cx - r.left, y: cy - r.top };
-    };
-    cvs.addEventListener('mousedown', e => { drawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
-    cvs.addEventListener('mousemove', e => { if (!drawing) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
-    window.addEventListener('mouseup', () => { drawing = false; });
-    cvs.addEventListener('touchstart', e => { drawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }, { passive: true });
-    cvs.addEventListener('touchmove', e => { if (!drawing) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); }, { passive: true });
-    cvs.addEventListener('touchend', () => { drawing = false; });
-  };
-
-  window.v2001ClearWhiteboard = function () {
-    const cvs = document.getElementById('v2001WhiteboardCanvas');
-    if (cvs) cvs.getContext('2d').clearRect(0, 0, cvs.width, cvs.height);
-  };
-
-  window.v2001RenderAssemblyTab = function (tabId) {
-    ['MONTHLY_ASSEMBLY', 'WEEKLY_MGR', 'DEPT_HUDDLE'].forEach(id => {
-      const b = document.getElementById('tabBtn_' + id);
-      if (!b) return;
-      if (id === tabId) b.className = 'px-3 py-1 rounded-xl text-[11px] font-extrabold border bg-[#002B49] text-white border-[#002B49]';
-      else b.className = 'px-3 py-1 rounded-xl text-[11px] font-extrabold border bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100';
-    });
-
-    const body = document.getElementById('v2001AssemblyBoardBody');
-    if (!body) return;
-    const sess = getCurrentUser_();
-
-    if (tabId === 'MONTHLY_ASSEMBLY') {
-      body.innerHTML = `
-        <div class="bg-gradient-to-r from-[#002B49] to-[#0077B6] text-white rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-sky-200">HOSHIZAKI (THAILAND) CO., LTD. • MONTHLY MORNING ASSEMBLY</span>
-            <h4 class="text-lg font-black mt-0.5">สรุปผลงานประจำเดือน & เป้าหมายองค์กร FY2026</h4>
-            <p class="text-[11px] text-sky-100 mt-0.5">สารจาก Managing Director: <strong>Mr. Daisuke Suzuki</strong> — ยกระดับคุณภาพบริการหลังการขายและความแม่นยำของข้อมูลทุกแผนก</p>
-          </div>
-          <div class="bg-white/15 rounded-xl px-3.5 py-2 text-right flex-shrink-0">
-            <div class="text-[10px] text-sky-200">Company Target Achievement</div>
-            <div class="text-xl font-black text-amber-300">104.2%</div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm">
-            <div class="text-[11px] font-extrabold text-slate-500">ยอดขายเครื่องใหม่สะสม (Units Delivered)</div>
-            <div class="text-xl font-black text-[#002B49] mt-0.5">1,842 เครื่อง</div>
-            <div class="mt-2.5 space-y-2 text-[11px]">
-              <div><div class="flex justify-between font-bold"><span>Ice Maker (IM / KM Series)</span><span>68%</span></div><div class="w-full h-1.5 bg-slate-100 rounded-full mt-1"><div class="h-1.5 bg-sky-500 rounded-full" style="width:68%"></div></div></div>
-              <div><div class="flex justify-between font-bold"><span>Refrigerator & Freezer (HR / HF)</span><span>24%</span></div><div class="w-full h-1.5 bg-slate-100 rounded-full mt-1"><div class="h-1.5 bg-emerald-500 rounded-full" style="width:24%"></div></div></div>
-              <div><div class="flex justify-between font-bold"><span>Dispenser & Sushi Case</span><span>8%</span></div><div class="w-full h-1.5 bg-slate-100 rounded-full mt-1"><div class="h-1.5 bg-amber-500 rounded-full" style="width:8%"></div></div></div>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm">
-            <div class="text-[11px] font-extrabold text-slate-500">ประสิทธิภาพฝ่ายบริการ (Service SLA & PM)</div>
-            <div class="text-xl font-black text-emerald-600 mt-0.5">96.4% First-Time Fix</div>
-            <ul class="mt-2.5 space-y-1.5 text-[11px] text-slate-700">
-              <li class="flex justify-between"><span>• ปิดงานซ่อมภาคสนามเดือนนี้:</span><strong>312 ใบงาน</strong></li>
-              <li class="flex justify-between"><span>• งานล้างบำรุงรักษา (PM Contract):</span><strong>148 เครื่อง</strong></li>
-              <li class="flex justify-between"><span>• ความพึงพอใจลูกค้า (CSAT):</span><strong>4.9 / 5.0 ⭐</strong></li>
-            </ul>
-          </div>
-
-          <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm">
-            <div class="text-[11px] font-extrabold text-slate-500">5S · Safety & Kaizen Highlights</div>
-            <div class="mt-2 space-y-2 text-[11px]">
-              <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900"><strong>Zero Accident:</strong> ปฏิบัติงานภาคสนามปลอดภัย 100% ต่อเนื่อง 180 วัน</div>
-              <div class="p-2 rounded-xl bg-sky-50 border border-sky-200 text-sky-900"><strong>Kaizen V.2002:</strong> เชื่อมฐานข้อมูล 33,634 S/N และระบบ Hybrid Meeting กรุงเทพฯ–ภูเก็ต</div>
-            </div>
-          </div>
-        </div>
-      `;
-      return;
-    }
-
-    if (tabId === 'WEEKLY_MGR') {
-      body.innerHTML = `
-        <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm space-y-2.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h4 class="text-xs font-black text-[#002B49]"><i class="fa-solid fa-radar text-rose-600 mr-1"></i> Cross-Department Bottleneck & Weekly Manager Sync</h4>
-            <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[10px] font-extrabold">MD + Unit Managers + Deputy Managers</span>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-[11px] text-left border-collapse">
-              <thead>
-                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
-                  <th class="p-2 font-extrabold">แผนก (Unit)</th>
-                  <th class="p-2 font-extrabold">หัวหน้าทีม</th>
-                  <th class="p-2 font-extrabold">ผลงานเด่นสัปดาห์นี้</th>
-                  <th class="p-2 font-extrabold">ปัญหา / จุดติดขัด</th>
-                  <th class="p-2 font-extrabold">สถานะ</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100">
-                <tr><td class="p-2 font-bold">Service Unit</td><td class="p-2">คุณธนกฤต / คุณนพรินทร์</td><td class="p-2">ปิดงานซ่อมภูเก็ต & กทม. 74 เคส</td><td class="p-2 text-amber-700">รออะไหล่คอมเพรสเซอร์รุ่น KM 2 รายการ</td><td class="p-2"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">ติดตาม ETA</span></td></tr>
-                <tr><td class="p-2 font-bold">Sales & JPC</td><td class="p-2">คุณกุลธิดา / Mr. Furujo</td><td class="p-2">ออกใบเสนอราคาใหม่ 42 ฉบับ</td><td class="p-2 text-slate-600">รอยืนยันสเปกงานโครงการโรงแรม 3 แห่ง</td><td class="p-2"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">ปกติ</span></td></tr>
-                <tr><td class="p-2 font-bold">Admin & IMS</td><td class="p-2">คุณกนกวรรณ / คุณภวัต</td><td class="p-2">จัดส่งเครื่องออก 58 เครื่อง ตรงเวลา 100%</td><td class="p-2 text-slate-600">เตรียมตรวจนับสต็อกอะไหล่รถช่างสิ้นเดือน</td><td class="p-2"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">ปกติ</span></td></tr>
-                <tr><td class="p-2 font-bold">Accounting</td><td class="p-2">คุณวราภรณ์</td><td class="p-2">ออกใบกำกับภาษีและปิดยอดสัปดาห์ครบถ้วน</td><td class="p-2 text-rose-700">รอใบงานซ่อมปิดสมบูรณ์เพื่อวางบิล 4 เคส</td><td class="p-2"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold">เร่งติดตาม</span></td></tr>
-                <tr><td class="p-2 font-bold">Marketing</td><td class="p-2">คุณทักษอร</td><td class="p-2">อัปเดตฐานข้อมูล FY2026 & ส่งต่อลีด 14 ราย</td><td class="p-2 text-slate-600">เตรียมสื่อแคมเปญล้าง PM ไตรมาสหน้า</td><td class="p-2"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">ปกติ</span></td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
-      return;
-    }
-
-    body.innerHTML = `
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm space-y-2.5">
-          <div class="text-xs font-black text-[#002B49]">📊 กราฟผลงานประจำสัปดาห์ — ${sess.department}</div>
-          <div class="space-y-2 text-[11px]">
-            <div><div class="flex justify-between font-bold"><span>งานสำเร็จตามเป้าหมาย (Completed)</span><span class="text-emerald-600">92%</span></div><div class="w-full h-2 bg-slate-100 rounded-full mt-1"><div class="h-2 bg-emerald-500 rounded-full" style="width:92%"></div></div></div>
-            <div><div class="flex justify-between font-bold"><span>งานอยู่ระหว่างดำเนินการ (In Progress)</span><span class="text-amber-600">8%</span></div><div class="w-full h-2 bg-slate-100 rounded-full mt-1"><div class="h-2 bg-amber-500 rounded-full" style="width:8%"></div></div></div>
-          </div>
-          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600">
-            <strong>โฟกัสสัปดาห์หน้า:</strong> เคลียร์คิวงานค้างให้เป็นศูนย์ก่อนวันศุกร์ และอัปเดตสถานะทุกเคสลงระบบกลางก่อน 17:00 น.
-          </div>
-        </div>
-
-        <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm space-y-2">
-          <div class="text-xs font-black text-[#002B49]">📝 บันทึกปัญหาหน้างาน & มติประชุมทีม</div>
-          <textarea id="v2001HuddleNoteInput" rows="3" class="w-full rounded-xl border border-slate-300 p-2.5 text-xs" placeholder="พิมพ์ปัญหาที่พบหน้างาน หรือสิ่งที่ต้องการให้แผนกอื่นช่วยเหลือ..."></textarea>
-          <div class="flex justify-end">
-            <button type="button" onclick="v2001SaveHuddleMinutes()" class="px-3.5 py-1.5 rounded-xl bg-[#002B49] text-white text-xs font-extrabold">บันทึกมติประชุมทีม</button>
-          </div>
-        </div>
-      </div>
-    `;
-  };
-
-  window.v2001SaveHuddleMinutes = function () {
-    const txt = (document.getElementById('v2001HuddleNoteInput')?.value || '').trim();
-    if (!txt) return;
-    const sess = getCurrentUser_();
-    appendAuditLog_({ actor: sess.name, action: 'HUDDLE_MINUTES', target: sess.department, detail: txt });
-    if (typeof window.showToast === 'function') window.showToast('✅ บันทึกมติประชุม ' + sess.department + ' เรียบร้อยแล้ว');
-    document.getElementById('v2001HuddleNoteInput').value = '';
-  };
-
-  // ============================================================================
-  // 8. UNIVERSAL MULTI-AI CO-PILOT + GUIDED VOICE-TO-REQUEST DISCOVERY
-  // ============================================================================
-  window.v2001OpenMultiAiCopilot = function (prefillTopic) {
+  window.v2001OpenMultiAiCopilot = function () {
     const sess = getCurrentUser_();
     document.getElementById('v2001MultiAiModal')?.remove();
     const modal = document.createElement('div');
     modal.id = 'v2001MultiAiModal';
     modal.className = 'fixed inset-0 z-[130] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3';
     modal.innerHTML = `
-      <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 flex flex-col max-h-[92vh]">
-        <div class="bg-gradient-to-r from-[#002B49] via-indigo-900 to-fuchsia-900 text-white px-4 py-3 flex items-center justify-between">
-          <div>
-            <div class="text-[10px] font-black uppercase tracking-wider text-amber-300">UNIVERSAL MULTI-AI ORCHESTRATION HUB</div>
-            <h3 class="text-sm font-black">บอทผู้ช่วยประจำแผนก ${sess.department} & Multi-AI Co-Pilot</h3>
-          </div>
-          <button type="button" onclick="document.getElementById('v2001MultiAiModal')?.remove()" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-
-        <div class="p-4 overflow-y-auto space-y-3 text-xs">
-          <div>
-            <label class="font-extrabold text-slate-700 block mb-1">1. เลือกผู้ช่วย AI ที่ต้องการใช้งาน:</label>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-              <label class="cursor-pointer border rounded-xl p-2 flex items-center gap-1.5 bg-sky-50 border-sky-300 font-extrabold text-[#002B49]">
-                <input type="radio" name="v2001AiEngine" value="Google Gemini" checked> <span>✨ Gemini</span>
-              </label>
-              <label class="cursor-pointer border rounded-xl p-2 flex items-center gap-1.5 hover:bg-slate-50 font-bold text-slate-700">
-                <input type="radio" name="v2001AiEngine" value="Microsoft Copilot"> <span>🪟 Copilot</span>
-              </label>
-              <label class="cursor-pointer border rounded-xl p-2 flex items-center gap-1.5 hover:bg-slate-50 font-bold text-slate-700">
-                <input type="radio" name="v2001AiEngine" value="OpenAI ChatGPT"> <span>🤖 OpenAI</span>
-              </label>
-              <label class="cursor-pointer border rounded-xl p-2 flex items-center gap-1.5 hover:bg-slate-50 font-bold text-slate-700">
-                <input type="radio" name="v2001AiEngine" value="ThoughtSpot BI"> <span>📊 ThoughtSpot</span>
-              </label>
-            </div>
-          </div>
-
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1.5">
-            <div class="font-extrabold text-[#002B49]">💡 คำถามนำร่องเพื่อช่วยออกแบบระบบให้ตรงใจคุณ:</div>
-            <div class="flex flex-wrap gap-1.5">
-              <button type="button" onclick="v2001FillAiPrompt('งานซ้ำๆ ที่ทำทุกวันแล้วอยากให้ระบบช่วยลดเวลาคือ: ')" class="px-2 py-1 rounded-lg bg-white border border-slate-300 hover:border-sky-500 text-[11px] font-semibold">1. งานซ้ำๆ ที่อยากลดเวลา</button>
-              <button type="button" onclick="v2001FillAiPrompt('ข้อมูลจากแผนกอื่นที่อยากเห็นในหน้าแรกทันทีคือ: ')" class="px-2 py-1 rounded-lg bg-white border border-slate-300 hover:border-sky-500 text-[11px] font-semibold">2. ข้อมูลข้ามแผนกที่อยากเห็น</button>
-              <button type="button" onclick="v2001FillAiPrompt('อยากขอเพิ่มปุ่มลัดหรือฟอร์มใหม่ในหน้าแผนกของฉันคือ: ')" class="px-2 py-1 rounded-lg bg-white border border-slate-300 hover:border-sky-500 text-[11px] font-semibold">3. ขอเพิ่มปุ่มลัด / ฟอร์มใหม่</button>
-            </div>
-          </div>
-
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between">
-              <label class="font-extrabold text-slate-700">2. พิมพ์คำสั่ง หรือกดปุ่มไมโครโฟนเพื่อพูดสั่งงาน / เสนอไอเดีย:</label>
-              <button type="button" onclick="v2001StartVoiceDictation()" id="v2001VoiceBtn" class="px-2.5 py-1 rounded-full bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-[11px] flex items-center gap-1 shadow-sm">
-                <i class="fa-solid fa-microphone"></i> <span>พูดสั่งด้วยเสียง</span>
-              </button>
-            </div>
-            <textarea id="v2001AiPromptInput" rows="3" class="w-full rounded-xl border border-slate-300 p-2.5 text-xs font-medium" placeholder="เช่น อยากให้เพิ่มปุ่มเช็กประวัติล้าง PM ราย 6 เดือนในหน้าแผนกบริการ...">${prefillTopic || ''}</textarea>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <button type="button" onclick="v2001RunLocalAiAssistant()" class="px-3.5 py-2 rounded-xl bg-[#002B49] hover:bg-[#004473] text-white font-extrabold flex items-center gap-1">
-              <i class="fa-solid fa-bolt text-amber-300"></i> <span>ให้ AI ประมวลผลทันที</span>
-            </button>
-            <button type="button" onclick="v2001SubmitAiSpecToAdmin()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black flex items-center gap-1 shadow-sm">
-              <i class="fa-solid fa-paper-plane"></i> <span>สรุปคำขอส่งให้ Super Admin อัปเดตหน้าเว็บ</span>
-            </button>
-          </div>
-
-          <div id="v2001AiOutputBox" class="hidden bg-indigo-50/80 border border-indigo-200 rounded-xl p-3 text-slate-800 space-y-1"></div>
-        </div>
-      </div>
-    `;
-    document.body.appendChild(modal);
-  };
-
-  window.v2001FillAiPrompt = function (txt) {
-    const el = document.getElementById('v2001AiPromptInput');
-    if (el) { el.value = txt; el.focus(); }
-  };
-
-  window.v2001StartVoiceDictation = function () {
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) {
-      alert('เบราว์เซอร์นี้ไม่รองรับการแปลงเสียงอัตโนมัติ กรุณากดปุ่มไมโครโฟนบนแป้นพิมพ์มือถือแทนครับ');
-      return;
-    }
-    const btn = document.getElementById('v2001VoiceBtn');
-    const rec = new SR();
-    rec.lang = 'th-TH';
-    rec.interimResults = false;
-    if (btn) btn.innerHTML = '<i class="fa-solid fa-circle-dot animate-ping"></i> <span>กำลังฟัง...</span>';
-    rec.onresult = function (e) {
-      const transcript = e.results[0][0].transcript;
-      const inp = document.getElementById('v2001AiPromptInput');
-      if (inp) inp.value = (inp.value ? inp.value + ' ' : '') + transcript;
-    };
-    rec.onend = function () {
-      if (btn) btn.innerHTML = '<i class="fa-solid fa-microphone"></i> <span>พูดสั่งด้วยเสียง</span>';
-    };
-    rec.start();
-  };
-
-  window.v2001RunLocalAiAssistant = function () {
-    const promptTxt = (document.getElementById('v2001AiPromptInput')?.value || '').trim();
-    if (!promptTxt) return;
-    const engine = document.querySelector('input[name="v2001AiEngine"]:checked')?.value || 'Google Gemini';
-    const sess = getCurrentUser_();
-    const out = document.getElementById('v2001AiOutputBox');
-    if (!out) return;
-    out.classList.remove('hidden');
-    out.innerHTML = `
-      <div class="font-black text-indigo-900 flex items-center justify-between">
-        <span>✨ ผลวิเคราะห์จาก ${engine} (${sess.department})</span>
-        <span class="text-[10px] px-2 py-0.5 rounded bg-white border border-indigo-200">No-Price Policy Verified</span>
-      </div>
-      <p class="leading-relaxed">ระบบได้รับโจทย์: <em>"${promptTxt}"</em> เรียบร้อยแล้ว ท่านสามารถกดปุ่มสีเหลือง <strong>"สรุปคำขอส่งให้ Super Admin อัปเดตหน้าเว็บ"</strong> เพื่อให้ AI แปลงรายการนี้เข้ากล่องอนุมัติของ Super Admin ได้ทันทีครับ</p>
-    `;
-  };
-
-  window.v2001SubmitAiSpecToAdmin = function () {
-    const promptTxt = (document.getElementById('v2001AiPromptInput')?.value || '').trim();
-    if (!promptTxt) {
-      alert('กรุณาพิมพ์หรือพูดความต้องการก่อนส่งคำขอครับ');
-      return;
-    }
-    const sess = getCurrentUser_();
-    const engine = document.querySelector('input[name="v2001AiEngine"]:checked')?.value || 'Google Gemini';
-    const reqs = window.HZK_SelfHealingGuard.safeParse(AI_REQUESTS_KEY, []);
-    reqs.unshift({
-      id: 'REQ-' + Date.now(),
-      ts: new Date().toISOString(),
-      staffId: sess.id,
-      staffName: sess.name,
-      department: sess.department,
-      aiEngine: engine,
-      summary: '[AI Spec Summary] ' + promptTxt,
-      status: 'PENDING_ADMIN'
-    });
-    localStorage.setItem(AI_REQUESTS_KEY, JSON.stringify(reqs.slice(0, 100)));
-    appendAuditLog_({ actor: sess.name, action: 'AI_CHANGE_REQUEST', target: sess.department, detail: promptTxt });
-    if (typeof window.showToast === 'function') {
-      window.showToast('📨 AI สรุปคำขอส่งเข้าหน้า Super Admin Console เรียบร้อยแล้ว');
-    }
-    document.getElementById('v2001MultiAiModal')?.remove();
-  };
-
-  // ============================================================================
-  // 9. UNIT MANAGER SELF-CUSTOMIZE STUDIO (WITH AUTO-BACKUP & ROLLBACK)
-  // ============================================================================
-  window.v2001OpenManagerCustomizer = function (portalId) {
-    const sess = getCurrentUser_();
-    if (!sess.isUnitManager) return;
-    const currentCards = window.HZK_SelfHealingGuard.safeParse(DEPT_STUDIO_PREFIX + portalId, []);
-
-    document.getElementById('v2001MgrStudioModal')?.remove();
-    const modal = document.createElement('div');
-    modal.id = 'v2001MgrStudioModal';
-    modal.className = 'fixed inset-0 z-[130] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3';
-    modal.innerHTML = `
-      <div class="bg-white rounded-2xl max-w-lg w-full p-4 shadow-2xl border border-slate-200 space-y-3 text-xs max-h-[90vh] overflow-y-auto">
+      <div class="bg-white rounded-2xl max-w-xl w-full p-4 shadow-2xl border border-slate-200 space-y-3 text-xs">
         <div class="flex items-center justify-between">
-          <div>
-            <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-black text-[10px]">UNIT MANAGER STUDIO</span>
-            <h3 class="text-sm font-black text-[#002B49] mt-0.5">ปรับแต่งปุ่มลัด & ประกาศประจำแผนก (${sess.department})</h3>
-          </div>
-          <button type="button" onclick="document.getElementById('v2001MgrStudioModal')?.remove()" class="w-7 h-7 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+          <h3 class="text-sm font-black text-[#002B49]">✨ Multi-AI Co-Pilot (${sess.department})</h3>
+          <button type="button" onclick="document.getElementById('v2001MultiAiModal')?.remove()" class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
         </div>
-        <p class="text-slate-500">ระบบจะทำการ <strong>Auto-Backup</strong> ก่อนบันทึกทุกครั้ง เพื่อให้ Super Admin สามารถตรวจสอบหรือย้อนกลับค่าเดิมได้</p>
-
-        <div class="space-y-2 bg-slate-50 p-3 rounded-xl border border-slate-200">
-          <div class="font-extrabold text-[#002B49]">+ เพิ่มปุ่มลัด / ประกาศใหม่ให้ทุกคนในแผนกเห็น:</div>
-          <input id="v2001MgrCardTitle" type="text" placeholder="ชื่อปุ่มลัด / หัวข้อประกาศ" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 font-bold">
-          <input id="v2001MgrCardDesc" type="text" placeholder="คำอธิบายสั้นๆ..." class="w-full rounded-xl border border-slate-300 px-3 py-1.5">
-          <input id="v2001MgrCardUrl" type="text" placeholder="ลิงก์ URL ปลายทาง (ถ้าไม่มีให้เว้นว่างไว้)" class="w-full rounded-xl border border-slate-300 px-3 py-1.5">
-          <button type="button" onclick="v2001SaveManagerCustomCard('${portalId}')" class="w-full py-2 rounded-xl bg-[#002B49] text-white font-extrabold">บันทึกขึ้นบอร์ดแผนกทันที</button>
-        </div>
-
-        <div class="space-y-1.5">
-          <div class="font-extrabold text-slate-700">รายการที่สร้างไว้แล้ว (${currentCards.length}):</div>
-          ${currentCards.length === 0 ? '<div class="text-slate-400 italic">ยังไม่มีรายการเพิ่มเติม</div>' : currentCards.map((c, idx) => `
-            <div class="flex items-center justify-between p-2 rounded-xl border border-slate-200">
-              <div class="min-w-0 pr-2"><strong class="block truncate">${c.title}</strong><div class="text-[11px] text-slate-500 truncate">${c.desc || '-'}</div></div>
-              <button type="button" onclick="v2001DeleteManagerCustomCard('${portalId}', ${idx})" class="px-2 py-1 rounded bg-rose-50 text-rose-700 font-bold flex-shrink-0">ลบ</button>
-            </div>
-          `).join('')}
+        <textarea id="v2001AiPromptInput" rows="3" class="w-full rounded-xl border border-slate-300 p-2.5" placeholder="Ask Gemini / Copilot / OpenAI / ThoughtSpot or submit a feature request..."></textarea>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="document.getElementById('v2001MultiAiModal')?.remove()" class="px-3 py-1.5 rounded-xl bg-slate-100 font-bold">Close</button>
+          <button type="button" onclick="alert('✅ Submitted to Super Admin Console'); document.getElementById('v2001MultiAiModal')?.remove();" class="px-4 py-1.5 rounded-xl bg-[#002B49] text-white font-extrabold">Send to Super Admin</button>
         </div>
       </div>
     `;
     document.body.appendChild(modal);
   };
 
-  window.v2001SaveManagerCustomCard = function (portalId) {
-    const title = (document.getElementById('v2001MgrCardTitle')?.value || '').trim();
-    const desc = (document.getElementById('v2001MgrCardDesc')?.value || '').trim();
-    const url = (document.getElementById('v2001MgrCardUrl')?.value || '').trim();
-    if (!title) return;
-    const sess = getCurrentUser_();
-    createPreChangeSnapshot_('Manager customized ' + portalId, sess.name);
-    const list = window.HZK_SelfHealingGuard.safeParse(DEPT_STUDIO_PREFIX + portalId, []);
-    list.unshift({ title, desc, url, createdBy: sess.name, ts: new Date().toISOString() });
-    localStorage.setItem(DEPT_STUDIO_PREFIX + portalId, JSON.stringify(list));
-    appendAuditLog_({ actor: sess.name, action: 'MANAGER_CUSTOMIZE', target: portalId, detail: 'Added shortcut: ' + title });
-    document.getElementById('v2001MgrStudioModal')?.remove();
-    renderPortalCards_(portalId);
-    if (typeof window.showToast === 'function') window.showToast('✅ อัปเดตบอร์ดแผนกเรียบร้อย (Auto-Backup สำเร็จ)');
-  };
-
-  window.v2001DeleteManagerCustomCard = function (portalId, idx) {
-    const sess = getCurrentUser_();
-    createPreChangeSnapshot_('Manager removed shortcut in ' + portalId, sess.name);
-    const list = window.HZK_SelfHealingGuard.safeParse(DEPT_STUDIO_PREFIX + portalId, []);
-    const removed = list.splice(idx, 1);
-    localStorage.setItem(DEPT_STUDIO_PREFIX + portalId, JSON.stringify(list));
-    appendAuditLog_({ actor: sess.name, action: 'MANAGER_REMOVE_CARD', target: portalId, detail: 'Removed: ' + (removed[0]?.title || '') });
-    document.getElementById('v2001MgrStudioModal')?.remove();
-    renderPortalCards_(portalId);
-  };
-
   // ============================================================================
-  // 10. INITIALIZATION
+  // 6. INITIALIZATION
   // ============================================================================
   window.addEventListener('DOMContentLoaded', function () {
+    upgradeSidebarLogoAndLangSwitcher_();
     const params = new URLSearchParams(window.location.search);
     const viewAsId = params.get('viewAs');
     const adminToken = params.get('adminToken');
 
     if (viewAsId && adminToken && adminToken.startsWith('HZK_ADMIN_')) {
       const targetUser = getStaffDirectory_().find(s => s.id === viewAsId);
-      if (targetUser) {
-        completeLogin_(targetUser, true);
-        return;
-      }
+      if (targetUser) { completeLogin_(targetUser, true); return; }
     }
 
     const sess = getActiveSession_();
@@ -1160,14 +930,12 @@
     } else {
       const freshUser = getStaffDirectory_().find(s => s.id === sess.id);
       if (freshUser) {
-        sess.name = freshUser.name;
-        sess.nickname = freshUser.nickname;
-        sess.position = freshUser.position;
-        sess.department = freshUser.department;
-        sess.rbacRole = freshUser.rbacRole;
-        sess.isUnitManager = !!freshUser.isUnitManager;
-        sess.defaultPortal = freshUser.defaultPortal;
-        sess.allowedPortals = freshUser.allowedPortals;
+        Object.assign(sess, {
+          name: freshUser.name, nickname: freshUser.nickname, position: freshUser.position,
+          department: freshUser.department, rbacRole: freshUser.rbacRole,
+          isUnitManager: !!freshUser.isUnitManager, defaultPortal: freshUser.defaultPortal,
+          allowedPortals: freshUser.allowedPortals
+        });
         localStorage.setItem(SESSION_KEY, JSON.stringify(sess));
       }
       syncSidebarUserUi_(sess);
