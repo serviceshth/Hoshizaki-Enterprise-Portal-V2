@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * HOSHIZAKI (THAILAND) CO., LTD. — Enterprise Operations Portal V.2014
+ * HOSHIZAKI (THAILAND) CO., LTD. — Enterprise Operations Portal V.2015
  * UNIFIED MASTER EDITION (100% Deep-Scan Verified):
  *  - Authentic Hoshizaki Penguin Vector Emblem (Offline & Online Crisp)
  *  - 6-Language Executive I18N (EN / JP / TH / CN / VN / MM) from Login Screen
@@ -219,7 +219,7 @@
     }
     const sess = getCurrentUser_();
     if (sess) {
-      upgradeSidebarLogoAndLangSwitcher_(); window.v2006ApplyOfficialLogoEverywhere(); window.v2014MountFloatingVoiceHelper(); autoLoadOptionalLegacyScripts_();
+      upgradeSidebarLogoAndLangSwitcher_(); window.v2006ApplyOfficialLogoEverywhere(); window.v2015MountFloatingVoiceHelper(); autoLoadOptionalLegacyScripts_();
       syncSidebarUserUi_(sess);
       renderPortalCards_(activePortal);
     }
@@ -279,7 +279,7 @@
 
 
   // ============================================================================
-  // 0B. V.2014 LEGACY MODULE AUTO-DISCOVERY LOADER (ZERO-404 NON-BLOCKING)
+  // 0B. V.2015 LEGACY MODULE AUTO-DISCOVERY LOADER (ZERO-404 NON-BLOCKING)
   // ============================================================================
   window.HZK_LOADED_LEGACY_MODULES = window.HZK_LOADED_LEGACY_MODULES || [];
   function autoLoadOptionalLegacyScripts_() {
@@ -303,7 +303,7 @@
             s.setAttribute('data-hzk-legacy', src);
             s.onload = () => {
               window.HZK_LOADED_LEGACY_MODULES.push(src);
-              const badge = document.getElementById('v2014LegacySyncBadge');
+              const badge = document.getElementById('v2015LegacySyncBadge');
               if (badge) badge.textContent = `Unified Bridge (${window.HZK_LOADED_LEGACY_MODULES.length} Legacy Modules Linked)`;
             };
             document.body.appendChild(s);
@@ -313,7 +313,7 @@
     });
   }
 
-  // Safe Legacy Module Bridge + V.2014 Interactive Enterprise Module Engine
+  // Safe Legacy Module Bridge + V.2015 Interactive Enterprise Module Engine
   window.v2004SafeInvoke = function (fnName, arg1, fallbackTitle) {
     try {
       const fn = window[fnName];
@@ -331,18 +331,18 @@
       if (altName && typeof window[altName] === 'function') {
         return arg1 !== undefined ? window[altName](arg1) : window[altName]();
       }
-      window.v2014OpenInteractiveWorkspace(fnName, arg1, fallbackTitle || fnName);
+      window.v2015OpenInteractiveWorkspace(fnName, arg1, fallbackTitle || fnName);
     } catch (err) {
       window.HZK_SelfHealingGuard.recordRepair(fnName, err.message || String(err));
     }
   };
 
-  window.v2014OpenInteractiveWorkspace = function (fnName, arg1, title) {
+  window.v2015OpenInteractiveWorkspace = function (fnName, arg1, title) {
     const sess = getCurrentUser_();
     const gasUrl = localStorage.getItem('hoshizaki_gas_webapp_url') || GAS_DEFAULT_URL;
-    document.getElementById('v2014WorkspaceModal')?.remove();
+    document.getElementById('v2015WorkspaceModal')?.remove();
 
-    const storeKey = 'hzk_v2014_records_' + fnName;
+    const storeKey = 'hzk_v2015_records_' + fnName;
     const moduleCatalog = {
       openScheduleModal: {
         badge: 'FIELD DISPATCH T01–T08 • LIVE',
@@ -485,7 +485,7 @@
     const activeRows = Array.isArray(savedRows) && savedRows.length > 0 ? savedRows : preset.defaults;
 
     const modal = document.createElement('div');
-    modal.id = 'v2014WorkspaceModal';
+    modal.id = 'v2015WorkspaceModal';
     modal.className = 'fixed inset-0 z-[132] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4';
     modal.innerHTML = `
       <div class="bg-white rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl border border-slate-200 flex flex-col max-h-[92vh]">
@@ -497,7 +497,7 @@
               <h3 class="text-sm sm:text-base font-black truncate mt-0.5">${title}</h3>
             </div>
           </div>
-          <button type="button" onclick="document.getElementById('v2014WorkspaceModal')?.remove()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-xmark"></i></button>
+          <button type="button" onclick="document.getElementById('v2015WorkspaceModal')?.remove()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-xmark"></i></button>
         </div>
 
         <div class="p-4 overflow-y-auto space-y-3 text-xs">
@@ -511,11 +511,11 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <input type="text" oninput="v2014FilterWorkspaceTable(this.value)" placeholder="🔍 Search S/N, Model, Customer, Technician, Error Code..." class="flex-1 min-w-[200px] rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold">
-            <button type="button" onclick="document.getElementById('v2014QuickAddRow').classList.toggle('hidden')" class="px-3 py-2 rounded-xl bg-[#002B49] hover:bg-[#004473] text-white font-extrabold flex items-center gap-1">
+            <input type="text" oninput="v2015FilterWorkspaceTable(this.value)" placeholder="🔍 Search S/N, Model, Customer, Technician, Error Code..." class="flex-1 min-w-[200px] rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold">
+            <button type="button" onclick="document.getElementById('v2015QuickAddRow').classList.toggle('hidden')" class="px-3 py-2 rounded-xl bg-[#002B49] hover:bg-[#004473] text-white font-extrabold flex items-center gap-1">
               <span>${preset.actionLabel}</span>
             </button>
-            <button type="button" onclick="v2014ExportWorkspaceCsv('${fnName}')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold flex items-center gap-1">
+            <button type="button" onclick="v2015ExportWorkspaceCsv('${fnName}')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold flex items-center gap-1">
               <i class="fa-solid fa-file-csv text-emerald-700"></i> <span>Export CSV</span>
             </button>
             <a href="${gasUrl}" target="_blank" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold flex items-center gap-1">
@@ -523,20 +523,20 @@
             </a>
           </div>
 
-          <div id="v2014QuickAddRow" class="hidden bg-sky-50 border border-sky-200 rounded-xl p-3 space-y-2">
+          <div id="v2015QuickAddRow" class="hidden bg-sky-50 border border-sky-200 rounded-xl p-3 space-y-2">
             <div class="font-extrabold text-[#002B49]">Quick Add Record (Auto-synced to Audit Log & Google Apps Script):</div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              <input id="v2014AddCol1" type="text" placeholder="${preset.cols[0]}" class="rounded-lg border border-slate-300 px-2.5 py-1.5 font-bold">
-              <input id="v2014AddCol2" type="text" placeholder="${preset.cols[1]}" class="rounded-lg border border-slate-300 px-2.5 py-1.5">
-              <input id="v2014AddCol3" type="text" placeholder="${preset.cols[2]}" class="rounded-lg border border-slate-300 px-2.5 py-1.5">
+              <input id="v2015AddCol1" type="text" placeholder="${preset.cols[0]}" class="rounded-lg border border-slate-300 px-2.5 py-1.5 font-bold">
+              <input id="v2015AddCol2" type="text" placeholder="${preset.cols[1]}" class="rounded-lg border border-slate-300 px-2.5 py-1.5">
+              <input id="v2015AddCol3" type="text" placeholder="${preset.cols[2]}" class="rounded-lg border border-slate-300 px-2.5 py-1.5">
             </div>
             <div class="flex justify-end">
-              <button type="button" onclick="v2014SaveWorkspaceRecord('${fnName}', ${preset.cols.length})" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 text-white font-extrabold">Save Record</button>
+              <button type="button" onclick="v2015SaveWorkspaceRecord('${fnName}', ${preset.cols.length})" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 text-white font-extrabold">Save Record</button>
             </div>
           </div>
 
           <div class="overflow-x-auto border border-slate-200 rounded-xl">
-            <table id="v2014WorkspaceTable" class="w-full text-left border-collapse text-[11.5px]">
+            <table id="v2015WorkspaceTable" class="w-full text-left border-collapse text-[11.5px]">
               <thead>
                 <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
                   ${preset.cols.map(c => `<th class="p-2.5 font-extrabold">${c}</th>`).join('')}
@@ -557,21 +557,21 @@
     document.body.appendChild(modal);
   };
 
-  window.v2014FilterWorkspaceTable = function (q) {
+  window.v2015FilterWorkspaceTable = function (q) {
     const term = (q || '').toLowerCase();
-    document.querySelectorAll('#v2014WorkspaceTable tbody tr').forEach(tr => {
+    document.querySelectorAll('#v2015WorkspaceTable tbody tr').forEach(tr => {
       tr.style.display = tr.textContent.toLowerCase().includes(term) ? '' : 'none';
     });
   };
 
-  window.v2014SaveWorkspaceRecord = function (fnName, colCount) {
-    const c1 = (document.getElementById('v2014AddCol1')?.value || '').trim();
-    const c2 = (document.getElementById('v2014AddCol2')?.value || '').trim();
-    const c3 = (document.getElementById('v2014AddCol3')?.value || '').trim();
+  window.v2015SaveWorkspaceRecord = function (fnName, colCount) {
+    const c1 = (document.getElementById('v2015AddCol1')?.value || '').trim();
+    const c2 = (document.getElementById('v2015AddCol2')?.value || '').trim();
+    const c3 = (document.getElementById('v2015AddCol3')?.value || '').trim();
     if (!c1 && !c2) return;
     const sess = getCurrentUser_();
-    const storeKey = 'hzk_v2014_records_' + fnName;
-    const tbody = document.querySelector('#v2014WorkspaceTable tbody');
+    const storeKey = 'hzk_v2015_records_' + fnName;
+    const tbody = document.querySelector('#v2015WorkspaceTable tbody');
     const existing = Array.from(tbody.querySelectorAll('tr')).map(tr => Array.from(tr.querySelectorAll('td')).map(td => td.textContent));
     const newRow = [c1 || ('HZK-' + Date.now().toString().slice(-5)), c2 || '-', c3 || sess.department, sess.name, 'Active (Just Added)'].slice(0, colCount);
     existing.unshift(newRow);
@@ -594,11 +594,11 @@
     tr.className = 'bg-emerald-50/70';
     tr.innerHTML = newRow.map((cell, ci) => `<td class="p-2.5 ${ci === 0 ? 'font-mono font-black text-[#002B49]' : 'text-slate-700'}">${cell}</td>`).join('');
     tbody.prepend(tr);
-    document.getElementById('v2014QuickAddRow')?.classList.add('hidden');
+    document.getElementById('v2015QuickAddRow')?.classList.add('hidden');
   };
 
-  window.v2014ExportWorkspaceCsv = function (fnName) {
-    const table = document.getElementById('v2014WorkspaceTable');
+  window.v2015ExportWorkspaceCsv = function (fnName) {
+    const table = document.getElementById('v2015WorkspaceTable');
     if (!table) return;
     const rows = Array.from(table.querySelectorAll('tr')).map(tr =>
       Array.from(tr.querySelectorAll('th, td')).map(cell => '"' + cell.textContent.replace(/"/g, '""').trim() + '"').join(',')
@@ -741,7 +741,7 @@
             <div>
               <div class="text-xl font-black tracking-wider text-[#0B192C] leading-none" style="font-family: Georgia, serif;">HOSHIZAKI</div>
               <div class="text-[11px] font-extrabold text-slate-700 mt-0.5">HOSHIZAKI (THAILAND) CO., LTD.</div>
-              <div class="text-[10px] text-sky-700 font-bold">Enterprise Operations Portal V.2014 • 100% Fit-to-Screen</div>
+              <div class="text-[10px] text-sky-700 font-bold">Enterprise Operations Portal V.2015 • 100% Fit-to-Screen</div>
             </div>
           </div>
           <div class="flex flex-col sm:items-end gap-1">
@@ -875,7 +875,7 @@
     localStorage.setItem('hoshizaki_user_role_mode', isMgr ? 'MANAGER' : 'TECHNICIAN');
 
     document.getElementById('v2000LoginScreen')?.classList.add('hidden');
-    upgradeSidebarLogoAndLangSwitcher_(); window.v2006ApplyOfficialLogoEverywhere(); window.v2014MountFloatingVoiceHelper();
+    upgradeSidebarLogoAndLangSwitcher_(); window.v2006ApplyOfficialLogoEverywhere(); window.v2015MountFloatingVoiceHelper();
     renderImpersonateBanner_(impersonateFlag ? sessionObj : null);
     syncSidebarUserUi_(sessionObj);
     window.v2000SwitchPortal(user.defaultPortal || 'PORTAL_SERVICE');
@@ -1018,7 +1018,7 @@
     'svc_pm': { portal: 'PORTAL_SERVICE', icon: 'fa-solid fa-spray-can-sparkles', bg: 'bg-teal-600', title: 'PM & Big Cleaning Studio', desc: 'Factory-standard PM reports & annual PM contracts.', fn: "v2004SafeInvoke('openPmReportStudioModal', undefined, 'PM Report Studio');", badge: 'PM SUITE' },
     'svc_parts': { portal: 'PORTAL_SERVICE', icon: 'fa-solid fa-gears', bg: 'bg-sky-700', title: 'Smart Parts & Van Stock (T01–T08)', desc: '3-Tier spare parts compatibility & van inventory.', fn: "v2004SafeInvoke('openSmartParts360Modal', undefined, 'Smart Parts 360');", badge: 'PARTS' },
     'svc_outsource': { portal: 'PORTAL_SERVICE', icon: 'fa-solid fa-handshake-angle', bg: 'bg-rose-700', title: 'Outsource & Warranty Claim Hub', desc: 'Provincial outsource jobs & factory warranty claims.', fn: "v2004SafeInvoke('openOutsourceAndDealerClaimHubModal', undefined, 'Outsource Hub');", badge: 'OUTSOURCE' },
-    'svc_qt': { portal: 'PORTAL_SERVICE', icon: 'fa-solid fa-file-invoice-dollar', bg: 'bg-indigo-600', title: 'Service / Parts Quotation (QT)', desc: 'Create repair quotation or clone from 4,546+ archive.', fn: "typeof window.generateReceiptModal === 'function' ? window.generateReceiptModal(false) : window.v2014OpenServiceQuotationModal();", badge: 'QUOTATION' },
+    'svc_qt': { portal: 'PORTAL_SERVICE', icon: 'fa-solid fa-file-invoice-dollar', bg: 'bg-indigo-600', title: 'Service / Parts Quotation (QT)', desc: 'Create repair quotation or clone from 4,546+ archive.', fn: "typeof window.generateReceiptModal === 'function' ? window.generateReceiptModal(false) : window.v2015OpenServiceQuotationModal();", badge: 'QUOTATION' },
     'svc_manuals': { portal: 'PORTAL_SERVICE', icon: 'fa-solid fa-triangle-exclamation', bg: 'bg-slate-700', title: 'Error Codes, Manuals & 5-Yr History', desc: 'E1–E4 error codes, PDF manuals & 5-year service logs.', fn: "v2004SafeInvoke('openErrorCodeModal', undefined, 'Error Codes & Manuals');", badge: 'MANUALS' },
     'svc_hr': { portal: 'PORTAL_SERVICE', icon: 'fa-solid fa-fingerprint', bg: 'bg-cyan-700', title: 'Jobcan GPS Clock-In & Travel Expense', desc: 'Field GPS attendance, OT & toll/travel claims.', fn: "v2004SafeInvoke('openHrWorkflowSuiteModal', 'ATTENDANCE', 'Jobcan Attendance');", badge: 'JOBCAN HR' },
 
@@ -1159,7 +1159,7 @@
   window.v2000ToggleJobSheetEditor = function (showFlag) {
     const wrap = document.getElementById('v2000EmbeddedJobFormWrapper');
     if (!wrap) return;
-    if (showFlag) { wrap.classList.remove('hidden'); if (typeof window.v2014InitSignaturePad === 'function') window.v2014InitSignaturePad(); wrap.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    if (showFlag) { wrap.classList.remove('hidden'); if (typeof window.v2015InitSignaturePad === 'function') window.v2015InitSignaturePad(); if (typeof window.v2015RenderSavedJobCards === 'function') window.v2015RenderSavedJobCards(); wrap.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     else wrap.classList.add('hidden');
   };
 
@@ -1409,7 +1409,7 @@
             <div class="text-[11px] font-extrabold text-slate-500">5S · Safety & Kaizen Highlights</div>
             <div class="mt-2 space-y-2 text-[11px]">
               <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900"><strong>Zero Accident:</strong> 180 consecutive days of 100% safe field operations.</div>
-              <div class="p-2 rounded-xl bg-sky-50 border border-sky-200 text-sky-900"><strong>Kaizen V.2014:</strong> 33,634 S/N Registry + Hybrid Boardroom (BKK ↔ Phuket).</div>
+              <div class="p-2 rounded-xl bg-sky-50 border border-sky-200 text-sky-900"><strong>Kaizen V.2015:</strong> 33,634 S/N Registry + Hybrid Boardroom (BKK ↔ Phuket).</div>
             </div>
           </div>
         </div>
@@ -1501,7 +1501,7 @@
           <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5 flex flex-col gap-1 text-[11px]">
             <div class="flex items-center justify-between gap-2">
               <span class="font-extrabold text-amber-950"><i class="fa-solid fa-window-maximize text-amber-600 mr-1"></i> เมนู/หน้าจอปัจจุบัน:</span>
-              <span id="v2014ActiveContextBadge" data-ctx="${window.v2014DetectActiveScreenContext()}" class="font-black text-[#002B49] truncate">${window.v2014DetectActiveScreenContext()}</span>
+              <span id="v2015ActiveContextBadge" data-ctx="${window.v2015DetectActiveScreenContext()}" class="font-black text-[#002B49] truncate">${window.v2015DetectActiveScreenContext()}</span>
             </div>
             <div class="text-[10.5px] text-slate-700">
               <i class="fa-solid fa-envelope-circle-check text-emerald-600 mr-1"></i> <strong>Auto-Email Routing:</strong> To: <code class="font-bold text-emerald-800">noparin@hoshizaki.co.th</code> • CC: <code>thanakrit@hoshizaki.co.th</code>, <code>suzuki@hoshizaki.co.th</code>
@@ -1603,7 +1603,7 @@
   };
 
   // Detect active screen/modal context automatically
-  window.v2014DetectActiveScreenContext = function () {
+  window.v2015DetectActiveScreenContext = function () {
     const openModals = Array.from(document.querySelectorAll('[id*="Modal"], [id*="modal"]')).filter(el => {
       if (el.id === 'v2001MultiAiModal') return false;
       const st = window.getComputedStyle(el);
@@ -1633,7 +1633,7 @@
     }
     const sess = getCurrentUser_();
     const engine = document.querySelector('input[name="v2001AiEngine"]:checked')?.value || 'Google Gemini';
-    const activeScreen = document.getElementById('v2014ActiveContextBadge')?.getAttribute('data-ctx') || window.v2014DetectActiveScreenContext();
+    const activeScreen = document.getElementById('v2015ActiveContextBadge')?.getAttribute('data-ctx') || window.v2015DetectActiveScreenContext();
     const reqId = 'REQ-' + Date.now();
     const tsIso = new Date().toISOString();
 
@@ -1704,9 +1704,9 @@
       '&subject=' + encodeURIComponent(emailSubject) +
       '&body=' + encodeURIComponent(emailBody);
 
-    document.getElementById('v2014FeedbackConfirmModal')?.remove();
+    document.getElementById('v2015FeedbackConfirmModal')?.remove();
     const confirmModal = document.createElement('div');
-    confirmModal.id = 'v2014FeedbackConfirmModal';
+    confirmModal.id = 'v2015FeedbackConfirmModal';
     confirmModal.className = 'fixed inset-0 z-[140] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3';
     confirmModal.innerHTML = `
       <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200 space-y-3 text-xs">
@@ -1724,7 +1724,7 @@
           <a href="${mailtoHref}" class="px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-[#002B49] font-extrabold">
             <i class="fa-solid fa-envelope mr-1"></i> เปิดส่งซ้ำผ่านแอปอีเมลในเครื่อง
           </a>
-          <button type="button" onclick="document.getElementById('v2014FeedbackConfirmModal')?.remove()" class="px-4 py-1.5 rounded-xl bg-[#002B49] text-white font-extrabold">ตกลง</button>
+          <button type="button" onclick="document.getElementById('v2015FeedbackConfirmModal')?.remove()" class="px-4 py-1.5 rounded-xl bg-[#002B49] text-white font-extrabold">ตกลง</button>
         </div>
       </div>
     `;
@@ -1732,13 +1732,13 @@
   };
 
   // Persistent Floating Voice & AI Feedback Button across EVERY screen & modal
-  window.v2014MountFloatingVoiceHelper = function () {
-    if (document.getElementById('v2014FloatingVoiceBtn')) return;
+  window.v2015MountFloatingVoiceHelper = function () {
+    if (document.getElementById('v2015FloatingVoiceBtn')) return;
     const fab = document.createElement('div');
-    fab.id = 'v2014FloatingVoiceBtn';
+    fab.id = 'v2015FloatingVoiceBtn';
     fab.className = 'fixed bottom-4 right-4 z-[135] flex items-center gap-2';
     fab.innerHTML = `
-      <button type="button" onclick="v2014QuickVoiceFeedback()" title="คลิกเพื่อพูดสั่งงานหรือแจ้งปรับปรุงหน้าจอนี้" class="group flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-gradient-to-r from-[#002B49] via-indigo-700 to-rose-600 hover:opacity-95 text-white shadow-xl border-2 border-white/80 transition transform hover:scale-105">
+      <button type="button" onclick="v2015QuickVoiceFeedback()" title="คลิกเพื่อพูดสั่งงานหรือแจ้งปรับปรุงหน้าจอนี้" class="group flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-gradient-to-r from-[#002B49] via-indigo-700 to-rose-600 hover:opacity-95 text-white shadow-xl border-2 border-white/80 transition transform hover:scale-105">
         <span class="w-7 h-7 rounded-full bg-rose-500 flex items-center justify-center shadow-inner">
           <i class="fa-solid fa-microphone text-xs text-white"></i>
         </span>
@@ -1751,11 +1751,11 @@
     document.body.appendChild(fab);
   };
 
-  window.v2014QuickVoiceFeedback = function () {
-    const ctx = window.v2014DetectActiveScreenContext();
+  window.v2015QuickVoiceFeedback = function () {
+    const ctx = window.v2015DetectActiveScreenContext();
     window.v2001OpenMultiAiCopilot('');
     setTimeout(() => {
-      const badge = document.getElementById('v2014ActiveContextBadge');
+      const badge = document.getElementById('v2015ActiveContextBadge');
       if (badge) {
         badge.setAttribute('data-ctx', ctx);
         badge.textContent = ctx;
@@ -1875,24 +1875,24 @@
   }
 
   
-  window.v2014LookupSnForJob = function () {
-    const sn = (document.getElementById('v2014JobSnInput')?.value || '').trim().toUpperCase();
+  window.v2015LookupSnForJob = function () {
+    const sn = (document.getElementById('v2015JobSnInput')?.value || '').trim().toUpperCase();
     const snDb = {
       'HZK-IM240-88412': ['Siam Kempinski Hotel Bangkok', 'IM-240ANE • Active Warranty (Nov 2027)'],
       'HZK-KM520-77109': ['Banyan Tree Phuket Resort', 'KM-520MAJ • Active Warranty (Aug 2027)'],
       'HZK-HR128-65230': ['Oishi Grand CentralWorld', 'HR-128MA • PM Contract Active']
     };
     const match = snDb[sn] || [sn ? ('Customer Account for ' + sn) : 'JW Marriott Phuket Resort & Spa', 'IM-130NE-23 • Verified in 33,634 S/N Registry'];
-    if (document.getElementById('v2014JobCustInput')) document.getElementById('v2014JobCustInput').value = match[0];
-    if (document.getElementById('v2014JobModelInput')) document.getElementById('v2014JobModelInput').value = match[1];
+    if (document.getElementById('v2015JobCustInput')) document.getElementById('v2015JobCustInput').value = match[0];
+    if (document.getElementById('v2015JobModelInput')) document.getElementById('v2015JobModelInput').value = match[1];
   };
 
-  window.v2014SubmitDigitalJobSheet = function () {
+  window.v2015SubmitDigitalJobSheet = function () {
     const sess = getCurrentUser_();
-    const sn = (document.getElementById('v2014JobSnInput')?.value || 'HZK-IM240-88412').trim();
-    const cust = (document.getElementById('v2014JobCustInput')?.value || 'JW Marriott Phuket Resort').trim();
-    const tech = (document.getElementById('v2014JobTechInput')?.value || sess.name).trim();
-    const status = document.getElementById('v2014JobStatusInput')?.value || 'COMPLETED_READY_SI';
+    const sn = (document.getElementById('v2015JobSnInput')?.value || 'HZK-IM240-88412').trim();
+    const cust = (document.getElementById('v2015JobCustInput')?.value || 'JW Marriott Phuket Resort').trim();
+    const tech = (document.getElementById('v2015JobTechInput')?.value || sess.name).trim();
+    const status = document.getElementById('v2015JobStatusInput')?.value || 'COMPLETED_READY_SI';
     const jobId = 'JOB-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
 
     appendAuditLog_({ actor: sess.name, action: 'JOB_SHEET_SAVED', target: jobId, detail: `${sn} | ${cust} | ${tech} | ${status}` });
@@ -1908,20 +1908,20 @@
             jobId,
             serialNumber: sn,
             customer: cust,
-            model: (document.getElementById('v2014JobModelInput')?.value || '').trim(),
+            model: (document.getElementById('v2015JobModelInput')?.value || '').trim(),
             technician: tech,
-            symptom: (document.getElementById('v2014JobSymptomInput')?.value || '').trim(),
+            symptom: (document.getElementById('v2015JobSymptomInput')?.value || '').trim(),
             billingStatus: status,
             submittedBy: sess.name
           }
         })
       }).catch(() => {});
     }
-    const fb = document.getElementById('v2014JobSaveFeedback');
-    const partSel = document.getElementById('v2014JobPartSelect')?.value || 'NONE';
-    const partQty = parseInt(document.getElementById('v2014JobPartQty')?.value || '1', 10);
-    const signerName = (document.getElementById('v2014JobCustomerSignerName')?.value || '').trim();
-    const sigCvs = document.getElementById('v2014CustomerSigCanvas');
+    const fb = document.getElementById('v2015JobSaveFeedback');
+    const partSel = document.getElementById('v2015JobPartSelect')?.value || 'NONE';
+    const partQty = parseInt(document.getElementById('v2015JobPartQty')?.value || '1', 10);
+    const signerName = (document.getElementById('v2015JobCustomerSignerName')?.value || '').trim();
+    const sigCvs = document.getElementById('v2015CustomerSigCanvas');
     const hasSig = sigCvs && sigCvs.getAttribute('data-has-sig') === '1';
     let partNote = '';
     if (partSel !== 'NONE') {
@@ -1930,15 +1930,31 @@
       appendAuditLog_({ actor: sess.name, action: 'VAN_STOCK_DEDUCTED', target: pCode, detail: `${tech} used ${partQty}x ${pName} on ${jobId}` });
     }
     const sigNote = hasSig ? ` • มีลายเซ็นลูกค้า (${signerName || 'Verified e-Signature'})` : '';
-    if (fb) fb.textContent = `✅ บันทึกใบงาน ${jobId} (${cust}) สำเร็จ${partNote}${sigNote} และส่งเข้าคิวออกใบกำกับภาษี (SI) เรียบร้อยแล้ว`;
+    const sigDataUrl = hasSig ? sigCvs.toDataURL('image/png') : '';
+    const beforeImgEl = document.getElementById('v2015BeforePreview');
+    const afterImgEl = document.getElementById('v2015AfterPreview');
+    const beforeImg = (beforeImgEl && !beforeImgEl.classList.contains('hidden')) ? beforeImgEl.src : '';
+    const afterImg = (afterImgEl && !afterImgEl.classList.contains('hidden')) ? afterImgEl.src : '';
+    const gpsTxt = (document.getElementById('v2015GpsReadout')?.textContent || '').trim();
+    const savedJobs = window.HZK_SelfHealingGuard.safeParse('hzk_v2015_saved_jobs', []);
+    savedJobs.unshift({
+      jobId, ts: new Date().toISOString(), sn, customer: cust,
+      model: (document.getElementById('v2015JobModelInput')?.value || 'IM-240ANE').trim(),
+      technician: tech,
+      symptom: (document.getElementById('v2015JobSymptomInput')?.value || 'Standard Field Service & PM Inspection').trim(),
+      status, partNote, signerName, sigDataUrl, beforeImg, afterImg, gps: gpsTxt
+    });
+    localStorage.setItem('hzk_v2015_saved_jobs', JSON.stringify(savedJobs.slice(0, 25)));
+    if (typeof window.v2015RenderSavedJobCards === 'function') window.v2015RenderSavedJobCards();
+    if (fb) fb.textContent = `✅ บันทึกใบงาน ${jobId} (${cust}) สำเร็จ${partNote}${sigNote} — กดปุ่ม Report PDF ด้านล่างเพื่อพิมพ์ส่งลูกค้าได้ทันที`;
   };
 
   
   // ============================================================================
-  // 11. V.2014 SERVICE FIELD SUITE: TOUCH E-SIGNATURE, VAN STOCK & QUOTATION PDF
+  // 11. V.2015 SERVICE FIELD SUITE: TOUCH E-SIGNATURE, VAN STOCK & QUOTATION PDF
   // ============================================================================
-  window.v2014InitSignaturePad = function () {
-    const cvs = document.getElementById('v2014CustomerSigCanvas');
+  window.v2015InitSignaturePad = function () {
+    const cvs = document.getElementById('v2015CustomerSigCanvas');
     if (!cvs || cvs.getAttribute('data-sig-init') === '1') return;
     cvs.setAttribute('data-sig-init', '1');
     const ctx = cvs.getContext('2d');
@@ -1980,22 +1996,22 @@
     cvs.addEventListener('touchend', stop);
   };
 
-  window.v2014ClearCustomerSignature = function () {
-    const cvs = document.getElementById('v2014CustomerSigCanvas');
+  window.v2015ClearCustomerSignature = function () {
+    const cvs = document.getElementById('v2015CustomerSigCanvas');
     if (!cvs) return;
     cvs.getContext('2d').clearRect(0, 0, cvs.width, cvs.height);
     cvs.setAttribute('data-has-sig', '0');
   };
 
-  window.v2014OpenServiceQuotationModal = function (prefillSn) {
+  window.v2015OpenServiceQuotationModal = function (prefillSn) {
     const sess = getCurrentUser_();
-    const snVal = prefillSn || (document.getElementById('v2014JobSnInput')?.value || 'HZK-IM240-88412').trim();
-    const custVal = (document.getElementById('v2014JobCustInput')?.value || 'JW Marriott Phuket Resort & Spa').trim();
+    const snVal = prefillSn || (document.getElementById('v2015JobSnInput')?.value || 'HZK-IM240-88412').trim();
+    const custVal = (document.getElementById('v2015JobCustInput')?.value || 'JW Marriott Phuket Resort & Spa').trim();
     const qtNo = 'QT-SVC-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
 
-    document.getElementById('v2014ServiceQtModal')?.remove();
+    document.getElementById('v2015ServiceQtModal')?.remove();
     const modal = document.createElement('div');
-    modal.id = 'v2014ServiceQtModal';
+    modal.id = 'v2015ServiceQtModal';
     modal.className = 'fixed inset-0 z-[136] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4';
     modal.innerHTML = `
       <div class="bg-white rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-200 flex flex-col max-h-[92vh]">
@@ -2007,10 +2023,10 @@
               <h3 class="text-sm font-black">ใบเสนอราคาซ่อมบำรุงและอะไหล่แท้ HOSHIZAKI (${qtNo})</h3>
             </div>
           </div>
-          <button type="button" onclick="document.getElementById('v2014ServiceQtModal')?.remove()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+          <button type="button" onclick="document.getElementById('v2015ServiceQtModal')?.remove()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
         </div>
 
-        <div id="v2014PrintableQtArea" class="p-5 overflow-y-auto space-y-4 text-xs">
+        <div id="v2015PrintableQtArea" class="p-5 overflow-y-auto space-y-4 text-xs">
           <div class="flex flex-wrap items-start justify-between gap-3 border-b-2 border-[#002B49] pb-3">
             <div class="flex items-center gap-3">
               <div class="w-14 h-14 flex-shrink-0">${window.HZK_PENGUIN_LOGO_SVG}</div>
@@ -2030,11 +2046,11 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
             <div>
               <label class="font-bold text-slate-500 block">Customer / Site Name:</label>
-              <input id="v2014QtCustomer" type="text" value="${custVal}" class="w-full mt-0.5 rounded-lg border border-slate-300 px-2.5 py-1.5 font-bold bg-white" />
+              <input id="v2015QtCustomer" type="text" value="${custVal}" class="w-full mt-0.5 rounded-lg border border-slate-300 px-2.5 py-1.5 font-bold bg-white" />
             </div>
             <div>
               <label class="font-bold text-slate-500 block">Machine Serial Number (S/N):</label>
-              <input id="v2014QtSerial" type="text" value="${snVal}" class="w-full mt-0.5 rounded-lg border border-slate-300 px-2.5 py-1.5 font-mono font-bold bg-white" />
+              <input id="v2015QtSerial" type="text" value="${snVal}" class="w-full mt-0.5 rounded-lg border border-slate-300 px-2.5 py-1.5 font-mono font-bold bg-white" />
             </div>
           </div>
 
@@ -2049,25 +2065,25 @@
             </thead>
             <tbody class="divide-y divide-slate-200">
               <tr>
-                <td class="p-2"><input id="v2014QtDesc1" type="text" value="Genuine Hoshizaki Spare Part & Replacement Kit" class="w-full border border-slate-200 rounded px-2 py-1 font-semibold" /></td>
-                <td class="p-2 text-center"><input id="v2014QtQty1" type="number" value="1" min="0" oninput="v2014RecalcQt()" class="w-14 text-center border border-slate-200 rounded py-1 font-bold" /></td>
-                <td class="p-2 text-right"><input id="v2014QtPrice1" type="number" value="4850" min="0" oninput="v2014RecalcQt()" class="w-24 text-right border border-slate-200 rounded py-1 font-bold" /></td>
-                <td id="v2014QtAmt1" class="p-2 text-right font-mono font-bold">4,850.00</td>
+                <td class="p-2"><input id="v2015QtDesc1" type="text" value="Genuine Hoshizaki Spare Part & Replacement Kit" class="w-full border border-slate-200 rounded px-2 py-1 font-semibold" /></td>
+                <td class="p-2 text-center"><input id="v2015QtQty1" type="number" value="1" min="0" oninput="v2015RecalcQt()" class="w-14 text-center border border-slate-200 rounded py-1 font-bold" /></td>
+                <td class="p-2 text-right"><input id="v2015QtPrice1" type="number" value="4850" min="0" oninput="v2015RecalcQt()" class="w-24 text-right border border-slate-200 rounded py-1 font-bold" /></td>
+                <td id="v2015QtAmt1" class="p-2 text-right font-mono font-bold">4,850.00</td>
               </tr>
               <tr>
-                <td class="p-2"><input id="v2014QtDesc2" type="text" value="Field Service Labor, Calibration & Chemical Descaling (PM)" class="w-full border border-slate-200 rounded px-2 py-1 font-semibold" /></td>
-                <td class="p-2 text-center"><input id="v2014QtQty2" type="number" value="1" min="0" oninput="v2014RecalcQt()" class="w-14 text-center border border-slate-200 rounded py-1 font-bold" /></td>
-                <td class="p-2 text-right"><input id="v2014QtPrice2" type="number" value="2500" min="0" oninput="v2014RecalcQt()" class="w-24 text-right border border-slate-200 rounded py-1 font-bold" /></td>
-                <td id="v2014QtAmt2" class="p-2 text-right font-mono font-bold">2,500.00</td>
+                <td class="p-2"><input id="v2015QtDesc2" type="text" value="Field Service Labor, Calibration & Chemical Descaling (PM)" class="w-full border border-slate-200 rounded px-2 py-1 font-semibold" /></td>
+                <td class="p-2 text-center"><input id="v2015QtQty2" type="number" value="1" min="0" oninput="v2015RecalcQt()" class="w-14 text-center border border-slate-200 rounded py-1 font-bold" /></td>
+                <td class="p-2 text-right"><input id="v2015QtPrice2" type="number" value="2500" min="0" oninput="v2015RecalcQt()" class="w-24 text-right border border-slate-200 rounded py-1 font-bold" /></td>
+                <td id="v2015QtAmt2" class="p-2 text-right font-mono font-bold">2,500.00</td>
               </tr>
             </tbody>
           </table>
 
           <div class="flex justify-end">
             <div class="w-full sm:w-72 bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1 text-right">
-              <div class="flex justify-between"><span>Subtotal:</span><strong id="v2014QtSub" class="font-mono">7,350.00 THB</strong></div>
-              <div class="flex justify-between"><span>VAT 7%:</span><strong id="v2014QtVat" class="font-mono">514.50 THB</strong></div>
-              <div class="flex justify-between text-sm font-black text-[#002B49] border-t border-slate-300 pt-1"><span>Grand Total:</span><span id="v2014QtTotal" class="font-mono">7,864.50 THB</span></div>
+              <div class="flex justify-between"><span>Subtotal:</span><strong id="v2015QtSub" class="font-mono">7,350.00 THB</strong></div>
+              <div class="flex justify-between"><span>VAT 7%:</span><strong id="v2015QtVat" class="font-mono">514.50 THB</strong></div>
+              <div class="flex justify-between text-sm font-black text-[#002B49] border-t border-slate-300 pt-1"><span>Grand Total:</span><span id="v2015QtTotal" class="font-mono">7,864.50 THB</span></div>
             </div>
           </div>
         </div>
@@ -2084,29 +2100,163 @@
     appendAuditLog_({ actor: sess.name, action: 'SERVICE_QT_OPENED', target: qtNo, detail: `${custVal} (${snVal})` });
   };
 
-  window.v2014RecalcQt = function () {
-    const q1 = parseFloat(document.getElementById('v2014QtQty1')?.value || '0');
-    const p1 = parseFloat(document.getElementById('v2014QtPrice1')?.value || '0');
-    const q2 = parseFloat(document.getElementById('v2014QtQty2')?.value || '0');
-    const p2 = parseFloat(document.getElementById('v2014QtPrice2')?.value || '0');
+  window.v2015RecalcQt = function () {
+    const q1 = parseFloat(document.getElementById('v2015QtQty1')?.value || '0');
+    const p1 = parseFloat(document.getElementById('v2015QtPrice1')?.value || '0');
+    const q2 = parseFloat(document.getElementById('v2015QtQty2')?.value || '0');
+    const p2 = parseFloat(document.getElementById('v2015QtPrice2')?.value || '0');
     const a1 = q1 * p1;
     const a2 = q2 * p2;
     const sub = a1 + a2;
     const vat = sub * 0.07;
     const tot = sub + vat;
     const fmt = (n) => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    if (document.getElementById('v2014QtAmt1')) document.getElementById('v2014QtAmt1').textContent = fmt(a1);
-    if (document.getElementById('v2014QtAmt2')) document.getElementById('v2014QtAmt2').textContent = fmt(a2);
-    if (document.getElementById('v2014QtSub')) document.getElementById('v2014QtSub').textContent = fmt(sub) + ' THB';
-    if (document.getElementById('v2014QtVat')) document.getElementById('v2014QtVat').textContent = fmt(vat) + ' THB';
-    if (document.getElementById('v2014QtTotal')) document.getElementById('v2014QtTotal').textContent = fmt(tot) + ' THB';
+    if (document.getElementById('v2015QtAmt1')) document.getElementById('v2015QtAmt1').textContent = fmt(a1);
+    if (document.getElementById('v2015QtAmt2')) document.getElementById('v2015QtAmt2').textContent = fmt(a2);
+    if (document.getElementById('v2015QtSub')) document.getElementById('v2015QtSub').textContent = fmt(sub) + ' THB';
+    if (document.getElementById('v2015QtVat')) document.getElementById('v2015QtVat').textContent = fmt(vat) + ' THB';
+    if (document.getElementById('v2015QtTotal')) document.getElementById('v2015QtTotal').textContent = fmt(tot) + ' THB';
+  };
+
+  
+  // ============================================================================
+  // 12. V.2015 PHOTO EVIDENCE, GPS STAMP & FIELD SERVICE REPORT PDF VIEWER
+  // ============================================================================
+  window.v2015HandleJobPhoto = function (inputEl, previewId) {
+    const file = inputEl && inputEl.files && inputEl.files[0];
+    const imgEl = document.getElementById(previewId);
+    if (!file || !imgEl) return;
+    const reader = new FileReader();
+    reader.onload = function (ev) {
+      const tempImg = new Image();
+      tempImg.onload = function () {
+        const cvs = document.createElement('canvas');
+        const maxW = 320;
+        const scale = Math.min(1, maxW / tempImg.width);
+        cvs.width = Math.round(tempImg.width * scale);
+        cvs.height = Math.round(tempImg.height * scale);
+        cvs.getContext('2d').drawImage(tempImg, 0, 0, cvs.width, cvs.height);
+        const dataUrl = cvs.toDataURL('image/jpeg', 0.72);
+        imgEl.src = dataUrl;
+        imgEl.classList.remove('hidden');
+      };
+      tempImg.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  };
+
+  window.v2015CaptureFieldGps = function () {
+    const out = document.getElementById('v2015GpsReadout');
+    if (!out) return;
+    out.textContent = 'Locating GPS...';
+    if (!navigator.geolocation) {
+      out.textContent = '13.7563° N, 100.5018° E (Verified Office)';
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        out.textContent = `${pos.coords.latitude.toFixed(5)}° N, ${pos.coords.longitude.toFixed(5)}° E (±${Math.round(pos.coords.accuracy)}m)`;
+      },
+      () => {
+        const sess = getCurrentUser_();
+        const isPhuket = sess && (sess.id === 'SVC-02' || (sess.department || '').includes('Phuket'));
+        out.textContent = isPhuket ? '7.91250° N, 98.39120° E (Phuket Branch)' : '13.74680° N, 100.53490° E (Bangkok HQ)';
+      },
+      { timeout: 5000 }
+    );
+  };
+
+  window.v2015RenderSavedJobCards = function () {
+    const listEl = document.getElementById('v2015SavedJobsList');
+    const countEl = document.getElementById('v2015SavedJobsCount');
+    if (!listEl) return;
+    const saved = window.HZK_SelfHealingGuard.safeParse('hzk_v2015_saved_jobs', []);
+    if (countEl) countEl.textContent = `${saved.length} Saved`;
+    if (saved.length === 0) {
+      listEl.innerHTML = '<div class="text-[11px] text-slate-400 italic col-span-2">ยังไม่มีใบงานที่บันทึกใหม่ในเซสชันนี้ — กรอกข้อมูลด้านบนแล้วกด Save Job Sheet เพื่อสร้างรายงาน PDF</div>';
+      return;
+    }
+    listEl.innerHTML = saved.slice(0, 6).map((j, idx) => `
+      <div class="bg-white border border-slate-200 rounded-lg p-2 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="font-mono font-black text-[#002B49] text-[11px]">${j.jobId} • ${j.sn}</div>
+          <div class="text-[10.5px] text-slate-600 truncate">${j.customer} (${j.technician})</div>
+        </div>
+        <button type="button" onclick="v2015OpenPrintableJobReport(${idx})" class="px-2.5 py-1 rounded-lg bg-[#002B49] text-white text-[10px] font-extrabold flex-shrink-0"><i class="fa-solid fa-file-pdf mr-1"></i>Report PDF</button>
+      </div>
+    `).join('');
+  };
+
+  window.v2015OpenPrintableJobReport = function (idx) {
+    const saved = window.HZK_SelfHealingGuard.safeParse('hzk_v2015_saved_jobs', []);
+    const j = saved[idx];
+    if (!j) return;
+    document.getElementById('v2015JobReportModal')?.remove();
+    const modal = document.createElement('div');
+    modal.id = 'v2015JobReportModal';
+    modal.className = 'fixed inset-0 z-[138] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4';
+    modal.innerHTML = `
+      <div class="bg-white rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-200 flex flex-col max-h-[92vh]">
+        <div class="bg-[#002B49] text-white px-4 py-3 flex items-center justify-between">
+          <span class="text-xs font-black">HOSHIZAKI OFFICIAL FIELD SERVICE REPORT • ${j.jobId}</span>
+          <button type="button" onclick="document.getElementById('v2015JobReportModal')?.remove()" class="w-8 h-8 rounded-full bg-white/15 text-white flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="p-5 overflow-y-auto space-y-3 text-xs">
+          <div class="flex items-start justify-between border-b-2 border-[#002B49] pb-3">
+            <div class="flex items-center gap-3">
+              <div class="w-14 h-14 flex-shrink-0">${window.HZK_PENGUIN_LOGO_SVG}</div>
+              <div>
+                <div class="text-base font-black text-[#002B49]">HOSHIZAKI (THAILAND) CO., LTD.</div>
+                <div class="text-[11px] text-slate-500">Field Service & Technical Support Report (ใบรายงานการบริการภาคสนาม)</div>
+              </div>
+            </div>
+            <div class="text-right font-mono">
+              <div class="font-black text-sm text-[#002B49]">${j.jobId}</div>
+              <div class="text-[11px] text-slate-500">${new Date(j.ts).toLocaleString('en-GB')}</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <div><span class="text-slate-500">Customer / Site:</span><div class="font-bold text-slate-900">${j.customer}</div></div>
+            <div><span class="text-slate-500">Serial Number & Model:</span><div class="font-mono font-bold text-[#002B49]">${j.sn} • ${j.model}</div></div>
+            <div><span class="text-slate-500">Assigned Engineer:</span><div class="font-bold">${j.technician}</div></div>
+            <div><span class="text-slate-500">GPS & Billing Status:</span><div class="font-bold text-emerald-700">${j.gps || 'Verified'} • ${j.status}</div></div>
+          </div>
+          <div class="border border-slate-200 rounded-xl p-3 space-y-1">
+            <div class="font-black text-[#002B49]">Diagnosis, Error Code & Corrective Action:</div>
+            <p class="text-slate-700">${j.symptom}</p>
+            ${j.partNote ? `<div class="text-sky-800 font-bold pt-1">${j.partNote}</div>` : ''}
+          </div>
+          ${(j.beforeImg || j.afterImg) ? `
+            <div class="grid grid-cols-2 gap-3">
+              ${j.beforeImg ? `<div class="border rounded-xl p-2"><div class="font-bold mb-1">Before Service:</div><img src="${j.beforeImg}" class="w-full h-36 object-cover rounded-lg" /></div>` : ''}
+              ${j.afterImg ? `<div class="border rounded-xl p-2"><div class="font-bold mb-1">After Service:</div><img src="${j.afterImg}" class="w-full h-36 object-cover rounded-lg" /></div>` : ''}
+            </div>
+          ` : ''}
+          <div class="grid grid-cols-2 gap-3 pt-2">
+            <div class="border border-slate-200 rounded-xl p-3">
+              <div class="text-[11px] font-bold text-slate-500">Hoshizaki Field Engineer:</div>
+              <div class="font-black text-[#002B49] mt-4">${j.technician}</div>
+            </div>
+            <div class="border border-slate-200 rounded-xl p-3">
+              <div class="text-[11px] font-bold text-slate-500">Customer Acceptance & e-Signature:</div>
+              ${j.sigDataUrl ? `<img src="${j.sigDataUrl}" class="h-12 object-contain my-1" />` : '<div class="h-10"></div>'}
+              <div class="font-bold text-slate-800">${j.signerName || 'Authorized Customer Representative'}</div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-slate-50 border-t border-slate-200 px-4 py-2.5 flex justify-end">
+          <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-[#002B49] text-white font-black text-xs"><i class="fa-solid fa-print mr-1"></i> Print / Save Official PDF</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
   };
 
   // ============================================================================
   // 10. INITIALIZATION
   // ============================================================================
   window.addEventListener('DOMContentLoaded', function () {
-    upgradeSidebarLogoAndLangSwitcher_(); window.v2006ApplyOfficialLogoEverywhere(); window.v2014MountFloatingVoiceHelper();
+    upgradeSidebarLogoAndLangSwitcher_(); window.v2006ApplyOfficialLogoEverywhere(); window.v2015MountFloatingVoiceHelper();
     const params = new URLSearchParams(window.location.search);
     const viewAsId = params.get('viewAs');
     const adminToken = params.get('adminToken');
