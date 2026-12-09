@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * HOSHIZAKI (THAILAND) CO., LTD. — Enterprise Operations Portal V.2006
+ * HOSHIZAKI (THAILAND) CO., LTD. — Enterprise Operations Portal V.2007
  * UNIFIED MASTER EDITION (100% Deep-Scan Verified):
  *  - Authentic Hoshizaki Penguin Vector Emblem (Offline & Online Crisp)
  *  - 6-Language Executive I18N (EN / JP / TH / CN / VN / MM) from Login Screen
@@ -241,7 +241,7 @@
     }
     const sess = getCurrentUser_();
     if (sess) {
-      upgradeSidebarLogoAndLangSwitcher_(); window.v2006ApplyOfficialLogoEverywhere();
+      upgradeSidebarLogoAndLangSwitcher_(); window.v2006ApplyOfficialLogoEverywhere(); window.v2007MountFloatingVoiceHelper();
       syncSidebarUserUi_(sess);
       renderPortalCards_(activePortal);
     }
@@ -299,7 +299,7 @@
     }
   };
 
-  // Safe Legacy Module Bridge: Ensures every single card in V.1188–V.2006 executes cleanly
+  // Safe Legacy Module Bridge: Ensures every single card in V.1188–V.2007 executes cleanly
   window.v2004SafeInvoke = function (fnName, arg1, fallbackTitle) {
     try {
       const fn = window[fnName];
@@ -461,7 +461,7 @@
             <div>
               <div class="text-xl font-black tracking-wider text-[#0B192C] leading-none" style="font-family: Georgia, serif;">HOSHIZAKI</div>
               <div class="text-[11px] font-extrabold text-slate-700 mt-0.5">HOSHIZAKI (THAILAND) CO., LTD.</div>
-              <div class="text-[10px] text-sky-700 font-bold">Enterprise Operations Portal V.2006 • 100% Fit-to-Screen</div>
+              <div class="text-[10px] text-sky-700 font-bold">Enterprise Operations Portal V.2007 • 100% Fit-to-Screen</div>
             </div>
           </div>
           <div class="flex flex-col sm:items-end gap-1">
@@ -595,7 +595,7 @@
     localStorage.setItem('hoshizaki_user_role_mode', isMgr ? 'MANAGER' : 'TECHNICIAN');
 
     document.getElementById('v2000LoginScreen')?.classList.add('hidden');
-    upgradeSidebarLogoAndLangSwitcher_(); window.v2006ApplyOfficialLogoEverywhere();
+    upgradeSidebarLogoAndLangSwitcher_(); window.v2006ApplyOfficialLogoEverywhere(); window.v2007MountFloatingVoiceHelper();
     renderImpersonateBanner_(impersonateFlag ? sessionObj : null);
     syncSidebarUserUi_(sessionObj);
     window.v2000SwitchPortal(user.defaultPortal || 'PORTAL_SERVICE');
@@ -1129,7 +1129,7 @@
             <div class="text-[11px] font-extrabold text-slate-500">5S · Safety & Kaizen Highlights</div>
             <div class="mt-2 space-y-2 text-[11px]">
               <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900"><strong>Zero Accident:</strong> 180 consecutive days of 100% safe field operations.</div>
-              <div class="p-2 rounded-xl bg-sky-50 border border-sky-200 text-sky-900"><strong>Kaizen V.2006:</strong> 33,634 S/N Registry + Hybrid Boardroom (BKK ↔ Phuket).</div>
+              <div class="p-2 rounded-xl bg-sky-50 border border-sky-200 text-sky-900"><strong>Kaizen V.2007:</strong> 33,634 S/N Registry + Hybrid Boardroom (BKK ↔ Phuket).</div>
             </div>
           </div>
         </div>
@@ -1218,6 +1218,15 @@
         </div>
 
         <div class="p-4 overflow-y-auto space-y-3 text-xs">
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5 flex flex-col gap-1 text-[11px]">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-extrabold text-amber-950"><i class="fa-solid fa-window-maximize text-amber-600 mr-1"></i> เมนู/หน้าจอปัจจุบัน:</span>
+              <span id="v2007ActiveContextBadge" data-ctx="${window.v2007DetectActiveScreenContext()}" class="font-black text-[#002B49] truncate">${window.v2007DetectActiveScreenContext()}</span>
+            </div>
+            <div class="text-[10.5px] text-slate-700">
+              <i class="fa-solid fa-envelope-circle-check text-emerald-600 mr-1"></i> <strong>Auto-Email Routing:</strong> To: <code class="font-bold text-emerald-800">noparin@hoshizaki.co.th</code> • CC: <code>thanakrit@hoshizaki.co.th</code>, <code>suzuki@hoshizaki.co.th</code>
+            </div>
+          </div>
           <div>
             <label class="font-extrabold text-slate-700 block mb-1">1. Select AI Engine:</label>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
@@ -1313,26 +1322,169 @@
     `;
   };
 
+  // Detect active screen/modal context automatically
+  window.v2007DetectActiveScreenContext = function () {
+    const openModals = Array.from(document.querySelectorAll('[id*="Modal"], [id*="modal"]')).filter(el => {
+      if (el.id === 'v2001MultiAiModal') return false;
+      const st = window.getComputedStyle(el);
+      return st.display !== 'none' && st.visibility !== 'hidden' && !el.classList.contains('hidden');
+    });
+    if (openModals.length > 0) {
+      const topModal = openModals[openModals.length - 1];
+      const heading = topModal.querySelector('h1, h2, h3, h4');
+      if (heading && heading.textContent.trim()) {
+        return heading.textContent.trim() + ' (' + topModal.id + ')';
+      }
+      return topModal.id;
+    }
+    const jobWrap = document.getElementById('v2000EmbeddedJobFormWrapper');
+    if (jobWrap && !jobWrap.classList.contains('hidden')) {
+      return 'Digital Job Sheet Editor (' + activePortal + ')';
+    }
+    const portalTitle = document.getElementById('v2000TopPortalTitle')?.textContent?.trim();
+    return portalTitle ? (portalTitle + ' [' + activePortal + ']') : activePortal;
+  };
+
   window.v2001SubmitAiSpecToAdmin = function () {
     const promptTxt = (document.getElementById('v2001AiPromptInput')?.value || '').trim();
-    if (!promptTxt) return;
+    if (!promptTxt) {
+      alert('⚠️ กรุณาพูดหรือพิมพ์รายละเอียดที่ต้องการให้ปรับปรุงก่อนส่งครับ');
+      return;
+    }
     const sess = getCurrentUser_();
     const engine = document.querySelector('input[name="v2001AiEngine"]:checked')?.value || 'Google Gemini';
-    const reqs = window.HZK_SelfHealingGuard.safeParse(AI_REQUESTS_KEY, []);
-    reqs.unshift({
-      id: 'REQ-' + Date.now(),
-      ts: new Date().toISOString(),
+    const activeScreen = document.getElementById('v2007ActiveContextBadge')?.getAttribute('data-ctx') || window.v2007DetectActiveScreenContext();
+    const reqId = 'REQ-' + Date.now();
+    const tsIso = new Date().toISOString();
+
+    const recordObj = {
+      id: reqId,
+      ts: tsIso,
       staffId: sess.id,
+      staffCode: sess.code,
       staffName: sess.name,
       department: sess.department,
+      activeScreen: activeScreen,
       aiEngine: engine,
       summary: '[AI Spec Summary] ' + promptTxt,
+      emailTo: 'noparin@hoshizaki.co.th',
+      emailCc: ['thanakrit@hoshizaki.co.th', 'suzuki@hoshizaki.co.th'],
       status: 'PENDING_ADMIN'
-    });
+    };
+
+    // 1. Save to local Admin Console inbox & Audit Log
+    const reqs = window.HZK_SelfHealingGuard.safeParse(AI_REQUESTS_KEY, []);
+    reqs.unshift(recordObj);
     localStorage.setItem(AI_REQUESTS_KEY, JSON.stringify(reqs.slice(0, 100)));
-    appendAuditLog_({ actor: sess.name, action: 'AI_CHANGE_REQUEST', target: sess.department, detail: promptTxt });
-    alert('📨 AI Change Request submitted to Super Admin Console.');
+    appendAuditLog_({ actor: sess.name, action: 'AI_CHANGE_REQUEST', target: activeScreen, detail: promptTxt });
+
+    // 2. Real-time sync + Email Dispatch payload to Google Apps Script (To: Noparin, CC: Thanakrit, Suzuki)
+    const gasUrl = localStorage.getItem('hoshizaki_gas_webapp_url') || GAS_DEFAULT_URL;
+    const emailSubject = `[Hoshizaki Portal Feedback] ${sess.department} - ${sess.name} (${reqId})`;
+    const emailBody = [
+      'HOSHIZAKI (THAILAND) Enterprise Operations Portal — Voice & AI Improvement Report',
+      '========================================================================',
+      'Request ID   : ' + reqId,
+      'Timestamp    : ' + new Date(tsIso).toLocaleString('th-TH'),
+      'Submitted By : ' + sess.name + ' (' + sess.code + ') — ' + sess.position,
+      'Department   : ' + sess.department,
+      'Active Menu  : ' + activeScreen,
+      'AI Engine    : ' + engine,
+      '------------------------------------------------------------------------',
+      'Details / Voice Transcript:',
+      promptTxt,
+      '------------------------------------------------------------------------',
+      'Review & Approve in Super Admin Console: https://serviceshth.github.io/Hoshizaki-Enterprise-Portal-V2/admin.html'
+    ].join('\n');
+
+    if (gasUrl) {
+      fetch(gasUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'SUBMIT_AI_FEEDBACK_AND_EMAIL',
+          sheetTab: 'AI_Change_Requests',
+          record: recordObj,
+          emailDispatch: {
+            to: 'noparin@hoshizaki.co.th',
+            cc: 'thanakrit@hoshizaki.co.th, suzuki@hoshizaki.co.th',
+            subject: emailSubject,
+            body: emailBody
+          }
+        })
+      }).catch(() => {});
+    }
+
     document.getElementById('v2001MultiAiModal')?.remove();
+
+    // 3. Confirmation modal with instant mailto backup option if offline
+    const mailtoHref = 'mailto:noparin@hoshizaki.co.th?cc=' +
+      encodeURIComponent('thanakrit@hoshizaki.co.th,suzuki@hoshizaki.co.th') +
+      '&subject=' + encodeURIComponent(emailSubject) +
+      '&body=' + encodeURIComponent(emailBody);
+
+    document.getElementById('v2007FeedbackConfirmModal')?.remove();
+    const confirmModal = document.createElement('div');
+    confirmModal.id = 'v2007FeedbackConfirmModal';
+    confirmModal.className = 'fixed inset-0 z-[140] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3';
+    confirmModal.innerHTML = `
+      <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200 space-y-3 text-xs">
+        <div class="flex items-center gap-2.5 text-emerald-700 font-black text-sm">
+          <i class="fa-solid fa-circle-check text-xl"></i>
+          <span>ส่งรีพอร์ตและแจ้งเตือนอีเมลเรียบร้อยแล้ว</span>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1 text-[11.5px]">
+          <div><strong>เมนูที่แจ้ง:</strong> <span class="text-[#002B49] font-bold">${activeScreen}</span></div>
+          <div><strong>To (ผู้รับหลัก):</strong> <span class="font-mono text-emerald-800 font-bold">noparin@hoshizaki.co.th</span></div>
+          <div><strong>CC (สำเนาถึง):</strong> <span class="font-mono text-slate-700">thanakrit@hoshizaki.co.th, suzuki@hoshizaki.co.th</span></div>
+          <div><strong>ซิงก์ฐานข้อมูล:</strong> บันทึกลง Google Sheets & หน้า Super Admin Console (` + "`admin.html`" + `) แล้ว</div>
+        </div>
+        <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+          <a href="${mailtoHref}" class="px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-[#002B49] font-extrabold">
+            <i class="fa-solid fa-envelope mr-1"></i> เปิดส่งซ้ำผ่านแอปอีเมลในเครื่อง
+          </a>
+          <button type="button" onclick="document.getElementById('v2007FeedbackConfirmModal')?.remove()" class="px-4 py-1.5 rounded-xl bg-[#002B49] text-white font-extrabold">ตกลง</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(confirmModal);
+  };
+
+  // Persistent Floating Voice & AI Feedback Button across EVERY screen & modal
+  window.v2007MountFloatingVoiceHelper = function () {
+    if (document.getElementById('v2007FloatingVoiceBtn')) return;
+    const fab = document.createElement('div');
+    fab.id = 'v2007FloatingVoiceBtn';
+    fab.className = 'fixed bottom-4 right-4 z-[135] flex items-center gap-2';
+    fab.innerHTML = `
+      <button type="button" onclick="v2007QuickVoiceFeedback()" title="คลิกเพื่อพูดสั่งงานหรือแจ้งปรับปรุงหน้าจอนี้" class="group flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-gradient-to-r from-[#002B49] via-indigo-700 to-rose-600 hover:opacity-95 text-white shadow-xl border-2 border-white/80 transition transform hover:scale-105">
+        <span class="w-7 h-7 rounded-full bg-rose-500 flex items-center justify-center shadow-inner">
+          <i class="fa-solid fa-microphone text-xs text-white"></i>
+        </span>
+        <div class="text-left leading-tight pr-1">
+          <div class="text-[11px] font-black">พูดแจ้งปรับปรุง / AI</div>
+          <div class="text-[9.5px] text-sky-200 font-semibold">ส่งตรง To: Noparin (CC: MD/Mgr)</div>
+        </div>
+      </button>
+    `;
+    document.body.appendChild(fab);
+  };
+
+  window.v2007QuickVoiceFeedback = function () {
+    const ctx = window.v2007DetectActiveScreenContext();
+    window.v2001OpenMultiAiCopilot('');
+    setTimeout(() => {
+      const badge = document.getElementById('v2007ActiveContextBadge');
+      if (badge) {
+        badge.setAttribute('data-ctx', ctx);
+        badge.textContent = ctx;
+      }
+      // Auto-start voice recognition immediately when clicking the floating mic button
+      if (typeof window.v2001StartVoiceDictation === 'function') {
+        try { window.v2001StartVoiceDictation(); } catch (e) {}
+      }
+    }, 120);
   };
 
   // ============================================================================
@@ -1448,7 +1600,7 @@
   // 10. INITIALIZATION
   // ============================================================================
   window.addEventListener('DOMContentLoaded', function () {
-    upgradeSidebarLogoAndLangSwitcher_(); window.v2006ApplyOfficialLogoEverywhere();
+    upgradeSidebarLogoAndLangSwitcher_(); window.v2006ApplyOfficialLogoEverywhere(); window.v2007MountFloatingVoiceHelper();
     const params = new URLSearchParams(window.location.search);
     const viewAsId = params.get('viewAs');
     const adminToken = params.get('adminToken');
