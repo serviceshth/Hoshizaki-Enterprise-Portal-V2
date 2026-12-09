@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * HOSHIZAKI (THAILAND) CO., LTD. — Enterprise Operations Portal V.2004
+ * HOSHIZAKI (THAILAND) CO., LTD. — Enterprise Operations Portal V.2005
  * UNIFIED MASTER EDITION (100% Deep-Scan Verified):
  *  - Authentic Hoshizaki Penguin Vector Emblem (Offline & Online Crisp)
  *  - 6-Language Executive I18N (EN / JP / TH / CN / VN / MM) from Login Screen
@@ -282,7 +282,7 @@
     }
   };
 
-  // Safe Legacy Module Bridge: Ensures every single card in V.1188–V.2004 executes cleanly
+  // Safe Legacy Module Bridge: Ensures every single card in V.1188–V.2005 executes cleanly
   window.v2004SafeInvoke = function (fnName, arg1, fallbackTitle) {
     try {
       const fn = window[fnName];
@@ -360,7 +360,7 @@
   // ============================================================================
   const BASE_STAFF_DIRECTORY = [
     { id: 'EXE-01', code: 'EXE', name: 'Mr. Daisuke Suzuki', nickname: 'Suzuki', department: 'Executive Management', position: 'Managing Director / GM All Departments', email: 'suzuki@hoshizaki.co.th', ext: '-', rbacRole: 'SUPER_ADMIN', isSuperAdmin: true, isUnitManager: true, phone: '0889855979', defaultPortal: 'PORTAL_EXEC', allowedPortals: ['PORTAL_HOME', 'PORTAL_SERVICE', 'PORTAL_IMS', 'PORTAL_SALES', 'PORTAL_MKT_LINE', 'PORTAL_ACC_HR', 'PORTAL_EXEC'] },
-    { id: 'SVC-01', code: 'T01', name: 'Mr. Thanakrit Chanmokonpanit', nickname: 'Tae', department: 'Service Unit', position: 'Services Unit Manager', email: 'thanakrit@hoshizaki.co.th', ext: 'ext. 31', rbacRole: 'SERVICE_MANAGER', isSuperAdmin: false, isUnitManager: true, phone: '0968043989', defaultPortal: 'PORTAL_SERVICE', allowedPortals: ['PORTAL_SERVICE'] },
+    { id: 'SVC-01', code: 'T01', name: 'Mr. Thanakrit Chanmokonpanit', nickname: 'Tae', department: 'Service Unit', position: 'Services Unit Manager', email: 'thanakrit@hoshizaki.co.th', ext: 'ext. 31', rbacRole: 'SERVICE_MANAGER', isSuperAdmin: true, isUnitManager: true, phone: '0968043989', defaultPortal: 'PORTAL_SERVICE', allowedPortals: ['PORTAL_SERVICE'] },
     { id: 'ACC-01', code: 'ACC1', name: 'Ms. Waraporn Kianthong', nickname: 'Noi San', department: 'Accounting Unit', position: 'Accounting Manager', email: 'waraporn@hoshizaki.co.th', ext: 'ext. 10', rbacRole: 'ACCOUNTING_UNIT', isSuperAdmin: false, isUnitManager: true, phone: '0936455623', defaultPortal: 'PORTAL_ACC_HR', allowedPortals: ['PORTAL_ACC_HR'] },
     { id: 'ADM-01', code: 'ADM1', name: 'Ms. Kanokwan Treesukol', nickname: 'June', department: 'Admin Unit', position: 'Administration Manager', email: 'kanokwan@hoshizaki.co.th', ext: 'ext. 03', rbacRole: 'ADMIN_UNIT', isSuperAdmin: false, isUnitManager: true, phone: '0971356304', defaultPortal: 'PORTAL_ACC_HR', allowedPortals: ['PORTAL_ACC_HR', 'PORTAL_IMS'] },
     { id: 'MKT-01', code: 'MKT1', name: 'Ms. Taksaon Tipsrisombat', nickname: 'Poy', department: 'Marketing Unit', position: 'Marketing Unit Manager', email: 'taksaon@hoshizaki.co.th', ext: 'ext. 21', rbacRole: 'MARKETING_UNIT', isSuperAdmin: false, isUnitManager: true, phone: '0917672092', defaultPortal: 'PORTAL_MKT_LINE', allowedPortals: ['PORTAL_MKT_LINE'] },
@@ -444,7 +444,7 @@
             <div>
               <div class="text-xl font-black tracking-wider text-[#0B192C] leading-none" style="font-family: Georgia, serif;">HOSHIZAKI</div>
               <div class="text-[11px] font-extrabold text-slate-700 mt-0.5">HOSHIZAKI (THAILAND) CO., LTD.</div>
-              <div class="text-[10px] text-sky-700 font-bold">Enterprise Operations Portal V.2004 • 100% Fit-to-Screen</div>
+              <div class="text-[10px] text-sky-700 font-bold">Enterprise Operations Portal V.2005 • 100% Fit-to-Screen</div>
             </div>
           </div>
           <div class="flex flex-col sm:items-end gap-1">
@@ -1112,7 +1112,7 @@
             <div class="text-[11px] font-extrabold text-slate-500">5S · Safety & Kaizen Highlights</div>
             <div class="mt-2 space-y-2 text-[11px]">
               <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900"><strong>Zero Accident:</strong> 180 consecutive days of 100% safe field operations.</div>
-              <div class="p-2 rounded-xl bg-sky-50 border border-sky-200 text-sky-900"><strong>Kaizen V.2004:</strong> 33,634 S/N Registry + Hybrid Boardroom (BKK ↔ Phuket).</div>
+              <div class="p-2 rounded-xl bg-sky-50 border border-sky-200 text-sky-900"><strong>Kaizen V.2005:</strong> 33,634 S/N Registry + Hybrid Boardroom (BKK ↔ Phuket).</div>
             </div>
           </div>
         </div>
