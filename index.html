@@ -1,579 +1,135 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Hoshizaki Portal" />
-  <meta name="theme-color" content="#002B49" />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23002B49'/%3E%3Ccircle cx='50' cy='50' r='36' fill='%2300A3E0'/%3E%3Ctext x='50' y='62' font-family='sans-serif' font-weight='bold' font-size='34' fill='white' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E" />
-  <title>HOSHIZAKI (THAILAND) — Enterprise Operations Portal V.2000</title>
-
-  <!-- Core Libraries -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>HOSHIZAKI (THAILAND) — Enterprise Operations Portal V.2009</title>
+  <link rel="manifest" href="./manifest.json?v=2008" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
-  <script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            hoshizaki: {
-              blue: '#00A3E0',
-              darkblue: '#0082C8',
-              navy: '#002B49',
-              slate: '#0F172A',
-              light: '#F0F9FF'
-            }
-          },
-          fontFamily: {
-            sans: ['Prompt', 'Inter', 'sans-serif'],
-          }
-        }
-      }
-    };
-  </script>
-
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --safe-top: env(safe-area-inset-top, 0px);
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
-    }
-    * { box-sizing: border-box; }
-    body {
-      font-family: 'Prompt', 'Inter', sans-serif;
-      background-color: #F1F5F9;
-      color: #0F172A;
-      margin: 0;
-      overflow-x: clip;
-      -webkit-tap-highlight-color: transparent;
-    }
-    @media screen and (max-width: 768px) {
-      input, textarea, select { font-size: 16px !important; }
-    }
-    #hzkV1195LauncherStrip,
-    #hzkV1198UnifiedBar {
-      display: none !important;
-    }
-    #universalModalRedCloseBar {
-      position: fixed;
-      top: max(12px, var(--safe-top));
-      right: max(14px, var(--safe-bottom));
-      z-index: 10999;
-      display: none;
-      align-items: center;
-      gap: 6px;
-      background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%);
-      color: #FFFFFF;
-      border: 2px solid #FFFFFF;
-      border-radius: 9999px;
-      padding: 6px 14px;
-      font-size: 12px;
-      font-weight: 800;
-      box-shadow: 0 8px 20px rgba(185, 28, 28, 0.45);
-      cursor: pointer;
-    }
-    .portal-nav-btn.active {
-      background: linear-gradient(135deg, #00A3E0 0%, #0082C8 100%);
-      color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(0, 163, 224, 0.35);
-    }
-    .portal-card {
-      background: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      border-radius: 1rem;
-      transition: all 0.18s ease;
-    }
-    .portal-card:hover {
-      border-color: #00A3E0;
-      box-shadow: 0 10px 25px -5px rgba(0, 43, 73, 0.08);
-      transform: translateY(-1px);
-    }
-    canvas.sig-canvas { touch-action: none; }
-    @media print {
-      .no-print, #v2000Sidebar, #v2000Topbar, #v2000MobileBottomNav, #v2000LoginScreen { display: none !important; }
-      body { background: #FFFFFF !important; padding: 0 !important; }
-      #v2000MainContent { margin: 0 !important; padding: 0 !important; }
-      #jobSheetContainer { box-shadow: none !important; border: none !important; max-width: 100% !important; }
-    }
+    html, body { font-family: 'Prompt', sans-serif; background: #f1f5f9; color: #0f172a; max-width: 100vw; overflow-x: hidden; }
+    @media (min-width: 1024px) { html { font-size: 14px; } }
+    .nav-btn.active { background: #002B49; color: #ffffff; border-color: #002B49; box-shadow: 0 2px 6px rgba(0, 43, 73, 0.25); }
+    .portal-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 1rem; transition: all 0.18s ease; }
+    .portal-card:hover { border-color: #00A3E0; box-shadow: 0 8px 20px -4px rgba(0, 43, 73, 0.12); transform: translateY(-1px); }
   </style>
-
-  <script id="hzk-global-safety-helpers">
-    window.escapeHtml = window.escapeHtml || function (str) {
-      return String(str == null ? '' : str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    };
-    window.showToast = window.showToast || function (msg) {
-      let el = document.getElementById('v2000ToastBox');
-      if (!el) {
-        el = document.createElement('div');
-        el.id = 'v2000ToastBox';
-        el.className = 'no-print fixed bottom-20 sm:bottom-6 right-4 z-[99999] bg-[#002B49] text-white border border-sky-400 px-4 py-2.5 rounded-xl shadow-2xl text-xs font-bold flex items-center gap-2 transition-opacity duration-300';
-        document.body.appendChild(el);
-      }
-      el.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-400"></i><span>' + window.escapeHtml(msg) + '</span>';
-      el.style.opacity = '1';
-      clearTimeout(window._v2000ToastTimer);
-      window._v2000ToastTimer = setTimeout(() => { el.style.opacity = '0'; }, 3400);
-    };
-  </script>
-
-  <script id="hzk-universal-deferred-fallback-loader-v2000">
-    (function () {
-      if (window._hzkUniversalFallbackLoaderInstalled) return;
-      window._hzkUniversalFallbackLoaderInstalled = true;
-
-      const SCRIPT_MAP = {
-        enterprise: './hzk_enterprise_modules.js?v=2000',
-        addon: './hzk_sales_crm_quotation_addon.js?v=2000',
-        v1195: './hzk_v1195_sales_mkt_omni_suite.js?v=2000',
-        v1196: './hzk_v1196_smart_bi_voice_studio.js?v=2000',
-        v1198: './hzk_v1198_unified_sn360_ui_customizer.js?v=2000',
-        v1199: './hzk_v1199_360_interactive_spec_viewer.js?v=2000',
-        v1200: './hzk_v1200_marketing_summary_hub.js?v=2000'
-      };
-
-      const BUNDLE_FNS = {
-        enterprise: ["openIotTelemetryHubModal", "openAiNextGenServiceHubModal", "openAiChatbotOrchestratorModal", "openNextGenAutonomousServiceModal", "openEnterpriseLifecycleSuiteModal", "openEnterpriseGovernanceEhsErpModal", "openEnterpriseInventoryImsModal", "open3plLogisticsAndAgingModal", "openMarketingAndEmailSyncModal", "openHrWorkflowSuiteModal", "openVoiceTeamsAndJobcanHqModal", "openSaleMarketingGrowthModal", "openUnifiedAiContentAndCardStudio", "openKpiReportStudioModal", "openOmniCommandPaletteModal", "openContextualHelpDrawer", "openUnifiedCloudSyncHubModal", "openUnifiedOmniShareHubModal", "openUnifiedEndToEndFlowHubModal", "openCrossDeptHandoffHubModal", "openRevenueLeakageAuditModal", "openEmployeeBirthdayProfileModal", "safeBackupAndUpdateAppNow", "exportWeeklyMultiSheetExcel"],
-        addon: ["openSmartParts360Modal", "openServiceControlTowerV1188Modal", "openPmReportStudioModal", "openAccountingTaxInvoiceStudioModal", "openAdminDeliveryOrderStudioModal", "openSalesCorporateQuotationModal", "openSerial360TimelineModal", "openLiveStockSnapshotModal", "openTechnicianVanStockModal", "openWarrantyPmRenewalModal", "openOutsourceAndDealerClaimHubModal", "openServiceDispatchCalendarModal", "openExecutiveBiDashboardModal", "openDocumentTrackingDashboardModal", "openPreInstallSiteSurveyModal", "openDemoLoanerAndMultiPmModal", "openDamageDemoStockModal"],
-        v1195: ["openSalesMarketing360Board", "openBusinessCardScannerModal", "openV1195MobileLoginModal"],
-        v1196: ["openSmartIntelligentDashboardV1196"],
-        v1198: ["openUnifiedSerial360HubModal", "openDemoBotSandboxControlModal", "openPersonalUiCustomizerModal"],
-        v1199: ["openInteractive360SpecModal"],
-        v1200: ["openMarketingSummaryImporterModal"]
-      };
-
-      const loadingPromises = {};
-      function ensureScriptLoaded_(bundleKey) {
-        if (loadingPromises[bundleKey]) return loadingPromises[bundleKey];
-        const src = SCRIPT_MAP[bundleKey];
-        if (!src) return Promise.resolve();
-        loadingPromises[bundleKey] = new Promise(function (resolve) {
-          const s = document.createElement('script');
-          s.src = src;
-          s.async = false;
-          s.onload = function () { s.dataset.hzkLoaded = '1'; resolve(true); };
-          s.onerror = function () { console.warn('[HZK V2000] Failed to load:', src); resolve(false); };
-          document.head.appendChild(s);
-        });
-        return loadingPromises[bundleKey];
-      }
-
-      Object.keys(BUNDLE_FNS).forEach(function (bundleKey) {
-        BUNDLE_FNS[bundleKey].forEach(function (fnName) {
-          if (typeof window[fnName] === 'function') return;
-          const proxy = function () {
-            const args = Array.prototype.slice.call(arguments);
-            const ctx = this;
-            window.showToast('กำลังเปิดโมดูล ' + fnName.replace(/^open|Modal$/g, '') + '...');
-            return ensureScriptLoaded_(bundleKey).then(function () {
-              const realFn = window[fnName];
-              if (typeof realFn === 'function' && !realFn._isProxy) {
-                return realFn.apply(ctx, args);
-              }
-            });
-          };
-          proxy._isProxy = true;
-          window[fnName] = proxy;
-        });
-      });
-
-      window.addEventListener('load', function () {
-        setTimeout(function () {
-          ['enterprise', 'addon', 'v1198', 'v1199', 'v1200', 'v1195', 'v1196'].forEach(ensureScriptLoaded_);
-        }, 400);
-      });
-    })();
-  </script>
 </head>
-
 <body class="min-h-screen flex flex-col">
-  <button type="button" id="universalModalRedCloseBar" onclick="closeTopmostActivePopupModal()" title="ปิดหน้าต่าง (ESC)">
-    <i class="fa-solid fa-xmark"></i> <span>CLOSE</span>
-  </button>
 
-  <!-- 1. FULL-SCREEN ENTERPRISE SSO LOGIN GATE -->
-  <div id="v2000LoginScreen" class="hidden fixed inset-0 z-[100] bg-gradient-to-br from-[#001A2E] via-[#002B49] to-[#005B96] flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-    <div class="max-w-4xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 border border-sky-300/40 my-auto">
-      <div class="lg:col-span-5 bg-gradient-to-b from-[#002B49] to-[#00467A] text-white p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
-        <div class="relative z-10 space-y-4">
-          <div class="w-16 h-16 bg-white rounded-2xl p-2 flex items-center justify-center shadow-lg">
-            <svg viewBox="0 0 100 100" class="w-full h-full">
-              <circle cx="50" cy="50" r="46" fill="#002B49"/>
-              <circle cx="50" cy="50" r="34" fill="#00A3E0"/>
-              <text x="50" y="63" font-family="sans-serif" font-weight="bold" font-size="38" fill="white" text-anchor="middle">H</text>
-            </svg>
-          </div>
-          <div>
-            <span class="px-2.5 py-1 rounded-full bg-sky-400/20 border border-sky-300/40 text-sky-200 text-[10px] font-extrabold tracking-wider">ENTERPRISE V.2000 ARCHITECTURE</span>
-            <h1 class="text-2xl font-black mt-2 leading-tight">HOSHIZAKI<br><span class="text-sky-300 text-lg font-bold">(THAILAND) CO., LTD.</span></h1>
-            <p class="text-xs text-sky-100/85 mt-2 leading-relaxed">
-              ระบบปฏิบัติการกลางเชื่อมต่อทุกแผนก (Service • Warehouse IMS • Sales &amp; JPC • Marketing • Accounting &amp; HR • Executive BI)
-            </p>
-          </div>
+  <!-- Top Enterprise Header -->
+  <header class="bg-white border-b border-slate-200 px-3 sm:px-5 py-2.5 shadow-sm sticky top-0 z-40 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-3 min-w-0">
+      <div data-hzk-logo-slot="1" class="w-12 h-12 flex-shrink-0"><img src="./hoshizaki_hth_logo.png?v=2009" alt="HOSHIZAKI THAILAND LIMITED" class="w-full h-full object-contain rounded-full" /></div>
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-base sm:text-lg font-black tracking-wider text-[#0B192C]" style="font-family: Georgia, serif;">HOSHIZAKI</span>
+          <span class="px-2 py-0.5 rounded-full bg-sky-100 text-[#002B49] text-[10px] font-black">V.2009 • 100% FIT-TO-SCREEN</span>
         </div>
-
-        <div class="relative z-10 pt-6 border-t border-white/15 space-y-2 text-[11px] text-sky-100">
-          <div class="flex items-center gap-2"><i class="fa-solid fa-shield-halved text-emerald-400"></i> <span>แยกสิทธิ์หน้าจอตามแผนกอัตโนมัติ (RBAC 8 แผนก)</span></div>
-          <div class="flex items-center gap-2"><i class="fa-solid fa-database text-amber-300"></i> <span>ฐานข้อมูลกลาง 33,634 S/N &amp; 4,546+ ใบเสนอราคา</span></div>
-          <div class="flex items-center gap-2"><i class="fa-brands fa-line text-emerald-400"></i> <span>เชื่อมต่อ LINE OA Webhook &amp; Google Sheets 24 ชม.</span></div>
-        </div>
-      </div>
-
-      <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-center space-y-4 text-xs">
-        <div>
-          <h2 class="text-lg sm:text-xl font-extrabold text-[#002B49]">เข้าสู่ระบบพนักงาน (Staff Single Sign-On)</h2>
-          <p class="text-slate-500 mt-0.5">เลือกแผนกและชื่อของท่าน ระบบจะเปิดพอร์ทัลประจำตำแหน่งให้อัตโนมัติ</p>
-        </div>
-
-        <div class="space-y-3">
-          <div>
-            <label class="block font-bold text-slate-700 mb-1">1. กรองตามแผนก (Department Filter):</label>
-            <select id="v2000LoginDeptFilter" onchange="v2000FilterLoginStaff(this.value)" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 font-bold text-[#002B49] bg-slate-50 focus:bg-white focus:border-[#00A3E0] focus:outline-none">
-              <option value="ALL">แสดงพนักงานทุกแผนก (8 แผนก • 22 บัญชี)</option>
-              <option value="Service Unit">🛠️ ฝ่ายบริการภาคสนาม (Service Unit - T01–T08)</option>
-              <option value="Service Center">🏭 ศูนย์บริการ &amp; คลังอะไหล่ (Service Center &amp; IMS)</option>
-              <option value="Sales Unit">💼 ฝ่ายขายในประเทศ (Sales Unit)</option>
-              <option value="Japanese Corporate Unit">🇯🇵 ฝ่ายลูกค้าองค์กรญี่ปุ่น (Japanese Corporate Unit)</option>
-              <option value="Marketing Unit">📣 ฝ่ายการตลาด (Marketing Unit)</option>
-              <option value="Admin Unit">📦 ฝ่ายธุรการ &amp; จัดส่ง (Admin Unit)</option>
-              <option value="Accounting Unit">💰 ฝ่ายบัญชีและการเงิน (Accounting Unit)</option>
-              <option value="Executive Management">👑 ผู้บริหารระดับสูง (Executive Management)</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="block font-bold text-slate-700 mb-1">2. เลือกรายชื่อพนักงาน:</label>
-            <select id="v2000LoginStaffSelect" onchange="document.getElementById('v2000LoginPassInput').focus()" class="w-full border-2 border-sky-200 rounded-xl px-3 py-2.5 font-extrabold text-[#002B49] bg-white focus:border-[#00A3E0] focus:outline-none">
-              <option value="">-- กรุณาเลือกชื่อพนักงาน --</option>
-            </select>
-          </div>
-
-          <div>
-            <div class="flex justify-between items-center mb-1">
-              <label class="font-bold text-slate-700">3. รหัสผ่าน (เข้าครั้งแรกใช้เบอร์มือถือ 10 หลัก):</label>
-              <span class="text-[10.5px] text-sky-700 font-semibold">เช่น 0972305941</span>
-            </div>
-            <input type="password" id="v2000LoginPassInput" onkeydown="if(event.key==='Enter'){v2000SubmitLogin();}" placeholder="กรอกเบอร์โทรศัพท์มือถือ หรือรหัสผ่านของท่าน..." class="w-full border-2 border-slate-300 focus:border-[#002B49] rounded-xl px-3.5 py-2.5 text-sm font-bold focus:outline-none" />
-          </div>
-
-          <div id="v2000LoginError" class="hidden p-2.5 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 font-bold"></div>
-
-          <button type="button" onclick="v2000SubmitLogin()" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#002B49] to-[#00A3E0] hover:opacity-95 text-white font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2">
-            <i class="fa-solid fa-right-to-bracket"></i>
-            <span>เข้าสู่พอร์ทัลประจำแผนกของฉัน</span>
-          </button>
-        </div>
-
-        <div class="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
-          <a href="./admin.html" class="text-[11px] font-bold text-slate-600 hover:text-[#002B49]"><i class="fa-solid fa-sliders mr-1"></i>Super Admin Console</a>
-          <button type="button" onclick="v2000QuickDemoExecutiveLogin()" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 font-extrabold text-[11px] transition">
-            ⚡ เข้าใช้งานด่วน (โหมดผู้บริหาร / Admin Preview)
-          </button>
-        </div>
+        <p class="text-[11px] font-bold text-slate-500 leading-snug">HOSHIZAKI (THAILAND) CO., LTD. • Zero-Error Action Cockpit & Single Source of Truth</p>
       </div>
     </div>
-  </div>
 
-  <!-- 2. ENTERPRISE APP SHELL -->
-  <div id="v2000AppShell" class="flex-1 flex min-h-screen">
-    <aside id="v2000Sidebar" class="no-print hidden md:flex md:w-64 lg:w-72 bg-[#002B49] text-white flex-col justify-between flex-shrink-0 sticky top-0 h-screen overflow-y-auto border-r border-sky-900/60 select-none">
-      <div class="p-4 space-y-5">
-        <div class="flex items-center gap-3 pb-3 border-b border-white/10">
-          <div class="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center flex-shrink-0 shadow">
-            <svg viewBox="0 0 100 100" class="w-full h-full">
-              <circle cx="50" cy="50" r="46" fill="#002B49"/>
-              <circle cx="50" cy="50" r="34" fill="#00A3E0"/>
-              <text x="50" y="63" font-family="sans-serif" font-weight="bold" font-size="38" fill="white" text-anchor="middle">H</text>
-            </svg>
-          </div>
-          <div class="min-w-0">
-            <div class="font-black text-sm tracking-wide truncate">HOSHIZAKI</div>
-            <div class="text-[10px] text-sky-300 font-bold">Enterprise Portal V.2000</div>
-          </div>
-        </div>
-
-        <div class="space-y-1">
-          <div class="px-2.5 text-[10px] font-extrabold uppercase tracking-wider text-sky-300/75 mb-1.5">Department Portals</div>
-
-          <button type="button" onclick="v2000SwitchPortal('PORTAL_HOME')" data-portal-nav="PORTAL_HOME" class="portal-nav-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold text-sky-100 hover:bg-white/10 flex items-center gap-2.5 transition">
-            <i class="fa-solid fa-grid-2 w-4 text-center text-amber-300"></i>
-            <span>ศูนย์รวมงานประจำวัน (My Hub)</span>
-          </button>
-
-          <button type="button" onclick="v2000SwitchPortal('PORTAL_SERVICE')" data-portal-nav="PORTAL_SERVICE" class="portal-nav-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold text-sky-100 hover:bg-white/10 flex items-center gap-2.5 transition">
-            <i class="fa-solid fa-screwdriver-wrench w-4 text-center text-sky-300"></i>
-            <span>1. Service &amp; Field Ops</span>
-          </button>
-
-          <button type="button" onclick="v2000SwitchPortal('PORTAL_IMS')" data-portal-nav="PORTAL_IMS" class="portal-nav-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold text-sky-100 hover:bg-white/10 flex items-center gap-2.5 transition">
-            <i class="fa-solid fa-warehouse w-4 text-center text-teal-300"></i>
-            <span>2. Warehouse &amp; IMS Stock</span>
-          </button>
-
-          <button type="button" onclick="v2000SwitchPortal('PORTAL_SALES')" data-portal-nav="PORTAL_SALES" class="portal-nav-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold text-sky-100 hover:bg-white/10 flex items-center gap-2.5 transition">
-            <i class="fa-solid fa-handshake w-4 text-center text-amber-300"></i>
-            <span>3. Sales, Dealer &amp; JPC</span>
-          </button>
-
-          <button type="button" onclick="v2000SwitchPortal('PORTAL_MKT_LINE')" data-portal-nav="PORTAL_MKT_LINE" class="portal-nav-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold text-sky-100 hover:bg-white/10 flex items-center gap-2.5 transition">
-            <i class="fa-solid fa-bullhorn w-4 text-center text-emerald-400"></i>
-            <span>4. Marketing &amp; Customer 360°</span>
-          </button>
-
-          <button type="button" onclick="v2000SwitchPortal('PORTAL_ACC_HR')" data-portal-nav="PORTAL_ACC_HR" class="portal-nav-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold text-sky-100 hover:bg-white/10 flex items-center gap-2.5 transition">
-            <i class="fa-solid fa-file-invoice-dollar w-4 text-center text-pink-300"></i>
-            <span>5. Accounting, Admin &amp; HR</span>
-          </button>
-
-          <button type="button" onclick="v2000SwitchPortal('PORTAL_EXEC')" data-portal-nav="PORTAL_EXEC" class="portal-nav-btn w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold text-sky-100 hover:bg-white/10 flex items-center gap-2.5 transition">
-            <i class="fa-solid fa-crown w-4 text-center text-amber-400"></i>
-            <span>6. Executive 360° BI</span>
-          </button>
-        </div>
-
-        <div class="space-y-1 pt-3 border-t border-white/10">
-          <div class="px-2.5 text-[10px] font-extrabold uppercase tracking-wider text-sky-300/75 mb-1.5">Quick Utilities</div>
-          <button type="button" onclick="openUnifiedSerial360HubModal()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-sky-100 hover:bg-white/10 flex items-center gap-2.5">
-            <i class="fa-solid fa-barcode w-4 text-center text-cyan-300"></i>
-            <span>ค้นหา S/N 360° ทุกแผนก</span>
-          </button>
-          <button type="button" onclick="openInteractive360SpecModal()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-sky-100 hover:bg-white/10 flex items-center gap-2.5">
-            <i class="fa-solid fa-rotate w-4 text-center text-sky-300"></i>
-            <span>360° Spec &amp; Drawings</span>
-          </button>
-          <button type="button" onclick="openErrorCodeModal()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-sky-100 hover:bg-white/10 flex items-center gap-2.5">
-            <i class="fa-solid fa-triangle-exclamation w-4 text-center text-amber-300"></i>
-            <span>คู่มือ &amp; Error Code</span>
-          </button>
+    <div class="flex items-center gap-2 flex-wrap">
+      <div id="v2003TopLangBar" class="flex items-center gap-1 flex-wrap"></div>
+      <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1 max-w-full">
+        <div id="v2000SidebarAvatar" class="w-7 h-7 rounded-lg bg-[#002B49] text-white text-[11px] font-black flex items-center justify-center">HZ</div>
+        <div class="leading-tight">
+          <div id="v2000SidebarUserName" class="text-[11px] font-black text-slate-900">Hoshizaki Staff</div>
+          <div id="v2000SidebarUserDept" class="text-[10px] text-slate-500">Department</div>
         </div>
       </div>
-
-      <div class="p-3 m-3 rounded-2xl bg-white/10 border border-white/15 space-y-2 text-xs">
-        <div class="flex items-center gap-2.5">
-          <div id="v2000SidebarAvatar" class="w-9 h-9 rounded-xl bg-[#00A3E0] text-white font-black flex items-center justify-center flex-shrink-0">HZ</div>
-          <div class="min-w-0 flex-1">
-            <div id="v2000SidebarUserName" class="font-extrabold truncate">กำลังโหลดโปรไฟล์...</div>
-            <div id="v2000SidebarUserDept" class="text-[10px] text-sky-200 truncate">Hoshizaki Thailand</div>
-          </div>
-        </div>
-        <div class="grid grid-cols-2 gap-1.5 pt-1">
-          <button type="button" onclick="v2000OpenLoginScreen()" class="py-1.5 px-2 rounded-lg bg-white/15 hover:bg-white/25 text-white font-bold text-[10.5px] text-center">
-            <i class="fa-solid fa-repeat mr-1"></i>สลับ User
-          </button>
-          <button type="button" onclick="v2000Logout()" class="py-1.5 px-2 rounded-lg bg-rose-600/80 hover:bg-rose-600 text-white font-bold text-[10.5px] text-center">
-            <i class="fa-solid fa-power-off mr-1"></i>ออกระบบ
-          </button>
-        </div>
-      </div>
-    </aside>
-
-    <div class="flex-1 flex flex-col min-w-0">
-      <header id="v2000Topbar" class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 px-3 sm:px-6 py-2.5 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="md:hidden w-8 h-8 rounded-lg bg-[#002B49] text-white font-black flex items-center justify-center text-xs flex-shrink-0">H</div>
-          <div class="min-w-0">
-            <div class="flex items-center gap-2">
-              <h1 id="v2000TopPortalTitle" class="font-extrabold text-sm sm:text-base text-[#002B49] truncate">ศูนย์รวมงานประจำวัน (My Hub)</h1>
-              <span id="v2000RoleBadgePill" class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-sky-100 text-[#002B49] text-[10px] font-extrabold">MANAGER</span>
-            </div>
-            <p id="v2000TopPortalSub" class="text-[11px] text-slate-500 truncate hidden sm:block">HOSHIZAKI (THAILAND) Unified Operations Platform</p>
-          </div>
-        </div>
-
-        <div class="flex-1 max-w-md hidden sm:block">
-          <button type="button" onclick="openOmniCommandPaletteModal()" class="w-full bg-slate-100 hover:bg-slate-200/80 border border-slate-200 rounded-xl px-3 py-1.5 text-left text-xs text-slate-500 flex items-center justify-between transition">
-            <span class="flex items-center gap-2 truncate">
-              <i class="fa-solid fa-magnifying-glass text-[#00A3E0]"></i>
-              <span>ค้นหา S/N, ลูกค้า, ใบเสนอราคา 4,546+ ฉบับ, อะไหล่...</span>
-            </span>
-            <kbd class="px-1.5 py-0.5 bg-white border border-slate-300 rounded text-[10px] font-bold text-slate-600">Ctrl+K</kbd>
-          </button>
-        </div>
-
-        <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
-          <button type="button" onclick="openOmniCommandPaletteModal()" class="sm:hidden w-9 h-9 rounded-xl bg-slate-100 text-[#002B49] flex items-center justify-center">
-            <i class="fa-solid fa-magnifying-glass"></i>
-          </button>
-          <button type="button" onclick="openUnifiedCloudSyncHubModal()" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-[11px] font-extrabold flex items-center gap-1.5" title="สถานะการซิงค์ข้อมูล Cloud">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span class="hidden lg:inline">Cloud Sync</span>
-          </button>
-          <button type="button" id="roleModeToggleBtn" onclick="toggleUserRoleMode()" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-[11px] font-extrabold flex items-center gap-1" title="สลับโหมดผู้จัดการ / ช่างปฏิบัติการ">
-            <i class="fa-solid fa-user-shield"></i>
-            <span class="hidden sm:inline">Manager</span>
-          </button>
-          <button type="button" onclick="v2000OpenLoginScreen()" class="md:hidden px-2.5 py-1.5 rounded-xl bg-[#002B49] text-white text-[11px] font-bold">
-            <i class="fa-solid fa-user"></i>
-          </button>
-        </div>
-      </header>
-
-      <main id="v2000MainContent" class="flex-1 p-3 sm:p-6 pb-24 md:pb-8 max-w-7xl w-full mx-auto space-y-5">
-        <div id="v2000PortalDynamicView" class="space-y-5"></div>
-
-        <!-- Embedded Job Sheet Workspace -->
-        <section id="v2000EmbeddedJobFormWrapper" class="hidden space-y-3">
-          <div class="no-print bg-[#002B49] text-white px-4 py-3 rounded-2xl flex flex-wrap items-center justify-between gap-2 shadow">
-            <div class="flex items-center gap-2">
-              <i class="fa-solid fa-file-signature text-amber-300 text-base"></i>
-              <div>
-                <div class="font-extrabold text-sm">แบบฟอร์มใบแจ้งบริการภาคสนาม (Digital Job Service Report)</div>
-                <div class="text-[11px] text-sky-200">บันทึกเข้าระบบคลาวด์ • สร้างใบเสนอราคาอัตโนมัติ • ส่งรายงานเข้า LINE / Email</div>
-              </div>
-            </div>
-            <div class="flex flex-wrap items-center gap-1.5 text-xs">
-              <button type="button" onclick="createNewJobForm()" class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 font-bold">+ ใบงานใหม่</button>
-              <button type="button" onclick="saveToHistory()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 font-extrabold">💾 บันทึกใบงาน</button>
-              <button type="button" onclick="generateReceiptModal(false)" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold">📄 ออกใบเสนอราคา (QT)</button>
-              <button type="button" onclick="printCurrentDocument('JOB')" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 font-bold">🖨️ พิมพ์ A4</button>
-              <button type="button" onclick="v2000ToggleJobSheetEditor(false)" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 font-bold">✕ ซ่อนฟอร์ม</button>
-            </div>
-          </div>
-
-          <div id="jobSheetContainer" class="print-container bg-white rounded-2xl shadow-lg p-4 sm:p-6 space-y-4 border border-slate-200">
-            <div class="flex flex-col sm:flex-row justify-between items-start gap-4 border-b-2 border-[#002B49] pb-4">
-              <div>
-                <h2 class="text-lg font-black text-[#002B49]">HOSHIZAKI (THAILAND) CO., LTD.</h2>
-                <p class="text-xs text-slate-500">Digital Field Service &amp; Maintenance Report</p>
-              </div>
-              <div class="grid grid-cols-2 gap-2 text-xs w-full sm:w-auto">
-                <div>
-                  <label class="block text-[10px] font-bold text-slate-500">เลขที่ใบงาน (Job No.)</label>
-                  <input type="text" id="jobNo" class="border border-slate-300 rounded-lg px-2.5 py-1.5 font-extrabold text-[#002B49] w-full" placeholder="JOB2026-XXXX" />
-                </div>
-                <div>
-                  <label class="block text-[10px] font-bold text-slate-500">วันที่ปฏิบัติงาน (Date)</label>
-                  <input type="date" id="jobDate" class="border border-slate-300 rounded-lg px-2.5 py-1.5 font-bold w-full" />
-                </div>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-              <div id="secCustomerCard" class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2.5">
-                <div class="font-extrabold text-[#002B49] flex items-center justify-between">
-                  <span><i class="fa-solid fa-store text-[#00A3E0] mr-1"></i> ข้อมูลลูกค้า / สถานที่ติดตั้ง</span>
-                  <button type="button" onclick="openUnifiedSerial360HubModal()" class="text-[10px] bg-sky-100 text-[#002B49] px-2 py-0.5 rounded font-bold">ดึงจาก S/N 360°</button>
-                </div>
-                <input type="text" id="custStore" list="hoshizakiCustomersList" placeholder="ชื่อบริษัท / ร้านค้า / สาขา *" class="w-full border border-slate-300 rounded-lg px-3 py-2 bg-white font-bold" />
-                <div class="grid grid-cols-2 gap-2">
-                  <input type="text" id="custContact" placeholder="ผู้ติดต่อ / เบอร์โทร" class="border border-slate-300 rounded-lg px-3 py-2 bg-white" />
-                  <input type="text" id="custBranch" placeholder="รหัสสาขา / โซน" class="border border-slate-300 rounded-lg px-3 py-2 bg-white" />
-                </div>
-                <textarea id="custAddress" rows="2" placeholder="ที่อยู่หน้างาน / พิกัด GPS..." class="w-full border border-slate-300 rounded-lg px-3 py-2 bg-white"></textarea>
-              </div>
-
-              <div id="secEquipmentCard" class="bg-sky-50/60 p-3.5 rounded-xl border border-sky-200 space-y-2.5">
-                <div class="font-extrabold text-[#002B49] flex items-center justify-between">
-                  <span><i class="fa-solid fa-snowflake text-[#00A3E0] mr-1"></i> ข้อมูลเครื่อง (Equipment &amp; S/N)</span>
-                  <button type="button" onclick="openInteractive360SpecModal()" class="text-[10px] bg-[#002B49] text-white px-2 py-0.5 rounded font-bold">ดู Spec 360°</button>
-                </div>
-                <div class="grid grid-cols-2 gap-2">
-                  <input type="text" id="eqModel" list="hoshizakiModelsList" placeholder="รุ่นเครื่อง (Model) *" class="border border-sky-300 rounded-lg px-3 py-2 bg-white font-extrabold text-[#002B49]" />
-                  <input type="text" id="eqSerial" list="hoshizakiSerialsList" onchange="if(typeof lookupSerialNumber==='function') lookupSerialNumber(this.value)" placeholder="Serial Number (S/N) *" class="border border-sky-300 rounded-lg px-3 py-2 bg-white font-mono font-bold uppercase" />
-                </div>
-                <div class="grid grid-cols-2 gap-2">
-                  <select id="jobType" class="border border-sky-300 rounded-lg px-3 py-2 bg-white font-bold">
-                    <option value="Repair">งานซ่อม (Repair / Breakdown)</option>
-                    <option value="PM">บำรุงรักษา (PM / Big Cleaning)</option>
-                    <option value="Install">ติดตั้งเครื่องใหม่ (Installation)</option>
-                    <option value="Warranty">เคลมประกัน (Warranty Claim)</option>
-                  </select>
-                  <select id="jobStatus" class="border border-sky-300 rounded-lg px-3 py-2 bg-white font-bold">
-                    <option value="Completed">ปิดงานเรียบร้อย (Completed)</option>
-                    <option value="Waiting Parts">รออะไหล่ (Waiting Parts)</option>
-                    <option value="Quotation Sent">เสนอราคาแล้ว (Quotation Sent)</option>
-                    <option value="In Progress">กำลังดำเนินการ (In Progress)</option>
-                  </select>
-                </div>
-                <input type="text" id="responsibleTech" placeholder="ช่างผู้รับผิดชอบ (Technician)" class="w-full border border-sky-300 rounded-lg px-3 py-2 bg-white font-semibold" />
-              </div>
-            </div>
-
-            <div id="secServiceDetails" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-              <div>
-                <label class="block font-extrabold text-[#002B49] mb-1">อาการเสียที่แจ้ง / ปัญหาที่พบ (Symptom):</label>
-                <textarea id="jobSymptom" rows="3" placeholder="ระบุอาการผิดปกติ Error Code หรือค่าที่วัดได้..." class="w-full border border-slate-300 rounded-xl p-3"></textarea>
-              </div>
-              <div>
-                <label class="block font-extrabold text-[#002B49] mb-1">การตรวจเช็กและแก้ไข (Action Taken):</label>
-                <textarea id="jobAction" rows="3" placeholder="ระบุรายละเอียดการซ่อม การปรับตั้งค่า และผลทดสอบหลังซ่อม..." class="w-full border border-slate-300 rounded-xl p-3"></textarea>
-              </div>
-            </div>
-
-            <div id="secSpareParts" class="space-y-2 text-xs">
-              <div class="flex items-center justify-between">
-                <span class="font-extrabold text-[#002B49]"><i class="fa-solid fa-gears text-[#00A3E0] mr-1"></i> รายการอะไหล่และค่าบริการ (Spare Parts &amp; Service)</span>
-                <div class="flex gap-1.5 no-print">
-                  <button type="button" onclick="openSmartParts360Modal()" class="px-2.5 py-1 rounded-lg bg-sky-100 text-[#002B49] font-bold">+ เลือกจาก Smart Parts 360°</button>
-                  <button type="button" onclick="if(typeof addPartRow==='function') addPartRow();" class="px-2.5 py-1 rounded-lg bg-[#002B49] text-white font-bold">+ เพิ่มแถว</button>
-                </div>
-              </div>
-              <div class="overflow-x-auto border border-slate-200 rounded-xl">
-                <table class="w-full text-left border-collapse">
-                  <thead class="bg-slate-100 text-slate-700">
-                    <tr>
-                      <th class="p-2 w-10 text-center">#</th>
-                      <th class="p-2">รหัส / รายการอะไหล่</th>
-                      <th class="p-2 w-20 text-center">จำนวน</th>
-                      <th class="p-2 w-28 text-right">ราคา/หน่วย</th>
-                      <th class="p-2 w-28 text-right">รวม (THB)</th>
-                      <th class="p-2 w-10 no-print"></th>
-                    </tr>
-                  </thead>
-                  <tbody id="partsTableBody"></tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </section>
-      </main>
+      <button type="button" onclick="v2000Logout()" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-extrabold">
+        <i class="fa-solid fa-right-from-bracket mr-1"></i> Log Out
+      </button>
     </div>
-  </div>
+  </header>
 
-  <!-- Mobile Bottom Navigation Bar -->
-  <nav id="v2000MobileBottomNav" class="no-print md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 px-1 py-1 grid grid-cols-6 gap-0.5 text-[10px] font-bold shadow-lg" style="padding-bottom: max(0.35rem, var(--safe-bottom));">
-    <button type="button" onclick="v2000SwitchPortal('PORTAL_HOME')" data-portal-nav="PORTAL_HOME" class="portal-nav-btn py-1.5 rounded-lg flex flex-col items-center justify-center gap-0.5 text-slate-600">
-      <i class="fa-solid fa-house text-xs"></i><span>หน้าหลัก</span>
-    </button>
-    <button type="button" onclick="v2000SwitchPortal('PORTAL_SERVICE')" data-portal-nav="PORTAL_SERVICE" class="portal-nav-btn py-1.5 rounded-lg flex flex-col items-center justify-center gap-0.5 text-slate-600">
-      <i class="fa-solid fa-wrench text-xs"></i><span>บริการ</span>
-    </button>
-    <button type="button" onclick="v2000SwitchPortal('PORTAL_IMS')" data-portal-nav="PORTAL_IMS" class="portal-nav-btn py-1.5 rounded-lg flex flex-col items-center justify-center gap-0.5 text-slate-600">
-      <i class="fa-solid fa-boxes-stacked text-xs"></i><span>คลัง IMS</span>
-    </button>
-    <button type="button" onclick="v2000SwitchPortal('PORTAL_SALES')" data-portal-nav="PORTAL_SALES" class="portal-nav-btn py-1.5 rounded-lg flex flex-col items-center justify-center gap-0.5 text-slate-600">
-      <i class="fa-solid fa-handshake text-xs"></i><span>ขาย/JPC</span>
-    </button>
-    <button type="button" onclick="v2000SwitchPortal('PORTAL_ACC_HR')" data-portal-nav="PORTAL_ACC_HR" class="portal-nav-btn py-1.5 rounded-lg flex flex-col items-center justify-center gap-0.5 text-slate-600">
-      <i class="fa-solid fa-user-clock text-xs"></i><span>บัญชี/HR</span>
-    </button>
-    <button type="button" onclick="v2000SwitchPortal('PORTAL_EXEC')" data-portal-nav="PORTAL_EXEC" class="portal-nav-btn py-1.5 rounded-lg flex flex-col items-center justify-center gap-0.5 text-slate-600">
-      <i class="fa-solid fa-chart-pie text-xs"></i><span>BI 360°</span>
-    </button>
+  <!-- Department Navigation Bar (Strict Role Isolated) -->
+  <nav class="bg-white border-b border-slate-200 px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex flex-wrap items-center gap-1.5">
+      <button type="button" data-portal-nav="PORTAL_HOME" onclick="v2000SwitchPortal('PORTAL_HOME')" class="nav-btn px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-xs font-extrabold hidden">
+        <i class="fa-solid fa-house mr-1"></i> Executive Hub
+      </button>
+      <button type="button" data-portal-nav="PORTAL_SERVICE" onclick="v2000SwitchPortal('PORTAL_SERVICE')" class="nav-btn active px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-xs font-extrabold">
+        <i class="fa-solid fa-screwdriver-wrench mr-1"></i> Service & Field (T01–T08)
+      </button>
+      <button type="button" data-portal-nav="PORTAL_IMS" onclick="v2000SwitchPortal('PORTAL_IMS')" class="nav-btn px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-xs font-extrabold">
+        <i class="fa-solid fa-boxes-stacked mr-1"></i> Warehouse & IMS
+      </button>
+      <button type="button" data-portal-nav="PORTAL_SALES" onclick="v2000SwitchPortal('PORTAL_SALES')" class="nav-btn px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-xs font-extrabold">
+        <i class="fa-solid fa-file-invoice-dollar mr-1"></i> Sales, Dealer & JPC
+      </button>
+      <button type="button" data-portal-nav="PORTAL_MKT_LINE" onclick="v2000SwitchPortal('PORTAL_MKT_LINE')" class="nav-btn px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-xs font-extrabold">
+        <i class="fa-solid fa-bullhorn mr-1"></i> Marketing & Customer 360°
+      </button>
+      <button type="button" data-portal-nav="PORTAL_ACC_HR" onclick="v2000SwitchPortal('PORTAL_ACC_HR')" class="nav-btn px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-xs font-extrabold">
+        <i class="fa-solid fa-calculator mr-1"></i> Accounting & HR Jobcan
+      </button>
+      <button type="button" data-portal-nav="PORTAL_EXEC" onclick="v2000SwitchPortal('PORTAL_EXEC')" class="nav-btn px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-xs font-extrabold hidden">
+        <i class="fa-solid fa-crown mr-1 text-amber-500"></i> Executive 360° BI
+      </button>
+    </div>
+    <span id="v2000RoleBadgePill" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10.5px] font-extrabold">Service Unit</span>
   </nav>
 
-  <datalist id="hoshizakiModelsList"></datalist>
-  <datalist id="hoshizakiPartsList"></datalist>
-  <datalist id="hoshizakiSerialsList"></datalist>
-  <datalist id="hoshizakiCustomersList"></datalist>
+  <!-- Main Workspace Area -->
+  <main id="v2000AppShell" class="flex-1 w-full max-w-[1440px] mx-auto p-3 sm:p-5 space-y-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 px-1">
+      <div>
+        <h1 id="v2000TopPortalTitle" class="text-base sm:text-lg font-black text-[#002B49]">Service & Field Operations Cockpit</h1>
+        <p id="v2000TopPortalSub" class="text-xs text-slate-500">Job Sheet • Dispatch T01–T08 • PM Studio • Error Codes</p>
+      </div>
+      <div class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-xl self-start sm:self-auto">
+        <i class="fa-solid fa-shield-check mr-1"></i> HZK_SelfHealingGuard Active • GAS V.1211.0
+      </div>
+    </div>
 
-  <script src="./hzk_v2000_portal_shell.js?v=2000"></script>
+    <!-- Dynamic Two-Tier Workspace Container -->
+    <div id="v2000PortalDynamicView" class="space-y-4"></div>
+
+    <!-- Embedded Quick Digital Job Sheet Editor -->
+    <section id="v2000EmbeddedJobFormWrapper" class="hidden bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+        <div class="flex items-center gap-2">
+          <div data-hzk-logo-slot="1" class="w-9 h-9 flex-shrink-0"><img src="./hoshizaki_hth_logo.png?v=2009" alt="HOSHIZAKI THAILAND LIMITED" class="w-full h-full object-contain rounded-full" /></div>
+          <h3 class="text-sm font-black text-[#002B49]">Digital Field Job Sheet Editor (ใบแจ้งซ่อมและบริการภาคสนาม)</h3>
+        </div>
+        <button type="button" onclick="v2000ToggleJobSheetEditor(false)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">Close</button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <div><label class="font-bold block mb-1">Serial Number (33,634 S/N Auto-Lookup):</label><input type="text" placeholder="e.g. HZK-IM-2025-8841" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono font-bold"></div>
+        <div><label class="font-bold block mb-1">Customer / Branch Name:</label><input type="text" placeholder="Auto-filled from S/N..." class="w-full rounded-xl border border-slate-300 px-3 py-2"></div>
+        <div><label class="font-bold block mb-1">Assigned Technician (T01–T08):</label><input type="text" value="T02 - Mr. Noparin Homhoul" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-bold bg-slate-50"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 px-4 py-2.5 text-center text-[11px] text-slate-500">
+    HOSHIZAKI (THAILAND) CO., LTD. • Enterprise Operations Portal V.2009 • 24 Registered Accounts • 6-Language Executive I18N (EN/JP/TH/CN/VN/MM)
+  </footer>
+
+  <!-- Unregister stale Service Workers from V.2005/V.2006 automatically so V.2009 renders immediately -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function (regs) {
+        regs.forEach(function (reg) {
+          if (reg.active && reg.active.scriptURL && !reg.active.scriptURL.includes('2008')) {
+            reg.unregister();
+          }
+        });
+      });
+      if (window.caches) {
+        caches.keys().then(function (keys) {
+          keys.forEach(function (k) { if (!k.includes('v2009')) caches.delete(k); });
+        });
+      }
+    }
+  </script>
+  <script src="./hzk_v2001_portal_shell.js?v=2008"></script>
 </body>
 </html>
