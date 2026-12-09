@@ -1,11 +1,11 @@
 {
-  "name": "HOSHIZAKI (THAILAND) Enterprise Portal V.2009",
+  "name": "HOSHIZAKI (THAILAND) Enterprise Portal V.2011",
   "short_name": "Hoshizaki V2009",
-  "start_url": "./index.html?v=2009",
+  "start_url": "./index.html?v=2011",
   "display": "standalone",
   "background_color": "#002B49",
   "theme_color": "#002B49",
   "icons": [
-    { "src": "./hoshizaki_hth_logo.png?v=2009", "sizes": "256x256", "type": "image/png" }
+    { "src": "./hoshizaki_hth_logo.png?v=2011", "sizes": "256x256", "type": "image/png" }
   ]
 }

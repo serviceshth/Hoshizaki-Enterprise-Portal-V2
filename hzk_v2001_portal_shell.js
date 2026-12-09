@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * HOSHIZAKI (THAILAND) CO., LTD. — Enterprise Operations Portal V.2009
+ * HOSHIZAKI (THAILAND) CO., LTD. — Enterprise Operations Portal V.2011
  * UNIFIED MASTER EDITION (100% Deep-Scan Verified):
  *  - Authentic Hoshizaki Penguin Vector Emblem (Offline & Online Crisp)
  *  - 6-Language Executive I18N (EN / JP / TH / CN / VN / MM) from Login Screen
@@ -157,28 +157,51 @@
       deptToolsHeader: 'Công cụ chính của bộ phận',
       customDeptHeader: 'Lối tắt & Thông báo của Trưởng bộ phận'
     },
-    MM: {
-      code: 'MM', label: 'MM / မြန်မာ',
-      portalTitle: 'HOSHIZAKI (THAILAND) လုပ်ငန်းလည်ပတ်မှု ပေါ်တယ်',
-      portalSub: 'Zero-Error Action Cockpit & Single Source of Truth',
-      authBanner: 'ခွင့်ပြုချက်ရ ဝန်ထမ်းများ ဝင်ရောက်ရန် • စာရင်းသွင်းထားသူ ၂၄ ဦး',
-      selectEmp: 'ဝန်ထမ်းအမည် ရွေးချယ်ပါ -',
-      passLabel: 'စကားဝှက် (ပထမဆုံးအကြိမ် ဖုန်းနံပါတ် ၁၀ လုံး ထည့်ပါ) -',
-      deptFilter: 'ဌာနအလိုက် စစ်ထုတ်ရန် -',
-      deptAll: 'အားလုံး (24)',
-      btnLogin: 'စနစ်သို့ ဝင်ရောက်မည်',
-      btnDemoMd: '⚡ အမှုဆောင်ဒါရိုက်တာ အစမ်းကြည့်ရန် (Mr. Daisuke Suzuki)',
-      btnDemoSvc: '🔧 ဝန်ဆောင်မှုဌာန အစမ်းကြည့်ရန် (Mr. Noparin)',
-      firstLoginHint: 'ပထမဆုံးအကြိမ် ဝင်ရောက်ပါက သင့်ဖုန်းနံပါတ် ၁၀ လုံးကို ရိုက်ထည့်ပါ။',
-      greeting: 'မင်္ဂလာပါ ',
-      btnJobcan: 'အလုပ်တက်/ဆင်း & ခွင့်တိုင်ရန် (Jobcan)',
-      btnBoard: 'အစည်းအဝေး ဘုတ် & Zoom/Teams',
-      btnAi: 'ဌာနဆိုင်ရာ AI & Multi-AI',
-      btnCustomize: 'ဌာနဘုတ် ပြင်ဆင်ရန်',
-      pinnedHeader: 'ကိုယ်ပိုင် ပင်ထိုးထားသော လုပ်ငန်းခွင်',
-      pinnedHint: 'ပင်ထိုးရန်/ဖြုတ်ရန် 📌 ကိုနှိပ်ပါ',
-      deptToolsHeader: 'ဌာနဆိုင်ရာ အဓိက လုပ်ဆောင်ချက်များ',
-      customDeptHeader: 'ဌာနမှူး၏ အမြန်လင့်ခ်များနှင့် ကြေညာချက်များ'
+    MY: {
+      code: 'MY', label: 'MY / Bahasa Melayu',
+      portalTitle: 'PORTAL OPERASI PERUSAHAAN HOSHIZAKI (THAILAND)',
+      portalSub: 'Kokpit Tindakan Sifar Ralat & Sumber Data Tunggal',
+      authBanner: 'Log Masuk Kakitangan Sah • 24 Akaun Berdaftar (8 Unit)',
+      selectEmp: 'Pilih Nama Kakitangan:',
+      passLabel: 'Kata Laluan (Masukkan 10 digit nombor telefon bimbit untuk log masuk pertama):',
+      deptFilter: 'Tapis Mengikut Jabatan:',
+      deptAll: 'SEMUA (24)',
+      btnLogin: 'LOG MASUK KE RUANG KERJA',
+      btnDemoMd: '⚡ Demo Pantas Pengarah Urusan (Mr. Daisuke Suzuki / MD)',
+      btnDemoSvc: '🔧 Demo Pantas Servis (Mr. Noparin / Timbalan Pengurus)',
+      firstLoginHint: 'Log masuk kali pertama? Masukkan 10 digit nombor telefon bimbit anda (cth. 0889855979).',
+      greeting: 'Selamat datang,',
+      btnJobcan: 'Daftar Masuk / Cuti (Jobcan)',
+      btnBoard: 'Papan Mesyuarat & Zoom/Teams',
+      btnAi: 'Bot Jabatan & Multi-AI',
+      btnCustomize: 'Ubah Suai Papan Jabatan',
+      pinnedHeader: 'Ruang Kerja Disematkan Peribadi Saya',
+      pinnedHint: 'Klik 📌 pada mana-mana kad untuk semat/nyahsemat',
+      deptToolsHeader: 'Alat Utama Portal Jabatan',
+      customDeptHeader: 'Pintasan & Pengumuman Pengurus Unit'
+    },
+    ID: {
+      code: 'ID', label: 'ID / Bahasa Indonesia',
+      portalTitle: 'PORTAL OPERASIONAL PERUSAHAAN HOSHIZAKI (THAILAND)',
+      portalSub: 'Kokpit Aksi Tanpa Kesalahan & Sumber Data Tunggal',
+      authBanner: 'Login Personel Resmi • 24 Akun Terdaftar (8 Departemen)',
+      selectEmp: 'Pilih Nama Karyawan:',
+      passLabel: 'Kata Sandi (Masukkan 10 digit nomor HP untuk login pertama):',
+      deptFilter: 'Filter Berdasarkan Departemen:',
+      deptAll: 'SEMUA (24)',
+      btnLogin: 'MASUK KE RUANG KERJA',
+      btnDemoMd: '⚡ Demo Cepat Managing Director (Mr. Daisuke Suzuki / MD)',
+      btnDemoSvc: '🔧 Demo Cepat Servis (Mr. Noparin / Deputy Mgr)',
+      firstLoginHint: 'Baru pertama kali login? Masukkan 10 digit nomor HP Anda (mis. 0889855979).',
+      greeting: 'Selamat datang,',
+      btnJobcan: 'Absensi / Cuti (Jobcan)',
+      btnBoard: 'Papan Rapat & Zoom/Teams',
+      btnAi: 'Bot Departemen & Multi-AI',
+      btnCustomize: 'Atur Papan Departemen',
+      pinnedHeader: 'Ruang Kerja Tersemat Pribadi Saya',
+      pinnedHint: 'Klik 📌 pada kartu untuk menyematkan/melepas',
+      deptToolsHeader: 'Perangkat Utama Portal Departemen',
+      customDeptHeader: 'Pintasan & Pengumuman Manajer Unit'
     }
   };
 
@@ -196,7 +219,7 @@
     }
     const sess = getCurrentUser_();
     if (sess) {
-      upgradeSidebarLogoAndLangSwitcher_(); window.v2006ApplyOfficialLogoEverywhere(); window.v2009MountFloatingVoiceHelper();
+      upgradeSidebarLogoAndLangSwitcher_(); window.v2006ApplyOfficialLogoEverywhere(); window.v2011MountFloatingVoiceHelper();
       syncSidebarUserUi_(sess);
       renderPortalCards_(activePortal);
     }
@@ -254,7 +277,7 @@
     }
   };
 
-  // Safe Legacy Module Bridge: Ensures every single card in V.1188–V.2009 executes cleanly
+  // Safe Legacy Module Bridge: Ensures every single card in V.1188–V.2011 executes cleanly
   window.v2004SafeInvoke = function (fnName, arg1, fallbackTitle) {
     try {
       const fn = window[fnName];
@@ -416,11 +439,11 @@
             <div>
               <div class="text-xl font-black tracking-wider text-[#0B192C] leading-none" style="font-family: Georgia, serif;">HOSHIZAKI</div>
               <div class="text-[11px] font-extrabold text-slate-700 mt-0.5">HOSHIZAKI (THAILAND) CO., LTD.</div>
-              <div class="text-[10px] text-sky-700 font-bold">Enterprise Operations Portal V.2009 • 100% Fit-to-Screen</div>
+              <div class="text-[10px] text-sky-700 font-bold">Enterprise Operations Portal V.2011 • 100% Fit-to-Screen</div>
             </div>
           </div>
           <div class="flex flex-col sm:items-end gap-1">
-            <span class="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider"><i class="fa-solid fa-globe text-sky-600 mr-1"></i> Language / 言語 / ภาษา (6 Languages)</span>
+            <span class="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider"><i class="fa-solid fa-globe text-sky-600 mr-1"></i> Language / 言語 / ภาษา (7 Languages)</span>
             <div class="flex flex-wrap gap-1">${langButtonsHtml}</div>
           </div>
         </div>
@@ -550,7 +573,7 @@
     localStorage.setItem('hoshizaki_user_role_mode', isMgr ? 'MANAGER' : 'TECHNICIAN');
 
     document.getElementById('v2000LoginScreen')?.classList.add('hidden');
-    upgradeSidebarLogoAndLangSwitcher_(); window.v2006ApplyOfficialLogoEverywhere(); window.v2009MountFloatingVoiceHelper();
+    upgradeSidebarLogoAndLangSwitcher_(); window.v2006ApplyOfficialLogoEverywhere(); window.v2011MountFloatingVoiceHelper();
     renderImpersonateBanner_(impersonateFlag ? sessionObj : null);
     syncSidebarUserUi_(sessionObj);
     window.v2000SwitchPortal(user.defaultPortal || 'PORTAL_SERVICE');
@@ -1084,7 +1107,7 @@
             <div class="text-[11px] font-extrabold text-slate-500">5S · Safety & Kaizen Highlights</div>
             <div class="mt-2 space-y-2 text-[11px]">
               <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900"><strong>Zero Accident:</strong> 180 consecutive days of 100% safe field operations.</div>
-              <div class="p-2 rounded-xl bg-sky-50 border border-sky-200 text-sky-900"><strong>Kaizen V.2009:</strong> 33,634 S/N Registry + Hybrid Boardroom (BKK ↔ Phuket).</div>
+              <div class="p-2 rounded-xl bg-sky-50 border border-sky-200 text-sky-900"><strong>Kaizen V.2011:</strong> 33,634 S/N Registry + Hybrid Boardroom (BKK ↔ Phuket).</div>
             </div>
           </div>
         </div>
@@ -1176,7 +1199,7 @@
           <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5 flex flex-col gap-1 text-[11px]">
             <div class="flex items-center justify-between gap-2">
               <span class="font-extrabold text-amber-950"><i class="fa-solid fa-window-maximize text-amber-600 mr-1"></i> เมนู/หน้าจอปัจจุบัน:</span>
-              <span id="v2009ActiveContextBadge" data-ctx="${window.v2009DetectActiveScreenContext()}" class="font-black text-[#002B49] truncate">${window.v2009DetectActiveScreenContext()}</span>
+              <span id="v2011ActiveContextBadge" data-ctx="${window.v2011DetectActiveScreenContext()}" class="font-black text-[#002B49] truncate">${window.v2011DetectActiveScreenContext()}</span>
             </div>
             <div class="text-[10.5px] text-slate-700">
               <i class="fa-solid fa-envelope-circle-check text-emerald-600 mr-1"></i> <strong>Auto-Email Routing:</strong> To: <code class="font-bold text-emerald-800">noparin@hoshizaki.co.th</code> • CC: <code>thanakrit@hoshizaki.co.th</code>, <code>suzuki@hoshizaki.co.th</code>
@@ -1245,7 +1268,7 @@
     if (!SR) { alert('Voice dictation is not supported on this desktop browser.'); return; }
     const btn = document.getElementById('v2001VoiceBtn');
     const rec = new SR();
-    const lMap = { TH: 'th-TH', JP: 'ja-JP', EN: 'en-US', CN: 'zh-CN', VN: 'vi-VN', MM: 'my-MM' };
+    const lMap = { TH: 'th-TH', JP: 'ja-JP', EN: 'en-US', CN: 'zh-CN', VN: 'vi-VN', MY: 'ms-MY', ID: 'id-ID' };
     rec.lang = lMap[getLang_()] || 'en-US';
     rec.interimResults = false;
     if (btn) btn.innerHTML = '<i class="fa-solid fa-circle-dot animate-ping"></i> <span>Listening...</span>';
@@ -1278,7 +1301,7 @@
   };
 
   // Detect active screen/modal context automatically
-  window.v2009DetectActiveScreenContext = function () {
+  window.v2011DetectActiveScreenContext = function () {
     const openModals = Array.from(document.querySelectorAll('[id*="Modal"], [id*="modal"]')).filter(el => {
       if (el.id === 'v2001MultiAiModal') return false;
       const st = window.getComputedStyle(el);
@@ -1308,7 +1331,7 @@
     }
     const sess = getCurrentUser_();
     const engine = document.querySelector('input[name="v2001AiEngine"]:checked')?.value || 'Google Gemini';
-    const activeScreen = document.getElementById('v2009ActiveContextBadge')?.getAttribute('data-ctx') || window.v2009DetectActiveScreenContext();
+    const activeScreen = document.getElementById('v2011ActiveContextBadge')?.getAttribute('data-ctx') || window.v2011DetectActiveScreenContext();
     const reqId = 'REQ-' + Date.now();
     const tsIso = new Date().toISOString();
 
@@ -1379,9 +1402,9 @@
       '&subject=' + encodeURIComponent(emailSubject) +
       '&body=' + encodeURIComponent(emailBody);
 
-    document.getElementById('v2009FeedbackConfirmModal')?.remove();
+    document.getElementById('v2011FeedbackConfirmModal')?.remove();
     const confirmModal = document.createElement('div');
-    confirmModal.id = 'v2009FeedbackConfirmModal';
+    confirmModal.id = 'v2011FeedbackConfirmModal';
     confirmModal.className = 'fixed inset-0 z-[140] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3';
     confirmModal.innerHTML = `
       <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200 space-y-3 text-xs">
@@ -1399,7 +1422,7 @@
           <a href="${mailtoHref}" class="px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-[#002B49] font-extrabold">
             <i class="fa-solid fa-envelope mr-1"></i> เปิดส่งซ้ำผ่านแอปอีเมลในเครื่อง
           </a>
-          <button type="button" onclick="document.getElementById('v2009FeedbackConfirmModal')?.remove()" class="px-4 py-1.5 rounded-xl bg-[#002B49] text-white font-extrabold">ตกลง</button>
+          <button type="button" onclick="document.getElementById('v2011FeedbackConfirmModal')?.remove()" class="px-4 py-1.5 rounded-xl bg-[#002B49] text-white font-extrabold">ตกลง</button>
         </div>
       </div>
     `;
@@ -1407,13 +1430,13 @@
   };
 
   // Persistent Floating Voice & AI Feedback Button across EVERY screen & modal
-  window.v2009MountFloatingVoiceHelper = function () {
-    if (document.getElementById('v2009FloatingVoiceBtn')) return;
+  window.v2011MountFloatingVoiceHelper = function () {
+    if (document.getElementById('v2011FloatingVoiceBtn')) return;
     const fab = document.createElement('div');
-    fab.id = 'v2009FloatingVoiceBtn';
+    fab.id = 'v2011FloatingVoiceBtn';
     fab.className = 'fixed bottom-4 right-4 z-[135] flex items-center gap-2';
     fab.innerHTML = `
-      <button type="button" onclick="v2009QuickVoiceFeedback()" title="คลิกเพื่อพูดสั่งงานหรือแจ้งปรับปรุงหน้าจอนี้" class="group flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-gradient-to-r from-[#002B49] via-indigo-700 to-rose-600 hover:opacity-95 text-white shadow-xl border-2 border-white/80 transition transform hover:scale-105">
+      <button type="button" onclick="v2011QuickVoiceFeedback()" title="คลิกเพื่อพูดสั่งงานหรือแจ้งปรับปรุงหน้าจอนี้" class="group flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-gradient-to-r from-[#002B49] via-indigo-700 to-rose-600 hover:opacity-95 text-white shadow-xl border-2 border-white/80 transition transform hover:scale-105">
         <span class="w-7 h-7 rounded-full bg-rose-500 flex items-center justify-center shadow-inner">
           <i class="fa-solid fa-microphone text-xs text-white"></i>
         </span>
@@ -1426,11 +1449,11 @@
     document.body.appendChild(fab);
   };
 
-  window.v2009QuickVoiceFeedback = function () {
-    const ctx = window.v2009DetectActiveScreenContext();
+  window.v2011QuickVoiceFeedback = function () {
+    const ctx = window.v2011DetectActiveScreenContext();
     window.v2001OpenMultiAiCopilot('');
     setTimeout(() => {
-      const badge = document.getElementById('v2009ActiveContextBadge');
+      const badge = document.getElementById('v2011ActiveContextBadge');
       if (badge) {
         badge.setAttribute('data-ctx', ctx);
         badge.textContent = ctx;
@@ -1553,7 +1576,7 @@
   // 10. INITIALIZATION
   // ============================================================================
   window.addEventListener('DOMContentLoaded', function () {
-    upgradeSidebarLogoAndLangSwitcher_(); window.v2006ApplyOfficialLogoEverywhere(); window.v2009MountFloatingVoiceHelper();
+    upgradeSidebarLogoAndLangSwitcher_(); window.v2006ApplyOfficialLogoEverywhere(); window.v2011MountFloatingVoiceHelper();
     const params = new URLSearchParams(window.location.search);
     const viewAsId = params.get('viewAs');
     const adminToken = params.get('adminToken');
