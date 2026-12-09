@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * HOSHIZAKI (THAILAND) CO., LTD. — Enterprise Operations Portal V.2005
+ * HOSHIZAKI (THAILAND) CO., LTD. — Enterprise Operations Portal V.2006
  * UNIFIED MASTER EDITION (100% Deep-Scan Verified):
  *  - Authentic Hoshizaki Penguin Vector Emblem (Offline & Online Crisp)
  *  - 6-Language Executive I18N (EN / JP / TH / CN / VN / MM) from Login Screen
@@ -36,35 +36,52 @@
   // 0. AUTHENTIC HOSHIZAKI PENGUIN VECTOR LOGO
   // ============================================================================
   window.HZK_PENGUIN_LOGO_SVG = `
-    <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Hoshizaki Penguin Emblem">
-      <circle cx="60" cy="60" r="57" fill="#0B192C" stroke="#FFFFFF" stroke-width="2.5"/>
-      <circle cx="60" cy="60" r="46" fill="#0077C8" stroke="#FFFFFF" stroke-width="2"/>
-      <polygon points="24,78 44,44 62,56 76,38 96,78" fill="#E0F2FE"/>
-      <polygon points="44,44 62,56 54,78 24,78" fill="#BAE6FD"/>
+    <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Hoshizaki Official Penguin Emblem">
+      <!-- Outer Black Ring & White Rim -->
+      <circle cx="60" cy="60" r="58" fill="#0A1118" stroke="#FFFFFF" stroke-width="2"/>
+      <circle cx="60" cy="60" r="55" fill="none" stroke="#FFFFFF" stroke-width="1"/>
+      <!-- Inner Ice-Blue Circle -->
+      <circle cx="60" cy="60" r="41" fill="#0095D9" stroke="#FFFFFF" stroke-width="2"/>
+      <!-- Jagged White Iceberg inside Blue Circle -->
+      <path d="M 21,71 L 34,53 L 43,60 L 58,36 L 74,56 L 83,52 L 99,71 A 41,41 0 0,1 21,71 Z" fill="#FFFFFF"/>
+      <path d="M 34,53 L 43,60 L 38,76 L 23,74 Z" fill="#BCE6FB"/>
+      <path d="M 74,56 L 83,52 L 93,74 L 76,75 Z" fill="#BCE6FB"/>
+      <!-- Official Serif HOSHIZAKI Top Arc -->
       <defs>
-        <path id="hzkTopArc" d="M 18,60 A 42,42 0 1,1 102,60" />
+        <path id="hzkOfficialTopArc" d="M 15,60 A 45,45 0 1,1 105,60" />
       </defs>
-      <text fill="#FFFFFF" font-size="11.2" font-weight="900" font-family="Arial, sans-serif" letter-spacing="1.4">
-        <textPath href="#hzkTopArc" startOffset="50%" text-anchor="middle">HOSHIZAKI</textPath>
+      <text fill="#FFFFFF" font-size="11.5" font-weight="900" font-family="Georgia, 'Times New Roman', serif" letter-spacing="1.2">
+        <textPath href="#hzkOfficialTopArc" startOffset="50%" text-anchor="middle">HOSHIZAKI</textPath>
       </text>
-      <ellipse cx="58" cy="70" rx="14" ry="21" fill="#0F172A"/>
-      <ellipse cx="60" cy="72" rx="9.5" ry="16" fill="#FFFFFF"/>
-      <circle cx="57" cy="48" r="10" fill="#0F172A"/>
-      <circle cx="60" cy="46" r="2.2" fill="#FFFFFF"/>
-      <circle cx="60.5" cy="46" r="1.1" fill="#0F172A"/>
-      <polygon points="66,46 76,49 66,52" fill="#F59E0B"/>
-      <path d="M 46,62 Q 39,73 47,80 Z" fill="#0F172A"/>
-      <ellipse cx="53" cy="91" rx="5.5" ry="2.5" fill="#F59E0B"/>
-      <ellipse cx="64" cy="91" rx="5.5" ry="2.5" fill="#F59E0B"/>
-      <g fill="#FFFFFF" font-size="8.5" text-anchor="middle">
-        <text x="36" y="103">★</text>
-        <text x="48" y="108">★</text>
+      <!-- Left & Right Cyan 4-Point Sparkles -->
+      <path d="M 11,60 L 13,58 L 14,54 L 15,58 L 17,60 L 15,62 L 14,66 L 13,62 Z" fill="#38BDF8"/>
+      <path d="M 103,60 L 105,58 L 106,54 L 107,58 L 109,60 L 107,62 L 106,66 L 105,62 Z" fill="#38BDF8"/>
+      <!-- Realistic Profile Penguin Standing Facing Right -->
+      <!-- Penguin Back & Tail -->
+      <path d="M 48,43 C 42,50 40,65 44,82 L 41,85 L 48,85 C 53,86 60,86 64,84 C 66,76 66,61 61,48 C 60,42 54,39 48,43 Z" fill="#0B131E"/>
+      <!-- Penguin White Belly & Chest -->
+      <path d="M 55,47 C 61,51 64,63 62,82 C 58,84 53,83 51,81 C 50,69 52,55 55,47 Z" fill="#FFFFFF"/>
+      <!-- Penguin Flipper Wing -->
+      <path d="M 51,53 C 48,61 50,71 57,76 C 59,74 57,64 54,54 Z" fill="#0B131E"/>
+      <!-- Penguin Head, Eye & Pointed Beak -->
+      <circle cx="55" cy="43" r="6.8" fill="#0B131E"/>
+      <circle cx="57.2" cy="41.8" r="1.4" fill="#FFFFFF"/>
+      <circle cx="57.5" cy="41.8" r="0.6" fill="#0B131E"/>
+      <polygon points="61,41 69,43.2 61,45.2" fill="#0B131E"/>
+      <polygon points="61.5,42.5 67.5,43.3 61.5,44.2" fill="#FFFFFF"/>
+      <!-- Penguin Feet -->
+      <path d="M 47,85 L 55,85 L 57,87 L 45,87 Z" fill="#0B131E"/>
+      <path d="M 57,85 L 65,85 L 67,87 L 55,87 Z" fill="#0B131E"/>
+      <!-- Bottom 5 Five-Pointed White Stars along Rim -->
+      <g fill="#FFFFFF" font-size="8.5" text-anchor="middle" font-family="Arial, sans-serif">
+        <text x="27" y="96">★</text>
+        <text x="42" y="106">★</text>
         <text x="60" y="110">★</text>
-        <text x="72" y="108">★</text>
-        <text x="84" y="103">★</text>
+        <text x="78" y="106">★</text>
+        <text x="93" y="96">★</text>
       </g>
     </svg>
-  `;
+`;
 
   // ============================================================================
   // 1. 6-LANGUAGE EXECUTIVE I18N DICTIONARY (EN / JP / TH / CN / VN / MM)
@@ -224,7 +241,7 @@
     }
     const sess = getCurrentUser_();
     if (sess) {
-      upgradeSidebarLogoAndLangSwitcher_();
+      upgradeSidebarLogoAndLangSwitcher_(); window.v2006ApplyOfficialLogoEverywhere();
       syncSidebarUserUi_(sess);
       renderPortalCards_(activePortal);
     }
@@ -282,7 +299,7 @@
     }
   };
 
-  // Safe Legacy Module Bridge: Ensures every single card in V.1188–V.2005 executes cleanly
+  // Safe Legacy Module Bridge: Ensures every single card in V.1188–V.2006 executes cleanly
   window.v2004SafeInvoke = function (fnName, arg1, fallbackTitle) {
     try {
       const fn = window[fnName];
@@ -444,7 +461,7 @@
             <div>
               <div class="text-xl font-black tracking-wider text-[#0B192C] leading-none" style="font-family: Georgia, serif;">HOSHIZAKI</div>
               <div class="text-[11px] font-extrabold text-slate-700 mt-0.5">HOSHIZAKI (THAILAND) CO., LTD.</div>
-              <div class="text-[10px] text-sky-700 font-bold">Enterprise Operations Portal V.2005 • 100% Fit-to-Screen</div>
+              <div class="text-[10px] text-sky-700 font-bold">Enterprise Operations Portal V.2006 • 100% Fit-to-Screen</div>
             </div>
           </div>
           <div class="flex flex-col sm:items-end gap-1">
@@ -578,7 +595,7 @@
     localStorage.setItem('hoshizaki_user_role_mode', isMgr ? 'MANAGER' : 'TECHNICIAN');
 
     document.getElementById('v2000LoginScreen')?.classList.add('hidden');
-    upgradeSidebarLogoAndLangSwitcher_();
+    upgradeSidebarLogoAndLangSwitcher_(); window.v2006ApplyOfficialLogoEverywhere();
     renderImpersonateBanner_(impersonateFlag ? sessionObj : null);
     syncSidebarUserUi_(sessionObj);
     window.v2000SwitchPortal(user.defaultPortal || 'PORTAL_SERVICE');
@@ -1112,7 +1129,7 @@
             <div class="text-[11px] font-extrabold text-slate-500">5S · Safety & Kaizen Highlights</div>
             <div class="mt-2 space-y-2 text-[11px]">
               <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900"><strong>Zero Accident:</strong> 180 consecutive days of 100% safe field operations.</div>
-              <div class="p-2 rounded-xl bg-sky-50 border border-sky-200 text-sky-900"><strong>Kaizen V.2005:</strong> 33,634 S/N Registry + Hybrid Boardroom (BKK ↔ Phuket).</div>
+              <div class="p-2 rounded-xl bg-sky-50 border border-sky-200 text-sky-900"><strong>Kaizen V.2006:</strong> 33,634 S/N Registry + Hybrid Boardroom (BKK ↔ Phuket).</div>
             </div>
           </div>
         </div>
@@ -1388,11 +1405,50 @@
     renderPortalCards_(portalId);
   };
 
+  
+  // ============================================================================
+  // GLOBAL TEMPLATE & DOCUMENT LOGO AUTO-REPLACER (ALL TEMPLATES & PRINT PREVIEWS)
+  // ============================================================================
+  window.v2006ApplyOfficialLogoEverywhere = function () {
+    if (!window.HZK_PENGUIN_LOGO_SVG) return;
+    // 1. Replace any <img> referencing hoshizaki logo across main UI and document templates
+    document.querySelectorAll('img').forEach(img => {
+      const src = (img.getAttribute('src') || '').toLowerCase();
+      const alt = (img.getAttribute('alt') || '').toLowerCase();
+      if (src.includes('hoshizaki') || alt.includes('hoshizaki') || src.includes('logo-hzk')) {
+        const holder = document.createElement('div');
+        holder.className = img.className || 'w-12 h-12 inline-block align-middle';
+        if (!holder.style.width && !holder.className.includes('w-')) holder.style.width = '48px';
+        if (!holder.style.height && !holder.className.includes('h-')) holder.style.height = '48px';
+        holder.setAttribute('data-hzk-official-logo', '1');
+        holder.innerHTML = window.HZK_PENGUIN_LOGO_SVG;
+        img.replaceWith(holder);
+      }
+    });
+    // 2. Replace any explicit logo slots
+    document.querySelectorAll('[data-hzk-logo-slot], .hzk-logo-slot, #hzkHeaderLogo, #printDocLogo').forEach(slot => {
+      if (!slot.getAttribute('data-hzk-official-logo')) {
+        slot.setAttribute('data-hzk-official-logo', '1');
+        slot.innerHTML = window.HZK_PENGUIN_LOGO_SVG;
+      }
+    });
+  };
+
+  // Watch dynamically opened modals and print templates (QT, Job Sheet, Tax Invoice, DO, PM Report)
+  const logoObserver = new MutationObserver(function () {
+    window.v2006ApplyOfficialLogoEverywhere();
+  });
+  if (document.body) {
+    logoObserver.observe(document.body, { childList: true, subtree: true });
+  } else {
+    window.addEventListener('DOMContentLoaded', () => logoObserver.observe(document.body, { childList: true, subtree: true }));
+  }
+
   // ============================================================================
   // 10. INITIALIZATION
   // ============================================================================
   window.addEventListener('DOMContentLoaded', function () {
-    upgradeSidebarLogoAndLangSwitcher_();
+    upgradeSidebarLogoAndLangSwitcher_(); window.v2006ApplyOfficialLogoEverywhere();
     const params = new URLSearchParams(window.location.search);
     const viewAsId = params.get('viewAs');
     const adminToken = params.get('adminToken');
